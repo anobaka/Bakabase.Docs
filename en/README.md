@@ -24,7 +24,7 @@ This project originated as my personal tool. If you like it, please star the rep
 
 # How to contribute
 
-This software may contain bugs. Contributions are welcome via Issues, joining the QQ group, or [participating in development](/dev/dev).
+This software may contain bugs. Contributions are welcome via Issues, joining the QQ group, or [participating in development](/en/development.md).
 
 ## QQ group
 

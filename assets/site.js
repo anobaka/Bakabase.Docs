@@ -1,0 +1,409 @@
+const $ = (selector) => document.querySelector(selector);
+const logPage = document.body.dataset.page === "changelog";
+const home = logPage ? "../" : "./";
+const docs = home + "docs/";
+const assets = home + "assets/";
+const images = home + "imgs/";
+const repo = "https://github.com/anobaka/Bakabase";
+const current = releases[0];
+const beta = releases.find((r) => r.channel === "beta");
+const stable = releases.find((r) => r.channel === "stable");
+const locale = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "cn";
+const en = locale === "en";
+const tr = (cn, english) => (en ? english : cn);
+const text = (pair) => tr(...pair);
+const language = en ? "?lang=en" : "";
+const entry = location.protocol === "file:" ? "index.html" : "";
+const archive = home + "changelog/" + entry + language;
+const index = home + entry + language;
+const manual =
+  location.protocol === "file:"
+    ? "https://github.com/anobaka/Bakabase.Docs/tree/main/" + locale
+    : docs + "#/" + locale + "/";
+const dateOf = (release) =>
+  new Date(release.date + "T12:00:00Z").toLocaleDateString(en ? "en-US" : "zh-CN", {
+    month: "long",
+    year: "numeric",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+const channelOf = (release) => (release.channel === "beta" ? tr("测试版", "Beta") : tr("正式版", "Stable"));
+const external = 'target="_blank" rel="noopener noreferrer"';
+const paths = {
+  arrow: "M4 12h16m-7-7 7 7-7 7",
+  right: "M9 6l6 6-6 6",
+  left: "M15 6l-6 6 6 6",
+  jump: "M6 18 18 6M6 6h12v12",
+  close: "M6 6l12 12M18 6 6 18",
+  more: "M3 6h18M3 12h18M3 18h18",
+  down: "M6 9l6 6 6-6",
+  download: "M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4",
+  layers: "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
+  search: "M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6",
+  devices:
+    "M11 16H4q-2 0-2-2V5q0-2 2-2h13q2 0 2 2V6M8 16v4m-3 0h6M15 9h6q1 0 1 1v10q0 1-1 1h-6q-1 0-1-1V10q0-1 1-1ZM18 18h.01",
+  expand: "M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5",
+  frame: "M20 16V5q0-2-2-2H6Q4 3 4 5v14q0 2 2 2h12q2 0 2-2zM4 16l5-5 6 6 5-4M15 8h.1",
+  globe: "M2 12h20M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z",
+  folder: "M2 19V5q0-2 2-2h5l3 3h8q2 0 2 2v11q0 2-2 2H4q-2 0-2-2ZM2 10H22",
+  video: "M2 6q0-2 2-2h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2ZM10 9l5 3-5 3z",
+  shield: "M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6",
+  link: "M9 15l6-6M7 11l-2 2a4.24 4.24 0 1 0 6 6l2-2m-2-10 2-2a4.24 4.24 0 0 1 6 6l-2 2",
+};
+const brands = {
+  github:
+    "M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.56v-2c-3.25.7-3.94-1.35-3.94-1.35-.54-1.36-1.31-1.72-1.31-1.72-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.05 1.8 2.74 1.28 3.42.98.11-.76.41-1.28.74-1.57-2.6-.3-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.2-3.15-.11-.29-.51-1.48.12-3.11 0 0 .99-.32 3.22 1.2a11 11 0 0 1 5.85 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.63.24 2.82.12 3.11.75.82 1.2 1.87 1.2 3.15 0 4.5-2.74 5.49-5.35 5.78.42.36.8 1.08.8 2.17v3.02c0 .31.22.68.81.56A11.7 11.7 0 0 0 12 .6Z",
+  windows: "M2 4 10.5 2.8V11H2zm9.6-1.4L22 1v10H11.6ZM2 12h8.5v8.2L2 19zm9.6 0H22v10l-10.4-1.6Z",
+  mac: "M17.4 1c.1 1.1-.4 2.5-1.2 3.4-.8 1-2 1.6-3.2 1.5-.2-1.2.4-2.5 1.2-3.4A5 5 0 0 1 17.4 1ZM21 17c-.5 1.5-1.3 2.9-2.2 4-1 1.3-2 2.2-3.5 2.1-1.3 0-2-.9-3.5-.9s-2.3.9-3.5.9c-1.5.1-2.6-1.2-3.6-2.6-3-4.4-3.6-10-1.1-12.6a5.6 5.6 0 0 1 4.5-2.2c1.5 0 2.7.96 3.8.96 1 0 2.7-1.12 4.6-1.04a5.7 5.7 0 0 1 4.4 2.37c-4 2.4-3.3 7.4.1 9Z",
+  docker:
+    "M1 10h3V7h3v3h1V7h3v3h1V7h3v3h2V8h-2V5h-3v2h-1V4H8v2H4v4H1Zm0 1h15c1.7 0 2.8-.2 3.4-.8-.5-1.2-.3-2.8.3-3.7 1.7.9 2.1 2 2.2 3.1.9-.1 1.6.2 2.1.5-.3 1-1.7 2.1-3.6 2.2C18.7 17.8 15.2 20 9 20 4 20 1.5 17.3 1 11Z",
+};
+function icon(name, size = 18) {
+  const fill = Boolean(brands[name]);
+  return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="${fill ? "currentColor" : "none"}" stroke="${fill ? "none" : "currentColor"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${brands[name] || paths[name]}"/></svg>`;
+}
+const brand = `<a class="brand" href="${index}" aria-label="Bakabase"><img src="${assets}stack.svg" width="33" height="33" alt=""><img class="wordmark" src="${assets}wordmark.svg" alt="Bakabase"></a>`;
+const download = `<button class="primary" data-download>${icon("download")}${tr("下载 Bakabase", "Download Bakabase")}</button>`;
+const languageSwitch = new URL(location.href);
+if (en) languageSwitch.searchParams.delete("lang");
+else languageSwitch.searchParams.set("lang", "en");
+document.documentElement.lang = en ? "en" : "zh-CN";
+
+function shell() {
+  $("header").innerHTML = `<div class="wrap bar">${brand}
+    <nav id="nav" aria-label="${tr("网站导航", "Main navigation")}">
+      <a href="${index}" ${!logPage ? 'aria-current="page"' : ""}>${tr("首页", "Home")}</a>
+      <a href="${index}#features">${tr("功能一览", "Features")}</a>
+      <a href="${archive}" ${logPage ? 'aria-current="page"' : ""}>${tr("更新日志", "Changelog")}</a>
+      <a href="${manual}" ${external}>${tr("使用文档", "Docs")}${icon("jump", 14)}</a>
+    </nav>
+    <div class="tools">
+      <a data-locale aria-label="${tr("Switch to English", "切换到中文")}" href="${languageSwitch.href}">${icon("globe", 17)}${tr("EN", "中文")}</a>
+      <a class="gh" aria-label="GitHub" href="${repo}" ${external}>${icon("github", 21)}</a>
+      <button data-download class="nav-download" aria-label="${tr("下载", "Get the app")}">${icon("download", 16)}<span>${tr("下载", "Get the app")}</span></button>
+      <button class="mobile" aria-label="${tr("导航菜单", "Menu")}" aria-expanded="false" aria-controls="nav">${icon("more", 23)}</button>
+    </div></div>`;
+  $("footer").innerHTML = `<div class="wrap footer">${brand}
+   <div><a href="${repo}" ${external}>GitHub</a>
+   <a href="${manual}" ${external}>${tr("使用文档", "Docs")}</a>
+   <a href="${repo}/issues" ${external}>${tr("反馈问题", "Report an issue")}</a></div></div>`;
+}
+
+const features = [
+  [
+    "layers",
+    ["作品详情", "Collection"],
+    ["每部作品，都有自己的资料页", "A home for every title"],
+    [
+      "封面、评分、简介和字幕语言放在一起。你可以切换布局，也能添加自己的属性。",
+      "Keep cover art, ratings, descriptions and subtitle languages together. Change the layout and add your own fields.",
+    ],
+    "v25/resource-detail-hero-cn.png",
+  ],
+  [
+    "search",
+    ["组合筛选", "Filters"],
+    ["找一部今晚想看的电影", "Find tonight’s film"],
+    [
+      "从动画电影里挑出没看过、带中文字幕的作品。给常用的筛选结果加上颜色，下次打开就能认出来。",
+      "Narrow your library to unwatched animated films with the subtitles you want. Give each search tab its own color.",
+    ],
+    "v25/resource-tabs-color-filter-cn.png",
+  ],
+  [
+    "video",
+    ["播放列表", "Playlists"],
+    ["把想看的作品排好队", "Build a watchlist"],
+    [
+      "把电影、图集和音声加入不同的播放列表。从列表里挑一项开始播放，或按顺序回顾整组收藏。",
+      "Organize movies, galleries and audio into playlists. Start with a favorite or play through the list.",
+    ],
+    "v25/playlist-popover-cn.png",
+  ],
+  [
+    "devices",
+    ["跨设备搜索", "Devices"],
+    ["文件放在不同设备，也能一起找", "Search across devices"],
+    [
+      "把电脑和 NAS 配对，在同一个资源列表里搜索。你可以在电脑上打开 NAS 文件，原件留在原处。",
+      "Pair your computer and NAS to search both libraries together. Open network files on your computer without moving the originals.",
+    ],
+    tr("v24/multi-device-map-cn.jpg", "v24/multi-device-map-en.jpg"),
+  ],
+];
+
+function showFeature(i) {
+  const [key, label, title, desc, img] = features[i];
+  document.querySelectorAll("[data-tab]").forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+  $("#feature-view").innerHTML = `<div class="feature-copy">
+    <div class="mini">${icon(key, 21)}${text(label)}${i < 3 ? '<span class="pill beta">2.5 Beta</span>' : ""}</div>
+    <h3>${text(title)}</h3><p>${text(desc)}</p>
+    <button class="text-link" data-zoom="${images + img}" data-caption="${text(label)}">${icon("expand", 16)}${tr("查看大图", "View screenshot")}</button></div>
+    <button class="frame frame-${key}" data-zoom="${images + img}" data-caption="${text(label)}" aria-label="${tr("放大", "Enlarge ") + text(label)}"><span class="clip"><img src="${images + img}" alt="${text(title)}"></span></button>`;
+}
+function homepage() {
+  document.title = tr("Bakabase · 本地媒体管理", "Bakabase · Personal media library");
+  $("main").innerHTML = `<section class="hero">
+   <div class="wrap intro">
+    <div class="hero-copy">
+      <a class="news" href="${archive}#${current.version}">
+        <span>${current.version}</span>${text(current.announcement || current.short)}${icon("right", 14)}
+      </a>
+      <h1>${tr("散落各处的收藏，", "Your collection,")}<br><em>${tr("一搜就找到。", "one search away.")}</em></h1>
+      <p>${tr("用 Bakabase 把电脑和 NAS 上的电影、漫画、音乐和游戏整理成一个媒体库，文件留在原处。", "Bring movies, comics, music and games from your PC and NAS into one searchable library. Files stay where they are.")}</p>
+      <div class="actions">${download}<a class="secondary" href="#features">${tr("探索功能", "Explore features")}${icon("down", 16)}</a></div>
+      <div class="platforms">${["windows", "mac", "docker"].map((p, i) => `<span>${icon(p, 17)}${["Windows", "macOS", "Docker"][i]}</span>`).join("")}</div>
+    </div>
+    <div class="art"><img src="${assets}library.png" fetchpriority="high" width="1448" height="1086" alt="${tr("装着画册、电影、唱片和游戏手柄的蓝色文件夹", "Books, film, a record and a gamepad in a blue folder")}"></div>
+   </div></section>
+   <section id="features" class="wrap">
+     <div class="section-title"><h2>${tr("看看 Bakabase 能做什么", "Explore Bakabase")}</h2>
+      <div class="feature-tabs">${features.map(([key, label], i) => `<button data-tab="${i}" aria-controls="feature-view">${icon(key, 17)}${text(label)}</button>`).join("")}</div>
+     </div>
+     <div id="feature-view" aria-live="polite"></div>
+   </section>
+   <section class="wrap latest">
+    <div class="section-title"><h2>${tr("最近更新", "Recent updates")}</h2>
+     <a href="${archive}" class="text-link">${tr("查看更新日志", "View changelog")}${icon("arrow")}</a>
+    </div>
+    ${[...new Set([current, stable, beta].filter(Boolean))]
+      .slice(0, 2)
+      .map(
+        (r) =>
+          `<a href="${archive}#${r.version}" class="release-row"><span class="pill ${r.channel}">${channelOf(r)}</span><span class="num">${r.version}</span><b>${text(r.title)}</b><time>${dateOf(r)}</time>${icon("arrow", 20)}</a>`,
+      )
+      .join("")}
+   </section>`;
+  showFeature(0);
+  document.querySelectorAll("[data-tab]").forEach((b, i) => (b.onclick = () => showFeature(i)));
+}
+
+// A release link can be opened directly or selected from the archive.
+let filter = "all";
+let selected;
+function visibleVersions() {
+  return releases.filter((r) => filter === "all" || filter === r.channel);
+}
+function changelog() {
+  $("main").innerHTML = `<div class="wrap journal">
+   <aside><h1>${tr("更新日志", "Changelog")}</h1>
+    <div class="switch" aria-label="${tr("版本筛选", "Release channel")}" role="group">
+     ${["all", "stable", "beta"].map((c, i) => `<button data-filter="${c}">${tr(["全部", "正式版", "测试版"][i], ["All", "Stable", "Beta"][i])}</button>`).join("")}
+    </div><div class="versions"></div>
+    <a class="archive-link" href="${repo}/releases" ${external}>${tr("所有历史版本", "All releases")}${icon("jump", 15)}</a>
+   </aside>
+   <article></article>
+  </div>`;
+  document.querySelectorAll("[data-filter]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        if (filter === b.dataset.filter) return;
+        filter = b.dataset.filter;
+        if (!visibleVersions().includes(selected)) location.hash = visibleVersions()[0].version;
+        else {
+          renderList();
+          $(".page-turn").outerHTML = pageTurn();
+        }
+      }),
+  );
+  selectRelease();
+}
+function selectRelease() {
+  selected = releases.find((r) => r.version === location.hash.slice(1)) || current;
+  if (!visibleVersions().includes(selected)) filter = "all";
+  renderList();
+  renderArticle();
+  window.scrollTo(0, 0);
+}
+function renderList() {
+  document
+    .querySelectorAll("[data-filter]")
+    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
+  $(".versions").innerHTML = visibleVersions()
+    .map(
+      (r) => `<a href="#${r.version}" ${r === selected ? 'aria-current="page"' : ""}>
+   <div><span class="dot ${r.channel}"></span>${r.version}</div><small>${text(r.short)}</small></a>`,
+    )
+    .join("");
+  const active = $(".versions [aria-current]");
+  $(".versions").scrollLeft = active.offsetLeft - $(".versions").offsetLeft;
+}
+
+function collectionResult(group) {
+  const mode = group ? "folder" : "file";
+  const label = group ? tr("按文件夹收录", "By folder") : tr("按文件收录", "By file");
+  const names = group
+    ? [tr("春日画册", "Spring album")]
+    : [tr("封面.png", "Cover.png"), tr("内页.png", "Page.png")];
+  const result = $(".result");
+  result.innerHTML = `<div class="output ${mode}">${names.map((name, n) => `<div class="tile"><div class="print art-${n}"></div><span>${name}</span></div>`).join("")}</div>
+   <div class="outcome"><b>${group ? tr("1 条资源", "1 item") : tr("2 条资源", "2 items")}</b>
+   <p>${group ? tr("整本画册只显示一次，打开就能翻看两张图。", "Open one album to browse both pages.") : tr("封面和内页分别出现在列表里，可以单独搜索。", "Find the cover and the inside page separately.")}</p></div>`;
+  const shot = $(".demo [data-zoom]");
+  shot.dataset.zoom = assets + "by-" + mode + ".png";
+  shot.dataset.caption = label;
+  document
+    .querySelectorAll("[data-mode]")
+    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+}
+
+const demos = {
+  collection: () => `<div class="demo book-demo">
+    <div class="demo-top"><div role="group" class="switch" aria-label="${tr("收录方式", "Collection mode")}">
+      <button data-mode="file">${tr("按文件收录", "By file")}</button>
+      <button data-mode="folder">${tr("按文件夹收录", "By folder")}</button>
+    </div>
+    <button data-zoom class="see">${icon("expand", 15)}${tr("查看实图", "App screenshot")}</button></div>
+    <div class="diagram">
+     <div class="tree"><b>${icon("folder", 19)}${tr("春日画册", "Spring album")}</b>
+       <span>${icon("frame", 16)}${tr("封面.png", "Cover.png")}</span><span>${icon("frame", 16)}${tr("内页.png", "Page.png")}</span></div>
+     <span class="arrow">${icon("arrow", 21)}</span>
+     <div class="result" aria-live="polite"></div></div>
+    </div>`,
+  copy: () =>
+    `<div class="demo duplicate">${[2025, 2026]
+      .map(
+        (year, i) => `${i ? icon("arrow", 22) : ""}<div>
+   <span>${i ? tr("目标目录", "Destination") : tr("来源目录", "Source")}</span>
+   <h3>${icon("folder")}${year} / ${tr("画册", "Albums")}</h3>
+   <p>${tr("春季", "Spring")} <b>${tr("资源", "Item")}</b> <b>${tr("作者", "Artist")}</b></p>
+   <p>${tr("秋季", "Autumn")} <b>${tr("资源", "Item")}</b> <b>${tr("作者", "Artist")}</b></p>
+  </div>`,
+      )
+      .join(
+        "",
+      )}<small>${tr("只复制规则，文件不会被复制或移动。", "Only rules are copied. Your files stay in place.")}</small></div>`,
+  marks:
+    () => `<div class="demo marks">${photo(assets + "mark-preview.png", tr("目录和待添加的标记", "Preview of new marks"))}
+    <div><b>${tr("角上的 + 代表待新增", "A plus marks a new rule")}</b><p>${tr("同一个目录可以同时添加资源、属性和媒体库标记。", "One folder can receive item, property and library marks at the same time.")}</p>
+    <button class="text-link" data-zoom="${assets}file-groups.png" data-caption="${tr("预置分组", "File groups")}">${icon("expand", 15)}${tr("查看预置分组", "See file groups")}</button></div></div>`,
+  devices:
+    () => `<div class="demo map">${photo(images + "v24/multi-device-map-" + locale + ".jpg", tr("多设备互联示意图", "Device connections"))}
+   <div class="other-images"><button class="see" data-zoom="${images}v24/download-center.webp">${tr("下载中心", "Download center")}${icon("expand", 14)}</button><button class="see" data-zoom="${images}v24/resource-folder-naming.png">${tr("分季预览", "Season preview")}${icon("expand", 14)}</button></div></div>`,
+};
+function photo(path, label) {
+  return `<button class="photo" data-zoom="${path}" data-caption="${label}"><img src="${path}" alt="${label}"><span>${icon("expand", 16)}</span></button>`;
+}
+function pageTurn() {
+  const list = visibleVersions(),
+    pos = list.indexOf(selected);
+  return `<div class="page-turn">${[pos - 1, pos + 1].map((n, i) => (list[n] ? `<a href="#${list[n].version}">${icon(i ? "right" : "left", 15)}${list[n].version}</a>` : "<span></span>")).join("")}</div>`;
+}
+function renderArticle() {
+  const r = selected;
+  document.title = text(r.title) + " · " + r.version + " · Bakabase";
+
+  $("article").innerHTML =
+    `<div class="meta"><span class="pill ${r.channel}">${channelOf(r)}</span><strong>${r.version}</strong><time datetime="${r.date}">${dateOf(r)}</time></div>
+    <h2>${text(r.title)}</h2>
+    <p class="lead">${text(r.intro)}</p>
+    ${r.demo ? demos[r.demo]() : ""}
+    <h3 class="notes-title">${tr("本版改动", "Changes in this release")}</h3>
+    <ul class="changes">${r.changes
+      .map(
+        ([issue, title, titleEn, body, bodyEn]) => `<li>
+      <h4>${tr(title, titleEn)}<a href="${repo}/issues/${issue}" ${external}>#${issue}</a></h4>
+      <p>${tr(body, bodyEn)}</p></li>`,
+      )
+      .join("")}</ul>
+    <details class="backup"><summary>${icon("shield", 17)}${tr("升级前，请先备份应用数据", "Back up your app data before upgrading")}${icon("down", 16)}</summary>
+     <p>${tr("在设置中找到应用数据目录，退出 Bakabase 或停止容器，把整个目录备份到另一处。保存在目录外的媒体原件请单独备份。Docker 升级时沿用原来的数据卷和媒体挂载路径。", "Locate the app data folder in Settings. Quit Bakabase or stop the container, then back up that entire folder. Back up media stored elsewhere separately. Keep your data volume and media mounts when updating Docker.")}</p>
+    </details>
+    <div class="article-actions">
+     <a class="primary" href="${repo}/releases/tag/v${r.version}" ${external}>${icon("github")}${tr("完整说明与下载", "Full notes and downloads")}${icon("jump", 15)}</a>
+     <button data-copy class="secondary">${icon("link", 16)}${tr("复制链接", "Copy link")}</button>
+    </div>
+    ${pageTurn()}`;
+  if (r.demo === "collection") {
+    collectionResult(false);
+    document
+      .querySelectorAll("[data-mode]")
+      .forEach((b) => (b.onclick = () => collectionResult(b.dataset.mode === "folder")));
+  }
+  $("[data-copy]").onclick = async (e) => {
+    const button = e.currentTarget,
+      link = new URL(location.href);
+    link.hash = r.version;
+    try {
+      await navigator.clipboard.writeText(link.href);
+      button.textContent = tr("已复制", "Copied");
+      setTimeout(() => (button.innerHTML = icon("link", 16) + tr("复制链接", "Copy link")), 1800);
+    } catch {
+      window.prompt(tr("复制版本地址", "Copy release link"), link.href);
+    }
+  };
+}
+
+function openDialog(title, body, kind = "") {
+  const box = $("dialog");
+  box.className = kind;
+  box.innerHTML = `<div class="dialog-head"><h2 id="dialog-title"></h2>
+    <button data-close aria-label="${tr("关闭", "Close")}">${icon("close", 22)}</button></div>${body}`;
+  $("#dialog-title").textContent = title;
+  box.showModal();
+  box.onclick = (e) => {
+    const r = box.getBoundingClientRect();
+    if (
+      e.target.closest("[data-close]") ||
+      (e.target === box &&
+        (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom))
+    )
+      box.close();
+  };
+}
+function downloads() {
+  const releaseURL = repo + "/releases/tag/v" + stable.version;
+  const releaseFiles = repo + "/releases/download/v" + stable.version + "/Bakabase-" + stable.version + "-";
+  const platforms = [
+    ["windows", "Windows x64", tr("安装版", "Installer"), releaseFiles + "win-x64-Setup.exe"],
+    ["windows", "Windows x64", tr("免安装 ZIP", "Portable ZIP"), releaseFiles + "win-x64-Portable.zip"],
+    ["mac", "macOS", "Apple silicon", releaseFiles + "osx-arm64-Setup.pkg"],
+    ["mac", "macOS", "Intel", releaseFiles + "osx-x64-Setup.pkg"],
+    [
+      "docker",
+      "Docker / NAS",
+      tr("安装指南", "Setup guide"),
+      repo + "/blob/main/docs/docker-installation.md",
+    ],
+  ];
+  openDialog(
+    tr("下载 Bakabase", "Download Bakabase"),
+    `<p>${channelOf(stable)} · ${stable.version}</p>
+  <div class="downloads">${platforms.map(([key, name, type, url]) => `<a href="${url}" ${external}>${icon(key, 20)}<span>${name}</span><small>${type}</small>${icon(key === "docker" ? "jump" : "download", 17)}</a>`).join("")}</div>
+  <div class="dialog-foot"><a href="${releaseURL}" ${external}>${tr("升级说明", "Upgrade notes")}${icon("jump", 15)}</a>
+  ${beta ? `<a href="${repo}/releases/tag/v${beta.version}" ${external}>${tr("获取测试版", "Get the beta")}${icon("jump", 15)}</a>` : ""}</div>`,
+  );
+}
+function menu(open) {
+  $("header").classList.toggle("open", open);
+  $(".mobile").setAttribute("aria-expanded", String(open));
+  $(".mobile").innerHTML = icon(open ? "close" : "more", 23);
+}
+shell();
+if (logPage) changelog();
+else homepage();
+function updateHash() {
+  languageSwitch.hash = location.hash;
+  $("[data-locale]").href = languageSwitch.href;
+  if (logPage) selectRelease();
+}
+window.addEventListener("hashchange", updateHash);
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (b?.classList.contains("mobile")) return menu(!$("header").classList.contains("open"));
+  if ($("header").classList.contains("open")) menu(false);
+  if (!b) return;
+  if (b.hasAttribute("data-download")) downloads();
+  if (b.dataset.zoom)
+    openDialog(
+      b.dataset.caption || b.textContent,
+      `<div class="zoom-body"><img src="${b.dataset.zoom}" alt="" class="${b.dataset.zoom.includes("by-") ? "wide-example" : ""}"></div>`,
+      "viewer",
+    );
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && $("header").classList.contains("open")) {
+    menu(false);
+    $(".mobile").focus();
+  }
+});
