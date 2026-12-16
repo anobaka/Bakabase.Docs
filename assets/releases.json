@@ -1,5 +1,57 @@
 [
   {
+    "version": "2.5.0-beta.74",
+    "date": "2026-12-17",
+    "channel": "beta",
+    "title": [
+      "在应用里看图文更新说明",
+      "Illustrated release notes in Bakabase"
+    ],
+    "short": [
+      "图文更新说明",
+      "Illustrated release notes"
+    ],
+    "intro": [
+      "打开应用里的更新日志，就能看到官网的版本亮点。点开截图看细节，遇到感兴趣的功能，还能从更新说明直接去试。",
+      "See highlights from the website in Bakabase. Open a screenshot for a closer look, then try a supported feature directly from its release notes."
+    ],
+    "announcement": [
+      "更新说明有了图文亮点",
+      "Illustrated release notes"
+    ],
+    "demo": "changelog",
+    "changes": [
+      [
+        1762,
+        "更新前，先看亮点",
+        "Preview the highlights",
+        "想核对每一项改动，随时可以从「版本亮点」切到「完整日志」。",
+        "Switch from Highlights to Full notes to check every change before updating."
+      ],
+      [
+        1762,
+        "更新后，直接试用",
+        "Try a feature after updating",
+        "带有「去试试」按钮的亮点可以直接打开对应页面。你也可以在「系统」里回看更新日志。",
+        "Where available, select Try it to open the feature. Revisit release notes under System at any time."
+      ],
+      [
+        1762,
+        "一次跨过多个版本",
+        "Catch up across releases",
+        "先在「本次概览」里看这次升级包含的亮点，再选一个版本查看详情。",
+        "Start with the overview of this update, then choose a release to read the details."
+      ],
+      [
+        1762,
+        "保留原始日志",
+        "Keep the original notes handy",
+        "没有图文的版本仍会显示原文。用「跳到改动」可以直接找到变更列表。",
+        "Releases without illustrated highlights still show the original notes. Select Jump to changes to reach the list."
+      ]
+    ]
+  },
+  {
     "version": "2.5.0-beta.71",
     "date": "2026-12-16",
     "channel": "beta",

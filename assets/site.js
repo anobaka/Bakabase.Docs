@@ -257,6 +257,8 @@ function collectionResult(group) {
 }
 
 const demos = {
+  changelog:
+    () => `<div class="demo">${photo(assets + "changelog.png", tr("应用内更新说明", "In-app release notes"))}</div>`,
   collection: () => `<div class="demo book-demo">
     <div class="demo-top"><div role="group" class="switch" aria-label="${tr("收录方式", "Collection mode")}">
       <button data-mode="file">${tr("按文件收录", "By file")}</button>
@@ -429,7 +431,7 @@ async function loadReleases() {
       ? "https://www.bakabase.com/assets/releases.json"
       : assets + "releases.json";
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+    const response = await fetch(url, { cache: "no-cache", signal: AbortSignal.timeout(10000) });
     if (!response.ok) throw new Error("Release notes unavailable");
     releaseList = (await response.json()).filter(validRelease);
     current = releaseList[0];
