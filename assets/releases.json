@@ -1,159 +1,184 @@
-// Newest published release first. Both the front page and changelog read the same release records.
-// Each pair is [zh-CN, en]. Artwork is relative to the Docs root.
-const releases = [
+[
   {
-    version: "2.5.0-beta.71",
-    date: "2026-12-16",
-    channel: "beta",
-    title: ["一本画册，收录成几条资源？", "One art book or two separate images?"],
-    short: ["看懂两种收录方式", "Two ways to add files"],
-    intro: [
-      "文件夹里有封面和内页。想逐张找图，还是想整本翻阅？新版「收录与归类」用同一个例子，让你在设置规则前就看清区别。",
-      "A folder holds a cover and an inside page. Would you rather find each image separately or browse them as one book? Try both in the new collection example before setting up a rule.",
+    "version": "2.5.0-beta.71",
+    "date": "2026-12-16",
+    "channel": "beta",
+    "title": [
+      "一本画册，收录成几条资源？",
+      "One art book or two separate images?"
     ],
-    announcement: ["收录规则有了交互示例", "Try the new collection example"],
-    demo: "collection",
-    changes: [
+    "short": [
+      "看懂两种收录方式",
+      "Two ways to add files"
+    ],
+    "intro": [
+      "文件夹里有封面和内页。想逐张找图，还是想整本翻阅？新版「收录与归类」用同一个例子，让你在设置规则前就看清区别。",
+      "A folder holds a cover and an inside page. Would you rather find each image separately or browse them as one book? Try both in the new collection example before setting up a rule."
+    ],
+    "announcement": [
+      "收录规则有了交互示例",
+      "Try the new collection example"
+    ],
+    "demo": "collection",
+    "changes": [
       [
         1760,
         "菜单换了名字，旧名字也能搜",
         "Old menu names still work",
         "在「收录与归类」添加规则，在「已配置规则」检查它们。在菜单里搜索“路径标记”也能找到新入口。",
-        "Create rules in Add & organize and review them in Saved rules. Search the menu for “Library Paths” and you’ll find the new location.",
+        "Create rules in Add & organize and review them in Saved rules. Search the menu for “Library Paths” and you’ll find the new location."
       ],
       [
         1759,
         "单设备时，侧栏更清爽",
         "A simpler sidebar on a single device",
         "没有其他设备可切换时，侧栏隐藏设备菜单。各设备的设置仍在「系统」中。",
-        "The switcher stays hidden until there is another device to switch to. Each device’s settings are still under System.",
+        "The switcher stays hidden until there is another device to switch to. Each device’s settings are still under System."
       ],
       [
         1758,
         "刷新页面不再重复检查更新",
         "Fewer update checks on refresh",
         "应用界面打开时，每 5 分钟自动检查一次。想立即检查，仍可在设置中手动操作。",
-        "While the app is open, it checks every five minutes. Check manually in Settings at any time.",
+        "While the app is open, it checks every five minutes. Check manually in Settings at any time."
       ],
       [
         1757,
         "按收藏类型查找整理方法",
         "Guides for different collections",
         "新增电影、连载动画、漫画、游戏等收藏的目录示例，方便对照自己的硬盘结构。",
-        "Explore example folders for films, animation, comics, games and other collections.",
-      ],
-    ],
+        "Explore example folders for films, animation, comics, games and other collections."
+      ]
+    ]
   },
   {
-    version: "2.5.0-beta.62",
-    date: "2026-12-16",
-    channel: "beta",
-    title: ["给新目录套用一整组规则", "Reuse a whole set of rules"],
-    short: ["成组复制路径标记", "Copy rules together"],
-    intro: [
-      "去年整理过的画册，今年也按同样的方式存放。选好来源和目标目录，就能一次复制多条路径标记，保留每条标记的相对位置。",
-      "This year’s collection follows the same structure as last year’s. Copy several path marks together and keep their relative positions in the new folders.",
+    "version": "2.5.0-beta.62",
+    "date": "2026-12-16",
+    "channel": "beta",
+    "title": [
+      "给新目录套用一整组规则",
+      "Reuse a whole set of rules"
     ],
-    demo: "copy",
-    changes: [
+    "short": [
+      "成组复制路径标记",
+      "Copy rules together"
+    ],
+    "intro": [
+      "去年整理过的画册，今年也按同样的方式存放。选好来源和目标目录，就能一次复制多条路径标记，保留每条标记的相对位置。",
+      "This year’s collection follows the same structure as last year’s. Copy several path marks together and keep their relative positions in the new folders."
+    ],
+    "demo": "copy",
+    "changes": [
       [
         1755,
         "先检查，再复制",
         "Review before copying",
         "确认前可以检查每个标记会放在哪里，跳过有冲突的项目。常用组合还能保存下来，留给下次使用。",
-        "Review the destination of each mark, skip conflicts and save a set to reuse later.",
+        "Review the destination of each mark, skip conflicts and save a set to reuse later."
       ],
       [
         1754,
         "选一个例子，帮你填条件",
         "Start with an example",
         "选一个文件或文件夹，再调整层级、类型和名称。填入后可以撤销，需要精细控制时可以单独打开高级选项。",
-        "Choose a file or folder, then adjust the level, type and name. Undo the suggested conditions or open advanced controls for just the setting you need.",
+        "Choose a file or folder, then adjust the level, type and name. Undo the suggested conditions or open advanced controls for just the setting you need."
       ],
       [
         1754,
         "看清同步进度",
         "See when rules take effect",
         "规则同步后才会生效。未同步和同步中的标记会显示状态角标。",
-        "A badge marks pending and syncing rules. Changes take effect after sync.",
-      ],
-    ],
+        "A badge marks pending and syncing rules. Changes take effect after sync."
+      ]
+    ]
   },
   {
-    version: "2.5.0-beta.59",
-    date: "2026-12-16",
-    channel: "beta",
-    title: ["创建前，看清标记加在哪", "See exactly where marks will go"],
-    short: ["预览标记的落点", "Preview mark locations"],
-    intro: [
-      "选择「以此目录为例」时，匹配到的目录旁会直接显示即将添加的标记。看到角上的小加号，就知道哪些是这次新增的。",
-      "When you use a folder as an example, proposed marks appear next to the folders they match. A small plus identifies each new mark.",
+    "version": "2.5.0-beta.59",
+    "date": "2026-12-16",
+    "channel": "beta",
+    "title": [
+      "创建前，看清标记加在哪",
+      "See exactly where marks will go"
     ],
-    demo: "marks",
-    changes: [
+    "short": [
+      "预览标记的落点",
+      "Preview mark locations"
+    ],
+    "intro": [
+      "选择「以此目录为例」时，匹配到的目录旁会直接显示即将添加的标记。看到角上的小加号，就知道哪些是这次新增的。",
+      "When you use a folder as an example, proposed marks appear next to the folders they match. A small plus identifies each new mark."
+    ],
+    "demo": "marks",
+    "changes": [
       [
         1750,
         "移动和复制更直观",
         "Move and copy more easily",
         "目标目录较远时可以用对话框挑选。两个位置都看得见时，可以按提示使用快捷键拖动。",
-        "Choose distant folders in the dialog, or use the keyboard shortcuts to drag between nearby locations.",
+        "Choose distant folders in the dialog, or use the keyboard shortcuts to drag between nearby locations."
       ],
       [
         1751,
         "拦住重复配置",
         "Prevent duplicate marks",
         "同一路径上已有完全相同的标记时，会提示你检查已有配置。",
-        "If an identical mark already exists at a path, you’ll be prompted to review it.",
+        "If an identical mark already exists at a path, you’ll be prompted to review it."
       ],
       [
         1752,
         "新安装自带 7 组常用扩展名",
         "Seven file groups on new installations",
         "预置视频、图片、文档与电子书、压缩包、音频、应用程序和字幕分组。已有安装保留原来的分组。",
-        "Start with video, images, documents and ebooks, archives, audio, applications and subtitles. Existing installations keep their own groups.",
+        "Start with video, images, documents and ebooks, archives, audio, applications and subtitles. Existing installations keep their own groups."
       ],
       [
         1749,
         "修复复制后的层级显示",
         "Correct level display after copying",
         "重新编辑复制的标记时，正则表达式规则不再误显示成第 0 层。",
-        "Reopening a copied regular expression rule no longer shows it as level zero.",
-      ],
-    ],
+        "Reopening a copied regular expression rule no longer shows it as level zero."
+      ]
+    ]
   },
   {
-    version: "2.4.0",
-    date: "2026-12-04",
-    channel: "stable",
-    title: ["电脑和 NAS 上的收藏，一起搜", "One search across your PC and NAS"],
-    short: ["多设备媒体库", "Connected libraries"],
-    intro: [
-      "电影放在 NAS，漫画留在电脑。配对设备后，在同一个列表里查找两边的作品。媒体文件继续保存在原来的设备上。",
-      "Keep films on your NAS and comics on your PC. Pair the devices to search both in one list. The media stays on each device.",
+    "version": "2.4.0",
+    "date": "2026-12-04",
+    "channel": "stable",
+    "title": [
+      "电脑和 NAS 上的收藏，一起搜",
+      "One search across your PC and NAS"
     ],
-    demo: "devices",
-    changes: [
+    "short": [
+      "多设备媒体库",
+      "Connected libraries"
+    ],
+    "intro": [
+      "电影放在 NAS，漫画留在电脑。配对设备后，在同一个列表里查找两边的作品。媒体文件继续保存在原来的设备上。",
+      "Keep films on your NAS and comics on your PC. Pair the devices to search both in one list. The media stays on each device."
+    ],
+    "demo": "devices",
+    "changes": [
       [
         1622,
         "在自己的播放器里打开 NAS 文件",
         "Play NAS files in your local player",
         "把服务器路径映射到电脑能访问的共享目录，本机播放器就能一起读取同目录字幕。",
-        "Map a server path to a shared directory on your computer to let your player find subtitles alongside the video.",
+        "Map a server path to a shared directory on your computer to let your player find subtitles alongside the video."
       ],
       [
         1661,
         "下载任务集中管理",
         "One download queue",
         "在一个队列里查看直链、磁链、种子和支持的网盘任务，跟踪下载和解压进度。",
-        "Track direct links, magnets, torrents and supported cloud drives in one queue, from download to extraction.",
+        "Track direct links, magnets, torrents and supported cloud drives in one queue, from download to extraction."
       ],
       [
         1689,
         "按季整理动画",
         "Sort animation by season",
         "移动前先核对分季结果和目标目录，让字幕和特典跟着正片一起归档。",
-        "Preview seasons and destination folders before moving episodes with their subtitles and extras.",
-      ],
-    ],
-  },
-];
+        "Preview seasons and destination folders before moving episodes with their subtitles and extras."
+      ]
+    ]
+  }
+]

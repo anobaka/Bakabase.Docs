@@ -5,13 +5,15 @@ const docs = home + "docs/";
 const assets = home + "assets/";
 const images = home + "imgs/";
 const repo = "https://github.com/anobaka/Bakabase";
-const current = releases[0];
-const beta = releases.find((r) => r.channel === "beta");
-const stable = releases.find((r) => r.channel === "stable");
+let releaseList = [];
+let current, beta, stable;
 const locale = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "cn";
 const en = locale === "en";
 const tr = (cn, english) => (en ? english : cn);
-const text = (pair) => tr(...pair);
+// Release copy is plain text, including when a contributor types HTML in a title.
+const escapeText = (value) =>
+  value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const text = (pair) => escapeText(tr(...pair));
 const language = en ? "?lang=en" : "";
 const entry = location.protocol === "file:" ? "index.html" : "";
 const archive = home + "changelog/" + entry + language;
@@ -146,8 +148,8 @@ function homepage() {
   $("main").innerHTML = `<section class="hero">
    <div class="wrap intro">
     <div class="hero-copy">
-      <a class="news" href="${archive}#${current.version}">
-        <span>${current.version}</span>${text(current.announcement || current.short)}${icon("right", 14)}
+      <a class="news" href="${archive}">
+        <span>${tr("更新日志", "Changelog")}</span>${tr("查看最近更新", "Recent updates")}${icon("right", 14)}
       </a>
       <h1>${tr("散落各处的收藏，", "Your collection,")}<br><em>${tr("一搜就找到。", "one search away.")}</em></h1>
       <p>${tr("用 Bakabase 把电脑和 NAS 上的电影、漫画、音乐和游戏整理成一个媒体库，文件留在原处。", "Bring movies, comics, music and games from your PC and NAS into one searchable library. Files stay where they are.")}</p>
@@ -166,29 +168,36 @@ function homepage() {
     <div class="section-title"><h2>${tr("最近更新", "Recent updates")}</h2>
      <a href="${archive}" class="text-link">${tr("查看更新日志", "View changelog")}${icon("arrow")}</a>
     </div>
-    ${[...new Set([current, stable, beta].filter(Boolean))]
-      .slice(0, 2)
-      .map(
-        (r) =>
-          `<a href="${archive}#${r.version}" class="release-row"><span class="pill ${r.channel}">${channelOf(r)}</span><span class="num">${r.version}</span><b>${text(r.title)}</b><time>${dateOf(r)}</time>${icon("arrow", 20)}</a>`,
-      )
-      .join("")}
+    <div id="recent"></div>
    </section>`;
   showFeature(0);
   document.querySelectorAll("[data-tab]").forEach((b, i) => (b.onclick = () => showFeature(i)));
+}
+
+function recentReleases() {
+  $(".news").href = archive + "#" + current.version;
+  $(".news").innerHTML =
+    `<span>${current.version}</span>${text(current.announcement || current.short)}${icon("right", 14)}`;
+  $("#recent").innerHTML = [current, current === stable ? beta : stable]
+    .filter(Boolean)
+    .map(
+      (r) =>
+        `<a href="${archive}#${r.version}" class="release-row"><span class="pill ${r.channel}">${channelOf(r)}</span><span class="num">${r.version}</span><b>${text(r.title)}</b><time>${dateOf(r)}</time>${icon("arrow", 20)}</a>`,
+    )
+    .join("");
 }
 
 // A release link can be opened directly or selected from the archive.
 let filter = "all";
 let selected;
 function visibleVersions() {
-  return releases.filter((r) => filter === "all" || filter === r.channel);
+  return releaseList.filter((r) => filter === "all" || filter === r.channel);
 }
 function changelog() {
   $("main").innerHTML = `<div class="wrap journal">
    <aside><h1>${tr("更新日志", "Changelog")}</h1>
     <div class="switch" aria-label="${tr("版本筛选", "Release channel")}" role="group">
-     ${["all", "stable", "beta"].map((c, i) => `<button data-filter="${c}">${tr(["全部", "正式版", "测试版"][i], ["All", "Stable", "Beta"][i])}</button>`).join("")}
+     ${["all", "stable", "beta"].map((c, i) => `<button data-filter="${c}" ${c === "beta" && !beta ? "disabled" : ""}>${tr(["全部", "正式版", "测试版"][i], ["All", "Stable", "Beta"][i])}</button>`).join("")}
     </div><div class="versions"></div>
     <a class="archive-link" href="${repo}/releases" ${external}>${tr("所有历史版本", "All releases")}${icon("jump", 15)}</a>
    </aside>
@@ -209,7 +218,7 @@ function changelog() {
   selectRelease();
 }
 function selectRelease() {
-  selected = releases.find((r) => r.version === location.hash.slice(1)) || current;
+  selected = releaseList.find((r) => r.version === location.hash.slice(1)) || current;
   if (!visibleVersions().includes(selected)) filter = "all";
   renderList();
   renderArticle();
@@ -291,19 +300,19 @@ function pageTurn() {
 }
 function renderArticle() {
   const r = selected;
-  document.title = text(r.title) + " · " + r.version + " · Bakabase";
+  document.title = tr(...r.title) + " · " + r.version + " · Bakabase";
 
   $("article").innerHTML =
     `<div class="meta"><span class="pill ${r.channel}">${channelOf(r)}</span><strong>${r.version}</strong><time datetime="${r.date}">${dateOf(r)}</time></div>
     <h2>${text(r.title)}</h2>
     <p class="lead">${text(r.intro)}</p>
-    ${r.demo ? demos[r.demo]() : ""}
+    ${Object.hasOwn(demos, r.demo) ? demos[r.demo]() : ""}
     <h3 class="notes-title">${tr("本版改动", "Changes in this release")}</h3>
     <ul class="changes">${r.changes
       .map(
         ([issue, title, titleEn, body, bodyEn]) => `<li>
-      <h4>${tr(title, titleEn)}<a href="${repo}/issues/${issue}" ${external}>#${issue}</a></h4>
-      <p>${tr(body, bodyEn)}</p></li>`,
+      <h4>${escapeText(tr(title, titleEn))}<a href="${repo}/issues/${issue}" ${external}>#${issue}</a></h4>
+      <p>${escapeText(tr(body, bodyEn))}</p></li>`,
       )
       .join("")}</ul>
     <details class="backup"><summary>${icon("shield", 17)}${tr("升级前，请先备份应用数据", "Back up your app data before upgrading")}${icon("down", 16)}</summary>
@@ -352,6 +361,10 @@ function openDialog(title, body, kind = "") {
   };
 }
 function downloads() {
+  if (!stable) {
+    openDialog(tr("下载 Bakabase", "Download Bakabase"), releaseLinks());
+    return;
+  }
   const releaseURL = repo + "/releases/tag/v" + stable.version;
   const releaseFiles = repo + "/releases/download/v" + stable.version + "/Bakabase-" + stable.version + "-";
   const platforms = [
@@ -379,13 +392,70 @@ function menu(open) {
   $(".mobile").setAttribute("aria-expanded", String(open));
   $(".mobile").innerHTML = icon(open ? "close" : "more", 23);
 }
+function releaseLinks() {
+  return `<div class="downloads">
+    <a href="${repo}/releases/latest" ${external}>${tr("下载正式版", "Download the stable release")}${icon("download")}</a>
+    <a href="${repo}/releases" ${external}>${tr("在 GitHub 查看所有版本", "All releases on GitHub")}${icon("jump")}</a>
+  </div>`;
+}
+
+// The website and app both read assets/releases.json. Newest first, [zh-CN, en].
+function validRelease(r) {
+  const pair = (a) => Array.isArray(a) && a.length === 2 && a.every((s) => typeof s === "string" && s.trim());
+  return (
+    typeof r?.version === "string" &&
+    /^\d+\.\d+\.\d+(?:-beta(?:\.\d+)?)?$/.test(r.version) &&
+    r.channel === (r.version.includes("-beta") ? "beta" : "stable") &&
+    typeof r.date === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(r.date) &&
+    pair(r.title) &&
+    pair(r.short) &&
+    pair(r.intro) &&
+    (r.announcement === undefined || pair(r.announcement)) &&
+    (r.demo === undefined || typeof r.demo === "string") &&
+    Array.isArray(r.changes) &&
+    r.changes.length > 0 &&
+    r.changes.every(
+      (c) =>
+        Array.isArray(c) && Number.isSafeInteger(c[0]) && c[0] > 0 && pair(c.slice(1, 3)) && pair(c.slice(3)),
+    )
+  );
+}
+
+async function loadReleases() {
+  // file: pages cannot fetch local files. Use the published manifest for a direct preview.
+  const url =
+    location.protocol === "file:"
+      ? "https://www.bakabase.com/assets/releases.json"
+      : assets + "releases.json";
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+    if (!response.ok) throw new Error("Release notes unavailable");
+    releaseList = (await response.json()).filter(validRelease);
+    current = releaseList[0];
+    beta = releaseList.find((r) => r.channel === "beta");
+    stable = releaseList.find((r) => r.channel === "stable");
+    if (!stable) throw new Error("Missing stable release");
+  } catch {
+    $(logPage ? "main" : "#recent").innerHTML = `<section class="wrap latest">
+      <p>${tr("暂时无法加载更新日志。", "Release notes are temporarily unavailable.")}</p>
+      ${releaseLinks()}
+    </section>`;
+    return;
+  }
+  if (logPage) changelog();
+  else recentReleases();
+}
+
 shell();
-if (logPage) changelog();
+if (logPage)
+  $("main").innerHTML =
+    `<p role="status" class="wrap latest">${tr("正在加载更新日志…", "Loading release notes…")}</p>`;
 else homepage();
 function updateHash() {
   languageSwitch.hash = location.hash;
   $("[data-locale]").href = languageSwitch.href;
-  if (logPage) selectRelease();
+  if (logPage && selected) selectRelease();
 }
 window.addEventListener("hashchange", updateHash);
 document.addEventListener("click", (e) => {
@@ -407,3 +477,4 @@ document.addEventListener("keydown", (e) => {
     $(".mobile").focus();
   }
 });
+loadReleases();
