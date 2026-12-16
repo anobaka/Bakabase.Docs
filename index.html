@@ -1,78 +1,33 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Bakabase Docs</title>
-  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
-  <meta name="description" content="Bakabase Documentation" />
-  <meta name="keywords" content="Bakabase, Docs, Documentation" />
-  <meta name="robots" content="index,follow" />
-  <style>
-    .app-name-link { text-decoration: none; }
-  </style>
-  <!-- Docsify -->
-</head>
-<body>
-  <div id="app"></div>
-  <script>
-    (function() {
-      function detectBrowserLang() {
-        var langs = navigator.languages || [navigator.language || navigator.userLanguage || 'en'];
-        for (var i = 0; i < langs.length; i++) {
-          var l = (langs[i] || '').toLowerCase();
-          if (l.indexOf('zh') === 0) return 'cn';
-          if (l.indexOf('en') === 0) return 'en';
-        }
-        return 'en';
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="把电脑和 NAS 上的电影、漫画、音乐和游戏整理成一座可搜索的个人媒体库。"
+    />
+    <script>
+      // Preserve existing Docsify bookmarks, including section links.
+      if (/^#\/(cn|en)(?:\/|$)/.test(location.hash)) {
+        location.replace("docs/" + location.search + location.hash);
       }
-
-      var hashMatch = location.hash.match(/^#\/(en|cn)\//);
-      var langFromUrl = hashMatch ? hashMatch[1] : null;
-      var storedLang = localStorage.getItem('docs.lang');
-      var selectedLang = langFromUrl || storedLang || detectBrowserLang();
-
-      if (langFromUrl && storedLang !== langFromUrl) {
-        localStorage.setItem('docs.lang', langFromUrl);
-      } else if (!storedLang) {
-        localStorage.setItem('docs.lang', selectedLang);
-      }
-
-      window.__preferredLang = selectedLang;
-
-      if (!langFromUrl && (!location.hash || location.hash === '#/' || location.hash === '#')) {
-        location.hash = '/' + selectedLang + '/';
-      }
-    })();
-  </script>
-  <script>
-    window.$docsify = {
-      name: 'Bakabase',
-      repo: '',
-      loadSidebar: true,
-      loadNavbar: true,
-      auto2top: true,
-      subMaxLevel: 2,
-      alias: {
-        '/': '/' + (window.__preferredLang || 'en') + '/'
-      },
-      plugins: [
-        function(hook, vm) {
-          hook.afterEach(function(html, next) {
-            try {
-              var m = vm.route.path && vm.route.path.match(/^\/(en|cn)\//);
-              if (m && m[1]) {
-                localStorage.setItem('docs.lang', m[1]);
-              }
-            } catch (e) {}
-            next(html);
-          });
-        }
-      ]
-    };
-  </script>
-  <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
-</body>
+    </script>
+    <title>Bakabase · 本地媒体管理</title>
+    <link rel="icon" href="assets/stack.svg" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script defer src="assets/releases.js"></script>
+    <script defer src="assets/site.js"></script>
+  </head>
+  <body data-page="home">
+    <header id="header"></header>
+    <main></main>
+    <footer></footer>
+    <dialog aria-labelledby="dialog-title"></dialog>
+    <noscript
+      >请启用 JavaScript 浏览网站。<a href="https://github.com/anobaka/Bakabase/releases"
+        >GitHub Releases</a
+      ></noscript
+    >
+  </body>
 </html>
-
-

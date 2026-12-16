@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 169 22" fill="none"
+     stroke="#09152c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <title>Bakabase</title>
+  <path id="b" d="M1.5 20V1.8h6a5.1 5.1 0 0 1 5 5.1M16.6 14.8a5.9 5.9 0 1 1-11.8 0 5.9 5.9 0 0 1 11.8 0Z"/>
+  <path id="a" d="M21 20 30 2M26 20l3.6-7h7.3L40 20M33.3 6l2 4"/>
+  <path d="M46 20V2h10L46 10M50 12l8 8"/>
+  <use href="#a" x="41"/>
+  <use href="#b" x="85"/>
+  <use href="#a" x="85"/>
+  <path d="M144 8a6.5 6.5 0 1 0-6.5 6.5M131 14a6.5 6.5 0 1 0 6.5-6.5M167 2h-13v18h13M159 8h5m-5 5h5"/>
+</svg>
