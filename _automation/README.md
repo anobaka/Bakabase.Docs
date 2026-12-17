@@ -1,24 +1,75 @@
 # Publishing illustrated releases
 
-Push reviewed site changes to `main`. The Publish website workflow deploys to
-Pages from that branch. It also checks the public Bakabase release history
-at minutes 17 and 47 each hour. Choose **Run workflow** on `main` to refresh
-sooner. No cross-repository write credentials or pull request permissions are
-needed.
+Both publishers select reviewed, bilingual stories by Bakabase issue number.
+They keep their own version numbers, dates and original Markdown. The website
+and the application read the same static JSON format.
 
-## Preparing an update
+## Preparing a change
 
-1. Add reviewed, bilingual copy to `stories.json`, keyed by the main Bakabase
-   issue number. Use the existing entry as an example. Each change contains
-   the issue number, two titles, then two descriptions (Chinese first).
-   The main PR should link every included issue with a GitHub closing keyword.
-2. Put public, sanitized screenshots under `imgs/v25/`. Each gallery item has
-   a lower-case filename and two localized captions. Use up to eight PNG,
-   JPEG (.jpg) or WebP files of at most 4 MiB each. Check the layout on a
-   phone and on a wide screen.
-3. Run `node --test _tests/*.test.cjs`. Use a full checkout and the commands
-   below to preview the generated site before pushing. The destination must
-   be a new directory outside your checkout.
+1. In the application commit, include a closing keyword such as `Closes #123`.
+   A merge PR number by itself does not describe the issues in that PR.
+2. Add one entry per issue to `stories.json`. Include only text meant for
+   users. A change row contains the issue number, Chinese and English titles,
+   then Chinese and English descriptions. Several rows may describe one issue.
+3. Put sanitized public screenshots in `imgs/v25/`. Use lower-case filenames,
+   localized captions, and PNG, JPEG (.jpg) or WebP files up to 4 MiB each.
+   Check the images on a phone and a wide screen.
+4. Run `node --test _tests/*.test.cjs`. Push reviewed changes to `main`.
+   The local publisher can read that commit before Pages goes live.
+
+A minimal story looks like this.
+
+```json
+{
+  "123": {
+    "priority": 80,
+    "changes": [
+      [123, "按页码跳转", "Jump to a page", "输入页码即可回到上次浏览的位置。", "Enter a page number to return to your place."]
+    ]
+  }
+}
+```
+
+Optional fields include `title`, `short`, `intro` and `announcement` as Chinese
+and English pairs. The highest priority (0 through 100) supplies the lead.
+Use `gallery` for up to eight `[filename, Chinese caption, English caption]`
+rows, or `demo` for a built-in illustration. The existing readers support one
+visual area. The highest-ranked visual selects a demo or a combined gallery
+of up to eight distinct images. Every matching issue keeps its text. Supported
+demos are `collection`, `copy`, `marks`, `devices` and `changelog`. In-app
+shortcuts remain limited to supported official post-install demos.
+
+## Release-level copy
+
+`editions.json` optionally supplies the title, introductory text, short label,
+announcement, demo or gallery order for a bare public version. Its `issues`
+list specifies the exact illustrated set and its order. Extra issues with no
+story are ignored. If the set changes, the publisher builds an introduction
+from the actual stories. A local build can use a unique matching edition on
+the same channel and major/minor line. Split or combined releases get their
+own summary. Never assume a fixed offset between the two version numbers.
+
+A publisher can provide a private overrides file with `stories`, `editions`
+and `links` in the same formats. A local edition is keyed by the actual local
+version. Keep private overrides outside this repository. Any selected text
+and images become visible to everyone who can read the feed.
+
+## Public history
+
+The application release workflow computes the previous eligible release
+through the current commit, including merged branches and linked PRs.
+`build.cjs` reads the resulting issue links in the published release body.
+Only the reviewed local copy is displayed. Repeated labels are deduplicated
+within a version. A stable release can cover issues previously seen in betas.
+The checked-in `assets/releases.json` preserves the original static preview
+and historical fallback. Matching verified releases are recomposed on each
+build. An unrecognized release keeps its Markdown in the app.
+
+The Publish website workflow runs on pushes to `main` and checks the GitHub
+release list at minutes 17 and 47 of each hour. An unchanged schedule skips
+deployment. Use **Run workflow** on `main` for an immediate check. To preview
+with a full checkout, set `WORK` to an existing temporary directory outside
+this repository, with a fresh destination for `public`.
 
 ```sh
 gh api --paginate --slurp 'repos/anobaka/Bakabase/releases?per_page=100' > "$WORK/releases.json"
@@ -26,20 +77,22 @@ node _automation/build.cjs "$WORK/releases.json" "$WORK/public"
 python3 -m http.server 8080 --bind 127.0.0.1 --directory "$WORK/public"
 ```
 
-The builder matches the issue links emitted by the release workflow. All
-issues in a story must appear together. It reads the published tag, full
-target revision, channel and Shanghai publication date from GitHub. The first
-matching release per channel gets the story. When stories coincide, the
-first supplies the headline, all changes are included and the gallery uses
-the first eight images in release order. Unmatched releases retain their
-original Markdown notes in Bakabase.
+## Local history
 
-The checked-in `assets/releases.json` contains editorial overrides and
-historical releases. These take precedence over generated entries. Keep
-previous stories and screenshots in Git so a fresh build can reproduce
-them. After the first publication, move an entry to the editorial file if
-it needs to survive a later change to the upstream release text. Only the
-deployment artifact contains the assembled manifest. Validate its version
-and revision at https://www.bakabase.com/assets/releases.json after deployment.
-If a build fails, the previous website stays live and app releases can
-continue independently.
+The [feed publisher](https://github.com/anobaka/Bakabase/tree/main/scripts/changelog)
+runs the installed `local.cjs` with an offline build repository and JSON input.
+`ranges.cjs` computes `previous..current` separately for each published local
+build. Stable builds use a stable predecessor. Missing bounds, non-ancestor
+commits and unavailable history never expand to the whole repository.
+
+When a closing keyword exists only in a PR description, add the corresponding
+public commit and issue numbers to `links.json`. Use the private overrides
+file for private associations. Each association is applied only when that
+commit is inside the actual range. The publisher sends no private commit
+information to GitHub or the website.
+
+Website and GitHub links are optional. The local publisher adds them only
+when the public commit, version series, channel and illustrated issue set
+match. Rebuild after editorial corrections without replacing installation
+packages. Deploy updated tooling separately when the assembler or schema
+changes.
