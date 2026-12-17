@@ -3,8 +3,8 @@
     "short": ["新标识与截图对比", "New logo and screenshot galleries"],
     "title": ["切换截图，看看不同布局", "Compare layouts with screenshot galleries"],
     "intro": [
-      "打开「系统 → 更新日志」，选一个带多张截图的版本。试试 2.5.0-beta.36，切换几种详情页布局，再点开大图看细节。",
-      "Open System → Changelog and select a version with several screenshots. Try 2.5.0-beta.36 to switch between detail layouts, then open an image for a closer look."
+      "在下方切换浅色、深色和窄屏截图，点开大图看看新的 Bakabase 标识。想对比同一部电影的四种排版？在更新日志里找到「详情页布局」。",
+      "Switch between light, dark and narrow views below. Open a screenshot for a closer look at the new Bakabase logo. To compare four layouts for the same film, find “Detail layouts” in the changelog."
     ],
     "announcement": ["更新日志可以切换截图了", "Compare screenshots in the changelog"],
     "gallery": [
