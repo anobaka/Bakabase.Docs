@@ -509,5 +509,24 @@
       ["resource-details-1775-cn.png", "宽屏布局中的封面、播放操作和自定义属性", "Cover, playback controls and custom properties on a wide screen"],
       ["resource-details-mobile-1775-cn.png", "窄屏下的单列资源详情", "Resource details in a single column on a narrow screen"]
     ]
+  },
+  "1776": {
+    "priority": 74,
+    "title": ["媒体库收录界面换新", "A refreshed library setup"],
+    "short": ["媒体库配置", "Library setup"],
+    "changes": [
+      [
+        1776,
+        "查看目录标记和收录范围",
+        "Review folder marks and matching resources",
+        "在「媒体库 → 收录与归类」中选中目录，新配色会突出当前目录和待同步标记。点击「快速收录」，再选一个文件或文件夹作为示例，就能在保存前核对匹配范围。",
+        "Select a folder in Media Library → Add & organize. Updated colors highlight your selection and pending marks. Open Quick import and choose a sample file or folder to check which paths match before saving."
+      ]
+    ],
+    "gallery": [
+      ["library-setup-1776-cn.png", "目录树与所选目录的标记", "Folder tree and marks for the selected folder"],
+      ["library-quick-import-1776-cn.png", "快速收录的匹配预览", "Matching paths in Quick import"],
+      ["library-marks-mobile-1776-cn.png", "窄屏下的路径标记面板", "Path marks on a narrow screen"]
+    ]
   }
 }
