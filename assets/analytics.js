@@ -2,9 +2,12 @@
 (() => {
   const PROJECT_TOKEN = "phc_kEyQ3fY8XMYHWGH7EJwJhNiGAE6bzjreooRsk4VW3qDG";
   const page = document.body.dataset.page;
+  const allowedPages = ["home", "changelog", "docs", "use-case", "compare"];
+  const allowedSlugs = ["acg", "creator-assets", "fan-archive", "jellyfin-emby", "eagle-billfish"];
+  const pageSlug = allowedSlugs.includes(document.body.dataset.slug) ? document.body.dataset.slug : undefined;
   if (
     location.origin !== "https://www.bakabase.com" ||
-    !["home", "changelog", "docs"].includes(page) ||
+    !allowedPages.includes(page) ||
     !PROJECT_TOKEN.startsWith("phc_")
   )
     return;
@@ -73,6 +76,7 @@
             $geoip_disable: true,
             surface: "website",
             page,
+            ...(pageSlug ? { topic: pageSlug } : {}),
             lang: language,
             ...fields,
           },

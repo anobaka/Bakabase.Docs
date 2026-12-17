@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="对比 Bakabase 与 Jellyfin、Emby、Plex：流媒体多端影音播放 vs 多形态 ACG（动画、漫画、图集、音声、小说、游戏）统一管理、文件整理与本机直读 NAS 原文件。" />
+    <title>Bakabase vs Jellyfin / Emby / Plex · ACG 收藏与本地媒体库怎么选</title>
+    <link rel="canonical" href="https://www.bakabase.com/compare/jellyfin-emby/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/compare/jellyfin-emby/" />
+    <link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/compare/jellyfin-emby/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/compare/jellyfin-emby/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bakabase" />
+    <meta property="og:title" content="Bakabase vs Jellyfin / Emby / Plex · ACG 收藏与本地媒体库怎么选" />
+    <meta property="og:description" content="对比 Bakabase 与 Jellyfin、Emby、Plex：流媒体多端影音播放 vs 多形态 ACG（动画、漫画、图集、音声、小说、游戏）统一管理、文件整理与本机直读 NAS 原文件。" />
+    <meta property="og:url" content="https://www.bakabase.com/compare/jellyfin-emby/" />
+    <meta property="og:image" content="https://www.bakabase.com/assets/library.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bakabase vs Jellyfin / Emby / Plex · ACG 收藏与本地媒体库怎么选" />
+    <meta name="twitter:description" content="对比 Bakabase 与 Jellyfin、Emby、Plex：流媒体多端影音播放 vs 多形态 ACG（动画、漫画、图集、音声、小说、游戏）统一管理、文件整理与本机直读 NAS 原文件。" />
+    <meta name="twitter:image" content="https://www.bakabase.com/assets/library.png" />
+    
+    <link rel="icon" href="../../assets/stack.svg?v=4" />
+    <link rel="stylesheet" href="../../assets/site.css?v=5" />
+    <link rel="stylesheet" href="../../assets/analytics.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Bakabase vs Jellyfin / Emby / Plex · ACG 收藏与本地媒体库怎么选","description":"对比 Bakabase 与 Jellyfin、Emby、Plex：流媒体多端影音播放 vs 多形态 ACG（动画、漫画、图集、音声、小说、游戏）统一管理、文件整理与本机直读 NAS 原文件。","url":"https://www.bakabase.com/compare/jellyfin-emby/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Bakabase","url":"https://www.bakabase.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"已经在 NAS 上跑了 Jellyfin，装 Bakabase 会冲突或破坏目录吗？","acceptedAnswer":{"@type":"Answer","text":"不会。两者使用各自独立的应用数据目录，Bakabase 挂载同一份媒体目录做收录不会移动或改写原文件（除非你主动执行分季整理或文件清洗并确认应用）。"}}]}]}</script>
+    <script defer src="../../assets/release-schema.js"></script>
+    <script defer src="../../assets/analytics.js"></script>
+    <script defer src="../../assets/site.js?v=5"></script>
+  </head>
+  <body data-page="compare" data-root="../../" data-prerendered="true" data-slug="jellyfin-emby">
+    <header id="header"><div class="wrap bar"><a class="brand" href="../../" aria-label="Bakabase"><img class="wordmark" src="../../assets/wordmark.svg?v=4" width="182" height="28" alt="Bakabase"></a>
+    <nav id="nav" aria-label="网站导航">
+      <a href="../../" >首页</a>
+      <a href="../../#features">功能一览</a>
+      <a href="../../#audiences" aria-current="page">适用场景</a>
+      <a href="../../changelog/" >更新日志</a>
+      <a href="../../docs/#/cn/" target="_blank" rel="noopener noreferrer">使用文档<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    </nav>
+    <div class="tools">
+      <a data-locale aria-label="Switch to English" href="../../en/compare/jellyfin-emby/"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z"/></svg>EN</a>
+      <a class="gh" aria-label="GitHub" href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.56v-2c-3.25.7-3.94-1.35-3.94-1.35-.54-1.36-1.31-1.72-1.31-1.72-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.05 1.8 2.74 1.28 3.42.98.11-.76.41-1.28.74-1.57-2.6-.3-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.2-3.15-.11-.29-.51-1.48.12-3.11 0 0 .99-.32 3.22 1.2a11 11 0 0 1 5.85 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.63.24 2.82.12 3.11.75.82 1.2 1.87 1.2 3.15 0 4.5-2.74 5.49-5.35 5.78.42.36.8 1.08.8 2.17v3.02c0 .31.22.68.81.56A11.7 11.7 0 0 0 12 .6Z"/></svg></a>
+      <button data-download class="nav-download" aria-label="下载"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>下载</span></button>
+      <button class="mobile" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div></div></header>
+    <main><article class="wrap topic-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">首页</a>
+      <span>/</span>
+      <span>选型对比</span>
+    </nav>
+    <header class="page-hero">
+      <span class="pill beta">选型对比</span>
+      <h1>Bakabase vs Jellyfin / Emby / Plex：怎么选，或者怎么搭配？</h1>
+      <p class="lead">Jellyfin、Emby 和 Plex 是成熟的家庭影音流媒体服务器；Bakabase 则围绕“多形态收藏整理 + 自定义多维检索 + 原文件本地打开”设计。两者定位不同，也可以互补使用。</p>
+      <div class="actions">
+        <button class="primary" data-download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载 Bakabase</button>
+        <a class="secondary" href="../../">返回官网首页</a>
+      </div>
+      
+    </header>
+    <section class="prose-section"><h2>核心定位与能力对照</h2><div class="table-wrap"><table class="fact-table"><thead><tr><th>对比维度</th><th>Jellyfin / Emby / Plex</th><th>Bakabase（开源 GNU GPL v3）</th></tr></thead><tbody><tr><td>核心强项</td><td>电影、剧集、音乐的多端（电视/手机/网页）流媒体播放与家庭共享</td><td>把动画、漫画、图集、音声、小说、本地与 Steam 游戏统一按作品组织、检索与整理</td></tr><tr><td>漫画 / 图集 / 音声 / 游戏</td><td>以影视为主；漫画、同人音声与游戏支持较弱，常需另配 Komga、Audiobookshelf、Playnite 等多套服务</td><td>原生在一个库里按不同粒度混合管理，并用同一作者/声优属性跨库关联查找</td></tr><tr><td>元数据与自定义字段</td><td>围绕标准影视元数据（TMDB/TVDB 等），自定义多维属性与嵌套组合筛选较有限</td><td>支持 Bangumi、TMDB、DLsite 等增强来源，以及高度自由的自定义属性、数据卡片与高级嵌套筛选</td></tr><tr><td>文件整理与获取衔接</td><td>偏向只读展示已整理好的媒体目录</td><td>内置动画分季预览整理、文件清洗改名预览、健康度缺口排查、收集备忘录、帖子解析与下载中心</td></tr><tr><td>NAS 本机播放与外挂字幕</td><td>主打网页/TV 端串流，遇到复杂特效字幕或编码可能触发服务端转码</td><td>支持桌面端配对 Docker + 本机路径映射，直接用电脑播放器打开 NAS 原文件与同目录外挂字幕；网页端也支持按条件直出/重封装/转码</td></tr><tr><td>多用户家庭权限与 TV 生态</td><td>成熟的多账号家庭权限、Apple TV / Android TV 原生客户端生态</td><td>2.5 测试版提供可选实例访问密码，定位个人自用/多设备管理，并非多角色家庭权限或 TV 盒子生态</td></tr></tbody></table></div></section><section class="prose-section"><h2>什么时候选哪一个？</h2><div class="fact-grid"><div class="fact-card"><h3>优先选 Jellyfin / Emby / Plex</h3><p>你的收藏几乎全是电影与美剧/剧集，最看重客厅电视盒子、全家多账号独立播放进度和外网流媒体体验。</p></div><div class="fact-card"><h3>优先选 Bakabase</h3><p>你的硬盘或 NAS 里同时混着动画、漫画、图集、音声、轻小说甚至游戏，想按作者/声优/标签/状态统一搜出来，且希望兼顾文件分季整理、缺口检查与电脑本机直读原文件。</p></div><div class="fact-card"><h3>两者搭配（常见高阶方案）</h3><p>因为 Bakabase 收录不改动原文件位置，完全可以让电影/剧集目录同时挂给 Jellyfin 供客厅电视看，同时用 Bakabase 统一索引全部 ACG 与本地资料、做整理和检索。</p></div></div></section>
+    <section class="boundary-box">
+    <h2>使用前需要注意</h2>
+    <ul><li>Bakabase 网页端实时转码受服务端硬件与权限约束；如果主要诉求是客厅智能电视与全家多账号串流，仍建议直接使用或搭配 Jellyfin / Emby / Plex。</li></ul>
+  </section>
+    <section class="prose-section">
+        <h2>相关常见问题</h2>
+        <div class="faq-list"><details class="faq-item" open><summary>已经在 NAS 上跑了 Jellyfin，装 Bakabase 会冲突或破坏目录吗？<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>不会。两者使用各自独立的应用数据目录，Bakabase 挂载同一份媒体目录做收录不会移动或改写原文件（除非你主动执行分季整理或文件清洗并确认应用）。</p></details></div>
+      </section>
+    <section class="cta-band">
+    <div>
+      <h2>准备好试着建第一个库了吗？</h2>
+      <p>开源（GNU GPL v3），原文件留在原处。先挑一个小目录试收录，确认满意再扩展到整个硬盘或 NAS。</p>
+    </div>
+    <div class="actions">
+      <button class="primary" data-download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载 Bakabase</button>
+      <a class="secondary" href="https://github.com/anobaka/Bakabase/blob/main/docs/best-practices.md" target="_blank" rel="noopener noreferrer">阅读最佳实践<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    </div>
+  </section>
+  </article></main>
+    <footer><div class="wrap footer"><a class="brand" href="../../" aria-label="Bakabase"><img class="wordmark" src="../../assets/wordmark.svg?v=4" width="182" height="28" alt="Bakabase"></a>
+   <div>
+     <a href="../../use-cases/acg/">ACG 方案</a>
+     <a href="../../use-cases/creator-assets/">自媒体素材</a>
+     <a href="../../use-cases/fan-archive/">粉丝圈归档</a>
+     <a href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer">GitHub (GPL v3)</a>
+     <a href="../../docs/#/cn/" target="_blank" rel="noopener noreferrer">使用文档</a>
+     <a href="https://github.com/anobaka/Bakabase/issues" target="_blank" rel="noopener noreferrer">反馈问题</a>
+   </div></div></footer>
+    <dialog aria-labelledby="dialog-title"></dialog>
+  </body>
+</html>

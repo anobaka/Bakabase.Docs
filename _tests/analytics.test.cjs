@@ -265,3 +265,43 @@ test("Docsify routes have a separate topic allowlist and never send arbitrary ro
   assert.equal(s.requests[2].body.properties.lang, "en");
   assert.doesNotMatch(JSON.stringify(s.requests), /secret|private/);
 });
+
+
+test("use-case and compare pages send only allowlisted topic slugs", () => {
+  const send = (page, slug) => {
+    const requests = [];
+    const anchor = { append() {} };
+    const document = {
+      documentElement: { lang: "zh-CN" },
+      body: { dataset: { page, slug }, append() {} },
+      querySelector: () => anchor,
+      createElement: () => ({ setAttribute() {}, focus() {}, querySelector: () => ({ focus() {} }) }),
+      addEventListener() {},
+    };
+    const window = { addEventListener() {} };
+    vm.runInNewContext(source.replace(/const PROJECT_TOKEN = "[^"]*";/, 'const PROJECT_TOKEN = "phc_test";'), {
+      window,
+      document,
+      location: { origin: production, search: "", hash: "" },
+      crypto: { randomUUID },
+      localStorage: { getItem: () => "yes", setItem() {}, removeItem() {} },
+      sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+      AbortController,
+      fetch: (url, init) => {
+        requests.push(JSON.parse(init.body));
+        return Promise.reject(Error("offline"));
+      },
+    });
+    window.bakabaseStats.start();
+    return requests;
+  };
+  const ok = send("use-case", "acg");
+  assert.equal(ok.length, 1);
+  assert.equal(ok[0].properties.page, "use-case");
+  assert.equal(ok[0].properties.topic, "acg");
+
+  const bad = send("compare", "secret/../../path");
+  assert.equal(bad.length, 1);
+  assert.equal(bad[0].properties.topic, undefined);
+  assert.doesNotMatch(JSON.stringify(bad), /secret/);
+});

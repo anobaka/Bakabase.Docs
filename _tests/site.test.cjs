@@ -59,17 +59,59 @@ test("release links are unique and every change has both translations", () => {
   }
 });
 
-test("both entry points load the site script without executable release data", () => {
-  for (const file of ["index.html", "changelog/index.html"]) {
+const staticPages = [
+  "index.html",
+  "en/index.html",
+  "changelog/index.html",
+  "en/changelog/index.html",
+  "use-cases/acg/index.html",
+  "en/use-cases/acg/index.html",
+  "use-cases/creator-assets/index.html",
+  "en/use-cases/creator-assets/index.html",
+  "use-cases/fan-archive/index.html",
+  "en/use-cases/fan-archive/index.html",
+  "compare/jellyfin-emby/index.html",
+  "en/compare/jellyfin-emby/index.html",
+  "compare/eagle-billfish/index.html",
+  "en/compare/eagle-billfish/index.html",
+];
+
+test("all static entry points load site assets cleanly with valid canonicals and JSON-LD", () => {
+  for (const file of staticPages) {
     const html = read(file);
-    const refs = [...html.matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)="([^"]+)"/g)].map(([, ref]) =>
-      path.join(path.dirname(file), ref.split("?")[0]),
-    );
-    for (const ref of refs) checkFile(ref);
-    assert.ok(refs.includes(path.join("assets", "site.css")));
-    assert.ok(refs.includes(path.join("assets", "stack.svg")));
-    const scripts = refs.filter((ref) => ref.endsWith(".js")).map((ref) => path.basename(ref));
-    assert.deepEqual(scripts, ["release-schema.js", "analytics.js", "site.js"]);
+    const localRefs = [...html.matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)="([^"]+)"/g)]
+      .map(([, ref]) => ref)
+      .filter((ref) => !/^https?:\/\//.test(ref))
+      .map((ref) => path.join(path.dirname(file), ref.split("?")[0]));
+    for (const ref of localRefs) checkFile(ref);
+    assert.ok(localRefs.includes(path.join("assets", "site.css")), file);
+    assert.ok(localRefs.includes(path.join("assets", "stack.svg")), file);
+    const scripts = localRefs.filter((ref) => ref.endsWith(".js")).map((ref) => path.basename(ref));
+    assert.deepEqual(scripts, ["release-schema.js", "analytics.js", "site.js"], file);
+
+    // Pre-rendered SEO/GEO essentials
+    const mainMatch = html.match(/<main>([\s\S]*?)<\/main>/);
+    assert.ok(mainMatch && mainMatch[1].trim().length > 200, "non-empty main: " + file);
+    assert.match(mainMatch[1], /<h1[\s>]/, "h1 present: " + file);
+    assert.match(html, /<link rel="canonical" href="https:\/\/www\.bakabase\.com\/[^"]*" \/>/, file);
+    assert.match(html, /<link rel="alternate" hreflang="zh-CN" href="https:\/\/www\.bakabase\.com\/[^"]*" \/>/, file);
+    assert.match(html, /<link rel="alternate" hreflang="en" href="https:\/\/www\.bakabase\.com\/en\/[^"]*" \/>/, file);
+
+    const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(ldMatch, "JSON-LD present: " + file);
+    const ld = JSON.parse(ldMatch[1]);
+    assert.equal(ld["@context"], "https://schema.org", file);
+
+    // Check every relative src / data-zoom / href in pre-rendered HTML resolves on disk
+    const base = new URL("https://example.com/project/");
+    const pageUrl = new URL(file, base);
+    for (const [, ref] of html.matchAll(/(?:src|data-zoom|href)="([^"]+)"/g)) {
+      if (ref.startsWith("#") || /^https?:\/\//.test(ref)) continue;
+      const resolved = new URL(ref, pageUrl);
+      assert.ok(resolved.href.startsWith(base.href), file + " -> " + ref);
+      const rel = resolved.pathname.slice(base.pathname.length);
+      checkFile(rel + (rel === "" || rel.endsWith("/") ? "index.html" : ""));
+    }
   }
   for (const [, ref] of read("assets/site.css").matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
     checkFile(path.join("assets", ref));
@@ -79,6 +121,15 @@ test("both entry points load the site script without executable release data", (
   for (const lang of ["cn", "en"]) {
     checkFile(lang + "/README.md");
     checkFile(lang + "/_sidebar.md");
+  }
+
+  // robots.txt & sitemap.xml cover all 14 canonical URLs
+  const robots = read("robots.txt");
+  assert.match(robots, /Sitemap: https:\/\/www\.bakabase\.com\/sitemap\.xml/);
+  const sitemap = read("sitemap.xml");
+  for (const file of staticPages) {
+    const loc = "https://www.bakabase.com/" + (file === "index.html" ? "" : file.replace(/index\.html$/, ""));
+    assert.ok(sitemap.includes(`<loc>${loc}</loc>`), "missing from sitemap: " + loc);
   }
 });
 
@@ -236,4 +287,43 @@ test("historical screenshots have bilingual labels and a project-relative zoom t
   assert.doesNotMatch(get(".gallery").innerHTML, /<svg onload/);
   assert.match(get(".gallery-stage").innerHTML, /&lt;svg onload=&quot;bad\(\)&quot;&gt;/);
   assert.equal(get(".gallery .see").dataset.zoom, "../imgs/v25/" + first[0]);
+});
+
+
+test("homepage JSON-LD includes SoftwareApplication and FAQPage in both languages", () => {
+  for (const [file, expectedLang] of [
+    ["index.html", "zh-CN"],
+    ["en/index.html", "en"],
+  ]) {
+    const html = read(file);
+    const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const types = ld["@graph"].map((n) => n["@type"]);
+    assert.deepEqual(types, ["SoftwareApplication", "FAQPage"], file);
+    assert.equal(ld["@graph"][0].inLanguage, expectedLang, file);
+    assert.equal(ld["@graph"][0].license, "https://www.gnu.org/licenses/gpl-3.0.html", file);
+    assert.ok(ld["@graph"][1].mainEntity.length >= 6, file);
+  }
+});
+
+test("download dialog links locale-appropriate Docker guide and first-library guide", async () => {
+  for (const [lang, dockerFile] of [
+    ["cn", "docker-installation.md"],
+    ["en", "docker-installation.en.md"],
+  ]) {
+    const { context, get } = await render("home", lang);
+    const dialog = get("dialog");
+    dialog.showModal = () => {};
+    context.downloads();
+    assert.ok(dialog.innerHTML.includes("/docs/" + dockerFile), lang);
+    assert.ok(dialog.innerHTML.includes("best-practices"), lang);
+  }
+});
+
+
+test("rendered public HTML never exposes internal strategy or review terminology", () => {
+  const forbidden =
+    /第一梯队|第二梯队|Second Tier|Documented Workflow|Configurable Setup|官方示例|官方最佳实践支撑|通用配置场景|产品事实|能力边界|边界说明|is claimed|unverified|不虚构|不贬低|额外承诺/;
+  for (const file of staticPages) {
+    assert.doesNotMatch(read(file), forbidden, "internal term leaked in " + file);
+  }
 });

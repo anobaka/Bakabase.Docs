@@ -1,13 +1,21 @@
 const $ = (selector) => document.querySelector(selector);
-const logPage = document.body.dataset.page === "changelog";
-const home = logPage ? "../" : "./";
+const pageType = document.body.dataset.page || "home";
+const logPage = pageType === "changelog";
+const topicPage = pageType === "use-case" || pageType === "compare";
+const prerendered = document.body.dataset.prerendered === "true";
+const home = document.body.dataset.root || (logPage ? "../" : "./");
 const docs = home + "docs/";
 const assets = home + "assets/";
 const images = home + "imgs/";
 const repo = "https://github.com/anobaka/Bakabase";
 let releaseList = [];
 let current, beta, stable;
-const locale = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "cn";
+const locale =
+  document.documentElement.lang === "en" ||
+  location.pathname.includes("/en/") ||
+  new URLSearchParams(location.search).get("lang") === "en"
+    ? "en"
+    : "cn";
 const en = locale === "en";
 const tr = (cn, english) => (en ? english : cn);
 // Release copy is plain text, including when a contributor types HTML in a title.
@@ -16,8 +24,10 @@ const escapeText = (value) =>
 const text = (pair) => escapeText(tr(...pair));
 const language = en ? "?lang=en" : "";
 const entry = location.protocol === "file:" ? "index.html" : "";
-const archive = home + "changelog/" + entry + language;
-const index = home + entry + language;
+const archive = prerendered
+  ? (en ? home + "en/changelog/" : home + "changelog/") + entry
+  : home + "changelog/" + entry + language;
+const index = prerendered ? (en ? home + "en/" : home) + entry : home + entry + language;
 const manual =
   location.protocol === "file:"
     ? "https://github.com/anobaka/Bakabase.Docs/tree/main/" + locale
@@ -95,51 +105,56 @@ function shell() {
 const features = [
   [
     "layers",
-    ["作品详情", "Collection"],
-    ["每部作品，都有自己的资料页", "A home for every title"],
+    ["元数据与属性", "Metadata & Fields"],
+    ["补全作品资料，自己定来源优先级", "Enrich metadata and control every source"],
     [
-      "封面、评分、简介和字幕语言放在一起。你可以切换布局，也能添加自己的属性。",
-      "Keep cover art, ratings, descriptions and subtitle languages together. Change the layout and add your own fields.",
+      "从 Bangumi、TMDB、DLsite 等支持的来源获取封面、标签与简介，也可添加自定义属性。2.5 测试版还支持按全局或单部作品排定来源优先级与空值回退。",
+      "Fetch covers, tags, and descriptions from sources like Bangumi, TMDB, and DLsite alongside your own custom fields. In 2.5 Beta, set source priorities and empty-value fallback per library or per title.",
     ],
-    "v25/resource-detail-hero-cn.png",
+    "v25/priority.png",
+    ["2.4 支持增强 · 2.5 Beta 优先级界面", "2.4 Enhancers · 2.5 Beta Priority UI"],
   ],
   [
     "search",
-    ["组合筛选", "Filters"],
-    ["找一部今晚想看的电影", "Find tonight’s film"],
+    ["嵌套组合筛选", "Nested Filters"],
+    ["按作者、字幕、状态或可用秒数精准筛", "Filter by creator, subtitles, status, or duration"],
     [
-      "从动画电影里挑出没看过、带中文字幕的作品。给常用的筛选结果加上颜色，下次打开就能认出来。",
-      "Narrow your library to unwatched animated films with the subtitles you want. Give each search tab its own color.",
+      "用“全部满足 / 任一满足”嵌套条件组，在动画、漫画、音声、游戏或视频镜头里快速找回目标。2.5 测试版支持给常用搜索标签页配色并拖拽排序。",
+      "Combine nested AND/OR condition groups across anime, manga, audio, games, or video footage. In 2.5 Beta, color-code and reorder your saved search tabs.",
     ],
     "v25/resource-tabs-color-filter-cn.png",
+    ["2.4 支持组合筛选 · 2.5 Beta 彩色标签页", "2.4 Filters · 2.5 Beta Colored Tabs"],
   ],
   [
     "video",
-    ["播放列表", "Playlists"],
-    ["把想看的作品排好队", "Build a watchlist"],
+    ["详情与播放列表", "Details & Playlists"],
+    ["每部作品都有资料页，片单随时排好队", "A tailored page for every title and playlist"],
     [
-      "把电影、图集和音声加入不同的播放列表。从列表里挑一项开始播放，或按顺序回顾整组收藏。",
-      "Organize movies, galleries and audio into playlists. Start with a favorite or play through the list.",
+      "把封面、简介、评分、自定义字段和媒体库归属收在一页；内置浏览器与外部播放器按后缀分工打开。2.5 测试版新增三套宽屏预设、窄屏适配与双栏播放列表管理。",
+      "Keep cover art, ratings, custom fields, and library memberships in one place, opening files in the built-in viewer or your local apps. 2.5 Beta adds three desktop presets, responsive mobile layout, and a dual-pane playlist manager.",
     ],
-    "v25/playlist-popover-cn.png",
+    "v25/resource-detail-hero-cn.png",
+    ["2.4 核心能力 · 2.5 Beta 预设布局", "2.4 Core · 2.5 Beta Layout Presets"],
   ],
   [
     "devices",
-    ["跨设备搜索", "Devices"],
-    ["文件放在不同设备，也能一起找", "Search across devices"],
+    ["多硬盘与 NAS", "Drives & NAS"],
+    ["文件放在不同设备，也能一起找、本地播", "Search across drives and NAS, play locally"],
     [
-      "把电脑和 NAS 配对，在同一个资源列表里搜索。你可以在电脑上打开 NAS 文件，原件留在原处。",
-      "Pair your computer and NAS to search both libraries together. Open network files on your computer without moving the originals.",
+      "把电脑与 NAS Docker 配对，在同一列表统一搜索多处收藏。配置本机路径映射后，可用电脑上的播放器直接打开 NAS 原文件与同目录外挂字幕，原件留在原处。",
+      "Pair your desktop with a NAS Docker server to search libraries together. Map network paths so your local player opens NAS originals with companion subtitles while files stay where they are.",
     ],
     tr("v24/multi-device-map-cn.jpg", "v24/multi-device-map-en.jpg"),
+    ["2.4 正式版", "2.4 Stable"],
   ],
 ];
 
 function showFeature(i) {
-  const [key, label, title, desc, img] = features[i];
+  const [key, label, title, desc, img, badge] = features[i];
+  const pillClass = i < 3 ? "beta" : "stable";
   document.querySelectorAll("[data-tab]").forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
   $("#feature-view").innerHTML = `<div class="feature-copy">
-    <div class="mini">${icon(key, 21)}${text(label)}${i < 3 ? '<span class="pill beta">2.5 Beta</span>' : ""}</div>
+    <div class="mini">${icon(key, 21)}${text(label)}${badge ? `<span class="pill ${pillClass}">${text(badge)}</span>` : ""}</div>
     <h3>${text(title)}</h3><p>${text(desc)}</p>
     <button class="text-link" data-zoom="${images + img}" data-caption="${text(label)}">${icon("expand", 16)}${tr("查看大图", "View screenshot")}</button></div>
     <button class="frame frame-${key}" data-zoom="${images + img}" data-caption="${text(label)}" aria-label="${tr("放大", "Enlarge ") + text(label)}"><span class="clip"><img src="${images + img}" alt="${text(title)}"></span></button>`;
@@ -497,15 +512,17 @@ function downloads() {
       "docker",
       "Docker / NAS",
       tr("安装指南", "Setup guide"),
-      repo + "/blob/main/docs/docker-installation.md",
+      repo + "/blob/main/docs/" + tr("docker-installation.md", "docker-installation.en.md"),
       "docker_guide",
     ],
   ];
+  const firstGuide = repo + "/blob/main/docs/" + tr("best-practices.md#先试两部电影", "best-practices.en.md");
   openDialog(
     tr("下载 Bakabase", "Download Bakabase"),
-    `<p>${channelOf(stable)} · ${stable.version}</p>
+    `<p>${channelOf(stable)} · ${stable.version} · ${tr("开源 GNU GPL v3 · 移动端入口见发行说明", "Open Source GPL v3 · Mobile links in release notes")}</p>
   <div class="downloads">${platforms.map(([key, name, type, url, option]) => `<a data-download-option="${option}" href="${url}" ${external}>${icon(key, 20)}<span>${name}</span><small>${type}</small>${icon(key === "docker" ? "jump" : "download", 17)}</a>`).join("")}</div>
-  <div class="dialog-foot"><a href="${releaseURL}" ${external}>${tr("升级说明", "Upgrade notes")}${icon("jump", 15)}</a>
+  <div class="dialog-foot"><a href="${firstGuide}" ${external}>${tr("首次建库指南", "First library guide")}${icon("jump", 15)}</a>
+  <a href="${releaseURL}" ${external}>${tr("升级说明", "Upgrade notes")}${icon("jump", 15)}</a>
   ${beta ? `<a data-download-option="beta" href="${repo}/releases/tag/v${beta.version}" ${external}>${tr("获取测试版", "Get the beta")}${icon("jump", 15)}</a>` : ""}</div>`,
   );
 }
@@ -536,31 +553,47 @@ async function loadReleases() {
     stable = releaseList.find((r) => r.channel === "stable");
     if (!stable) throw new Error("Missing stable release");
   } catch {
-    $(logPage ? "main" : "#recent").innerHTML = `<section class="wrap latest">
-      <p>${tr("暂时无法加载更新日志。", "Release notes are temporarily unavailable.")}</p>
-      ${releaseLinks()}
-    </section>`;
+    if (!topicPage) {
+      $(logPage ? "main" : "#recent").innerHTML = `<section class="wrap latest">
+        <p>${tr("暂时无法加载更新日志。", "Release notes are temporarily unavailable.")}</p>
+        ${releaseLinks()}
+      </section>`;
+    }
     return;
   }
   if (logPage) changelog();
-  else recentReleases();
+  else if (!topicPage) recentReleases();
 }
 
-shell();
+function hydrateHome() {
+  document.querySelectorAll("[data-story]").forEach((b, i) => (b.onclick = () => showStory(i)));
+  document.querySelectorAll("[data-tab]").forEach((b, i) => (b.onclick = () => showFeature(i)));
+  document.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => collectionResult(b.dataset.mode === "folder")));
+  if (stories[0]?.gallery?.length && document.querySelectorAll("[data-page-shot]").length) {
+    renderGallery(stories[0].gallery, "v24");
+  }
+}
+
+if (!prerendered) shell();
 window.bakabaseStats?.start();
-if (logPage)
-  $("main").innerHTML =
-    `<p role="status" class="wrap latest">${tr("正在加载更新日志…", "Loading release notes…")}</p>`;
-else {
-  homepage();
-  if (["#features", "#stories"].includes(location.hash)) {
+if (logPage) {
+  if (!prerendered) {
+    $("main").innerHTML =
+      `<p role="status" class="wrap latest">${tr("正在加载更新日志…", "Loading release notes…")}</p>`;
+  }
+} else if (!topicPage) {
+  if (prerendered) hydrateHome();
+  else homepage();
+  if (["#features", "#stories", "#audiences", "#faq", "#beta", "#how-it-works"].includes(location.hash)) {
     const target = $(location.hash);
     requestAnimationFrame(() => target?.scrollIntoView({ block: "start", behavior: "instant" }));
   }
 }
 function updateHash() {
-  languageSwitch.hash = location.hash;
-  $("[data-locale]").href = languageSwitch.href;
+  if (!prerendered) {
+    languageSwitch.hash = location.hash;
+    $("[data-locale]").href = languageSwitch.href;
+  }
   if (logPage && selected) selectRelease();
 }
 window.addEventListener("hashchange", updateHash);
