@@ -629,7 +629,7 @@ function renderTopicPage(key, lang) {
     </div>
     <div class="actions">
       <button class="primary" data-download>${icon("download")}${tr("下载 Bakabase", "Download Bakabase")}</button>
-      <a class="secondary" href="${REPO}/blob/main/docs/${en ? "best-practices.en.md" : "best-practices.md"}" ${external}>${tr("阅读最佳实践", "Best practices")}${icon("jump", 15)}</a>
+      <a class="secondary" data-download-option="best_practices" href="${REPO}/blob/main/docs/${en ? "best-practices.en.md" : "best-practices.md"}" ${external}>${tr("阅读最佳实践", "Best practices")}${icon("jump", 15)}</a>
     </div>
   </section>`;
 

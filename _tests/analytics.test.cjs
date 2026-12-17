@@ -305,3 +305,30 @@ test("use-case and compare pages send only allowlisted topic slugs", () => {
   assert.equal(bad[0].properties.topic, undefined);
   assert.doesNotMatch(JSON.stringify(bad), /secret/);
 });
+
+
+test("aligned feature tabs, guide click options and PostHog dashboard catalog stay consistent", () => {
+  const s = site("home", { allow: "yes" });
+  s.click({ tab: "0" });
+  s.click({ tab: "2" });
+  s.click({ downloadOption: "first_library_guide" });
+  s.click({ downloadOption: "best_practices" });
+  assert.equal(s.requests[1].body.properties.feature, "metadata");
+  assert.equal(s.requests[2].body.properties.feature, "details");
+  assert.equal(s.requests[3].body.properties.option, "first_library_guide");
+  assert.equal(s.requests[4].body.properties.option, "best_practices");
+
+  const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, "../_automation/posthog-dashboards.json"), "utf8"));
+  assert.equal(catalog.surface, "website");
+  assert.ok(catalog.dashboards.length >= 1);
+  for (const dashboard of catalog.dashboards) {
+    for (const insight of dashboard.insights) {
+      const q = insight.query.source;
+      assert.ok(
+        q.properties.some((p) => p.key === "surface" && p.value === "website"),
+        dashboard.key + "." + insight.key,
+      );
+      assert.ok(q.dateRange?.date_from, dashboard.key + "." + insight.key);
+    }
+  }
+});

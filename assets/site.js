@@ -521,7 +521,7 @@ function downloads() {
     tr("下载 Bakabase", "Download Bakabase"),
     `<p>${channelOf(stable)} · ${stable.version} · ${tr("开源 GNU GPL v3 · 移动端入口见发行说明", "Open Source GPL v3 · Mobile links in release notes")}</p>
   <div class="downloads">${platforms.map(([key, name, type, url, option]) => `<a data-download-option="${option}" href="${url}" ${external}>${icon(key, 20)}<span>${name}</span><small>${type}</small>${icon(key === "docker" ? "jump" : "download", 17)}</a>`).join("")}</div>
-  <div class="dialog-foot"><a href="${firstGuide}" ${external}>${tr("首次建库指南", "First library guide")}${icon("jump", 15)}</a>
+  <div class="dialog-foot"><a data-download-option="first_library_guide" href="${firstGuide}" ${external}>${tr("首次建库指南", "First library guide")}${icon("jump", 15)}</a>
   <a href="${releaseURL}" ${external}>${tr("升级说明", "Upgrade notes")}${icon("jump", 15)}</a>
   ${beta ? `<a data-download-option="beta" href="${repo}/releases/tag/v${beta.version}" ${external}>${tr("获取测试版", "Get the beta")}${icon("jump", 15)}</a>` : ""}</div>`,
   );
