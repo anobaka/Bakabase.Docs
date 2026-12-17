@@ -473,5 +473,23 @@
       ["range-overview.png", "跨版本概览示例", "Sample overview"],
       ["range-detail.png", "单个版本示例", "Sample release"]
     ]
+  },
+  "1774": {
+    "priority": 76,
+    "title": ["重新整理的资源页", "A refreshed resource browser"],
+    "short": ["资源页外观", "Resource browser"],
+    "changes": [
+      [
+        1774,
+        "更容易分辨当前搜索和选中项",
+        "See the active search and selection",
+        "资源页用新的颜色和边框标出当前标签页、筛选条件和选中的资源。搜索框旁仍可添加筛选器和条件组，面板底部可把结果放到新标签页里比较。",
+        "New colors and outlines distinguish the active tab, filters and selected resources. Add filters or groups beside the search box, then open the results in a new tab to compare searches."
+      ]
+    ],
+    "gallery": [
+      ["resource-browser-1774-cn.png", "资源卡片与已保存的搜索", "Resource cards and saved searches"],
+      ["resource-filter-1774-cn.png", "添加条件与最近筛选", "Add conditions and reuse recent filters"]
+    ]
   }
 }
