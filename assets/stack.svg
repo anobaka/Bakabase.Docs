@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
-  <rect x="1" y="1" width="34" height="34" rx="10" fill="#106afb"/>
-  <path d="M8 21.3l9.2 4.8a1.8 1.8 0 0 0 1.6 0l9.2-4.8M8 16.9l9.2 4.8a1.8 1.8 0 0 0 1.6 0l9.2-4.8" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M16.8 7.8c.76-.4 1.64-.4 2.4 0l9.1 4.6a.9.9 0 0 1 0 1.6l-9.1 4.6c-.76.4-1.64.4-2.4 0L7.7 14a.9.9 0 0 1 0-1.6z" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Bakabase">
+<title>Bakabase</title>
+<rect width="128" height="128" rx="29" fill="#0A62E7"/>
+<g transform="translate(16 13)"><path fill="#fff" fill-rule="evenodd" transform="translate(15 0) skewX(-7)" d="M3 3H33Q36 3 38 5L44 10H55C72 10 81 19 81 33Q81 47 67 52Q82 58 82 73C82 89 70 98 53 98H3Q0 98 0 95V6Q0 3 3 3Z M19 20H30L36 26H50Q61 26 61 36Q61 45 50 45H19Z M19 55V87L56 71Z"/></g>
 </svg>

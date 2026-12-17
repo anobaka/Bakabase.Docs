@@ -49,7 +49,8 @@
         "没有图文的版本仍会显示原文。用「跳到改动」可以直接找到变更列表。",
         "Releases without illustrated highlights still show the original notes. Select Jump to changes to reach the list."
       ]
-    ]
+    ],
+    "revision": "25132417e5ea0e85f51c0a104e7738caafe33ab4"
   },
   {
     "version": "2.5.0-beta.71",
@@ -101,7 +102,8 @@
         "新增电影、连载动画、漫画、游戏等收藏的目录示例，方便对照自己的硬盘结构。",
         "Explore example folders for films, animation, comics, games and other collections."
       ]
-    ]
+    ],
+    "revision": "a5bdc0da80b21058245bad4aefa27aa470c35f38"
   },
   {
     "version": "2.5.0-beta.62",
@@ -142,7 +144,8 @@
         "规则同步后才会生效。未同步和同步中的标记会显示状态角标。",
         "A badge marks pending and syncing rules. Changes take effect after sync."
       ]
-    ]
+    ],
+    "revision": "9bf886919fa967eda7af4f324b81e9d675e9ca09"
   },
   {
     "version": "2.5.0-beta.59",
@@ -190,7 +193,211 @@
         "重新编辑复制的标记时，正则表达式规则不再误显示成第 0 层。",
         "Reopening a copied regular expression rule no longer shows it as level zero."
       ]
-    ]
+    ],
+    "revision": "223b09a1382d3f3b0803fd047a67db3456d8ed6a"
+  },
+  {
+    "version": "2.5.0-beta.54",
+    "date": "2026-12-15",
+    "channel": "beta",
+    "short": [
+      "排除来源与空值回退",
+      "Exclusions and empty values"
+    ],
+    "title": [
+      "不想用的来源，可以直接排除",
+      "Choose which sources get a say"
+    ],
+    "intro": [
+      "想优先用 Bangumi 的名称，没填时也保留空白？把不需要的来源移出列表，再关掉 Bangumi 的空值回退。右侧可以对照各来源的值。",
+      "Prefer the Bangumi title, even if it’s blank? Remove unwanted sources and turn off fallback for Bangumi. Compare the available values side by side."
+    ],
+    "changes": [
+      [
+        1747,
+        "排除指定来源",
+        "Exclude a source",
+        "移出优先级列表后，这个来源不再参与取值。可以从未使用的来源中加回来。",
+        "Remove a source to exclude it from selection. Add it back from the unused list whenever you like."
+      ],
+      [
+        1747,
+        "遇到空值时决定是否继续",
+        "Decide when to stop",
+        "开启回退会继续查找下一来源，关闭则在该来源为空时停止。全局和单个资源都可设置。",
+        "With fallback on, a blank value moves the search to the next source. Turn it off to stop at that source."
+      ]
+    ],
+    "gallery": [
+      [
+        "exclude.png",
+        "名称的空值回退",
+        "Title fallback"
+      ]
+    ],
+    "revision": "3ec8573d4b154040faadb435a7b36beff2547ef3"
+  },
+  {
+    "version": "2.5.0-beta.52",
+    "date": "2026-12-14",
+    "channel": "beta",
+    "short": [
+      "四种来源优先级",
+      "Four levels of priority"
+    ],
+    "title": [
+      "同一部作品的属性，一次排好来源",
+      "Set priorities for a whole title"
+    ],
+    "intro": [
+      "大部分作品用默认设置，唯独这部电影想优先看自己填写的资料。选「本资源 · 全部属性」，调整一次顺序，便能覆盖整部作品。",
+      "Keep your defaults for most titles. If one film should prioritize your own metadata, change the order once for all its properties."
+    ],
+    "changes": [
+      [
+        1745,
+        "只对一个属性设例外",
+        "Override one field",
+        "例如全库的名称优先采用手动值，评分仍按原有顺序取值。",
+        "For example, prefer manual titles throughout the library and keep the usual order for ratings."
+      ],
+      [
+        1745,
+        "在四个范围之间切换",
+        "Choose a scope",
+        "先选全局或本资源，再选全部属性或单个属性。可以在同一个窗口里检查哪些设置正在生效。",
+        "Choose between all titles or one title, then all properties or one field. Check the active order in the same window."
+      ]
+    ],
+    "gallery": [
+      [
+        "priority.png",
+        "全库的名称优先级",
+        "Title priority across the library"
+      ]
+    ],
+    "revision": "0797c6e7003380da54502ae3d980ade92225b7a7"
+  },
+  {
+    "version": "2.5.0-beta.43",
+    "date": "2026-12-10",
+    "channel": "beta",
+    "short": [
+      "筛选标签与播放列表",
+      "Tabs and playlists"
+    ],
+    "title": [
+      "把常用筛选留在手边",
+      "Keep your favorite filters close"
+    ],
+    "intro": [
+      "用不同颜色区分「4K 典藏」「待看清单」和「画集原画」。拖动标签换顺序，再把今晚想看的作品加进播放列表。",
+      "Give your 4K films, watchlist and artwork their own colors. Reorder the tabs, then queue up tonight’s picks."
+    ],
+    "changes": [
+      [
+        1739,
+        "按颜色认出常用标签",
+        "Color your search tabs",
+        "每个搜索标签可以单独选颜色，视觉上更容易区分。",
+        "Give each search its own color so you can spot it at a glance."
+      ],
+      [
+        1737,
+        "拖动标签重新排序",
+        "Reorder by dragging",
+        "把经常使用的标签拖到靠前的位置。",
+        "Move frequently used tabs to the front."
+      ],
+      [
+        1738,
+        "管理播放列表",
+        "Manage playlists",
+        "从列表入口查看已有片单，或进入管理界面调整内容。",
+        "Open existing lists or manage items in the playlist picker."
+      ],
+      [
+        1736,
+        "按页码回到浏览位置",
+        "Jump to a page",
+        "输入页码直接跳转，也可以从顶部向上加载前一页。",
+        "Enter a page number or scroll up to load the previous page."
+      ]
+    ],
+    "gallery": [
+      [
+        "resource-tabs-color-filter-cn.png",
+        "标签颜色与组合筛选",
+        "Tab colors and filters"
+      ],
+      [
+        "playlist-popover-cn.png",
+        "快速播放",
+        "Quick play"
+      ],
+      [
+        "playlist-manager-picker-cn.png",
+        "管理播放列表",
+        "Playlist manager"
+      ]
+    ],
+    "revision": "ce24393a011c0c0ce79a8596b60c1e13e07fb5eb"
+  },
+  {
+    "version": "2.5.0-beta.36",
+    "date": "2026-12-10",
+    "channel": "beta",
+    "short": [
+      "详情页布局",
+      "Detail layouts"
+    ],
+    "title": [
+      "一部电影，看看四种排法",
+      "One film, four ways to browse"
+    ],
+    "intro": [
+      "在宽屏上同时查看封面和属性，换到手机上就按区块往下读。切换下方截图，对比同一部《蓝鲸气象站》在不同布局下的样子。",
+      "Keep artwork and metadata side by side on a wide screen, or scroll through sections on a phone. Compare the same film in four layouts below."
+    ],
+    "changes": [
+      [
+        1733,
+        "从三套宽屏预设开始",
+        "Choose a desktop preset",
+        "在详情页右上角切换头图、影库双栏或三栏布局，之后还可以自行调整。",
+        "Switch between hero, split and three-column layouts from the top right and customize them from there."
+      ],
+      [
+        1734,
+        "窄屏按区块自动适配",
+        "Read comfortably on a phone",
+        "在不同宽度下调整各区块的排列，减轻小屏横向滚动的负担。",
+        "Blocks adapt to the available width, reducing horizontal scrolling on smaller screens."
+      ]
+    ],
+    "gallery": [
+      [
+        "resource-detail-hero-cn.png",
+        "宽屏头图",
+        "Hero"
+      ],
+      [
+        "resource-detail-split-workspace-cn.png",
+        "影库双栏",
+        "Split"
+      ],
+      [
+        "resource-detail-three-column-cn.png",
+        "三栏",
+        "Three columns"
+      ],
+      [
+        "resource-detail-mobile-cn.png",
+        "手机",
+        "Phone"
+      ]
+    ],
+    "revision": "037d51b8315a18172974f846d340d5cf2ffca2df"
   },
   {
     "version": "2.4.0",
@@ -231,6 +438,7 @@
         "移动前先核对分季结果和目标目录，让字幕和特典跟着正片一起归档。",
         "Preview seasons and destination folders before moving episodes with their subtitles and extras."
       ]
-    ]
+    ],
+    "revision": "fae197e2df9ad02fd3c18710fa39d20e04996556"
   }
 ]

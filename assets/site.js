@@ -64,7 +64,7 @@ function icon(name, size = 18) {
   const fill = Boolean(brands[name]);
   return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="${fill ? "currentColor" : "none"}" stroke="${fill ? "none" : "currentColor"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${brands[name] || paths[name]}"/></svg>`;
 }
-const brand = `<a class="brand" href="${index}" aria-label="Bakabase"><img src="${assets}stack.svg" width="33" height="33" alt=""><img class="wordmark" src="${assets}wordmark.svg" alt="Bakabase"></a>`;
+const brand = `<a class="brand" href="${index}" aria-label="Bakabase"><img class="wordmark" src="${assets}wordmark.svg?v=4" width="182" height="28" alt="Bakabase"></a>`;
 const download = `<button class="primary" data-download>${icon("download")}${tr("下载 Bakabase", "Download Bakabase")}</button>`;
 const languageSwitch = new URL(location.href);
 if (en) languageSwitch.searchParams.delete("lang");
@@ -76,6 +76,7 @@ function shell() {
     <nav id="nav" aria-label="${tr("网站导航", "Main navigation")}">
       <a href="${index}" ${!logPage ? 'aria-current="page"' : ""}>${tr("首页", "Home")}</a>
       <a href="${index}#features">${tr("功能一览", "Features")}</a>
+      <a href="${index}#stories">${tr("使用场景", "Use cases")}</a>
       <a href="${archive}" ${logPage ? 'aria-current="page"' : ""}>${tr("更新日志", "Changelog")}</a>
       <a href="${manual}" ${external}>${tr("使用文档", "Docs")}${icon("jump", 14)}</a>
     </nav>
@@ -143,6 +144,100 @@ function showFeature(i) {
     <button class="text-link" data-zoom="${images + img}" data-caption="${text(label)}">${icon("expand", 16)}${tr("查看大图", "View screenshot")}</button></div>
     <button class="frame frame-${key}" data-zoom="${images + img}" data-caption="${text(label)}" aria-label="${tr("放大", "Enlarge ") + text(label)}"><span class="clip"><img src="${images + img}" alt="${text(title)}"></span></button>`;
 }
+const stories = [
+  {
+    id: "collection",
+    label: ["补齐连载", "Missing issues"],
+    title: ["还差哪一期？看一眼时间条", "Spot the missing issue"],
+    intro: [
+      "《风标岛图志》收到了八月和十月，中间空着的九月就是待补的一期。找到新的帖子后，可以先核对解析出来的正文和附件。",
+      "The collection has August and October, with a gap in September. When the next post arrives, check its extracted text and attachments.",
+    ],
+    steps: [
+      ["给每条连载记下已收集的月份。", "Record the months you have."],
+      ["补齐缺期后，把前后的时间段合并。", "Join the ranges after filling the gap."],
+    ],
+    gallery: [
+      ["collection-memo.png", "收集备忘录", "Collection memo"],
+      ["post-parser.png", "帖子解析", "Post parser"],
+    ],
+  },
+  {
+    id: "downloads",
+    label: ["管理下载", "Downloads"],
+    title: ["下载停了，先找卡在哪一步", "See what stopped a download"],
+    intro: [
+      "同一批任务里，有的还在下载，有的需要密码。先看任务状态，再选出需要继续处理的项目。",
+      "Some tasks are downloading, while others need a password. Check each status and resume only the tasks that need attention.",
+    ],
+    steps: [
+      ["在下载中心查看不同来源的进度和速度。", "Compare progress and speed in the download center."],
+      ["核对文件和预计大小，再继续处理。", "Review the files and sizes before resuming."],
+    ],
+    gallery: [
+      ["acquisition-tasks-cn.png", "获取任务", "Acquisition tasks"],
+      ["download-center.webp", "下载中心", "Download center"],
+      ["acquisition-plan-cn.png", "继续处理", "Resume tasks"],
+    ],
+  },
+  {
+    id: "organize",
+    label: ["分季整理", "Organize"],
+    title: ["移动之前，先看字幕会跟去哪", "Check where subtitles will end up"],
+    intro: [
+      "一个目录里混着多季动画、字幕和特典。先看每组文件的新位置，遇到同名冲突就停下来检查。",
+      "A folder can hold several seasons, subtitles and extras. Check each destination and review name conflicts before moving anything.",
+    ],
+    steps: [
+      ["扫描目录，核对每一季对应的目标文件夹。", "Scan the folder and review each season’s destination."],
+      [
+        "只勾选确认无误的分组，保留原文件名。",
+        "Choose the confirmed groups and keep the original filenames.",
+      ],
+    ],
+    gallery: [["resource-folder-naming.png", "分季预览", "Season preview"]],
+  },
+];
+
+function showStory(selectedStory) {
+  const story = stories[selectedStory];
+  document
+    .querySelectorAll("[data-story]")
+    .forEach((b, i) => b.setAttribute("aria-pressed", String(i === selectedStory)));
+  $("#case-study").innerHTML = `<div class="study-copy">
+    <div class="topicnum">0${selectedStory + 1} <span>/ 0${stories.length}</span></div>
+    <h3>${text(story.title)}</h3><p>${text(story.intro)}</p>
+    <ol>${story.steps.map((step) => `<li>${text(step)}</li>`).join("")}</ol>
+    <a href="${archive}#2.4.0" class="text-link">${tr("查看 2.4.0 更新说明", "Read the 2.4.0 notes")} ${icon("arrow", 16)}</a>
+    </div><div class="gallery"></div>`;
+  renderGallery(story.gallery, "v24");
+}
+
+// Only file names that passed validGallery reach this function from the manifest.
+// Bind buttons to this gallery's array, not a path from the URL or the DOM.
+function renderGallery(shots, directory) {
+  const gallery = $(".gallery");
+  const choices = shots
+    .map((row, i) => `<button data-page-shot="${i}" aria-pressed="${i === 0}">${text(row.slice(1))}</button>`)
+    .join("");
+  gallery.innerHTML = `<div class="gallery-meta">
+   <div class="shots" role="group" aria-label="${tr("功能截图", "Screenshots")}">${choices}</div>
+   <button class="see" data-zoom>${icon("expand", 14)}${tr("查看大图", "Enlarge")}</button></div>
+   <div class="gallery-stage" aria-live="polite"></div>`;
+  const buttons = document.querySelectorAll("[data-page-shot]");
+  const expand = $(".gallery .see");
+  function display(i) {
+    const [file, cnName, enName] = shots[i];
+    const src = images + directory + "/" + file;
+    buttons.forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+    $(".gallery-stage").innerHTML = photo(src, escapeText(tr(cnName, enName)));
+    expand.dataset.zoom = src;
+    expand.dataset.caption = tr(cnName, enName);
+  }
+  buttons.forEach((b, i) => (b.onclick = () => display(i)));
+  display(0);
+}
+
 function homepage() {
   document.title = tr("Bakabase · 本地媒体管理", "Bakabase · Personal media library");
   $("main").innerHTML = `<section class="hero">
@@ -164,6 +259,14 @@ function homepage() {
      </div>
      <div id="feature-view" aria-live="polite"></div>
    </section>
+   <section id="stories" class="wrap stories">
+     <div class="section-title"><h2>${tr("从补齐连载到整理入库", "From missing issues to a tidy library")}</h2>
+       <div role="group" aria-label="${tr("选择场景", "Use cases")}" class="feature-tabs">
+        ${stories.map((s) => `<button data-story="${s.id}" aria-controls="case-study">${text(s.label)}</button>`).join("")}
+       </div>
+     </div>
+     <div id="case-study" aria-live="polite"></div>
+   </section>
    <section class="wrap latest">
     <div class="section-title"><h2>${tr("最近更新", "Recent updates")}</h2>
      <a href="${archive}" class="text-link">${tr("查看更新日志", "View changelog")}${icon("arrow")}</a>
@@ -171,6 +274,8 @@ function homepage() {
     <div id="recent"></div>
    </section>`;
   showFeature(0);
+  showStory(0);
+  document.querySelectorAll("[data-story]").forEach((b, i) => (b.onclick = () => showStory(i)));
   document.querySelectorAll("[data-tab]").forEach((b, i) => (b.onclick = () => showFeature(i)));
 }
 
@@ -222,6 +327,7 @@ function selectRelease() {
   if (!visibleVersions().includes(selected)) filter = "all";
   renderList();
   renderArticle();
+  window.bakabaseStats?.release(selected.version);
   window.scrollTo(0, 0);
 }
 function renderList() {
@@ -257,8 +363,8 @@ function collectionResult(group) {
 }
 
 const demos = {
-  changelog:
-    () => `<div class="demo">${photo(assets + "changelog.png", tr("应用内更新说明", "In-app release notes"))}</div>`,
+  changelog: () =>
+    `<div class="demo">${photo(assets + "changelog.png", tr("应用内更新说明", "In-app release notes"))}</div>`,
   collection: () => `<div class="demo book-demo">
     <div class="demo-top"><div role="group" class="switch" aria-label="${tr("收录方式", "Collection mode")}">
       <button data-mode="file">${tr("按文件收录", "By file")}</button>
@@ -308,7 +414,7 @@ function renderArticle() {
     `<div class="meta"><span class="pill ${r.channel}">${channelOf(r)}</span><strong>${r.version}</strong><time datetime="${r.date}">${dateOf(r)}</time></div>
     <h2>${text(r.title)}</h2>
     <p class="lead">${text(r.intro)}</p>
-    ${Object.hasOwn(demos, r.demo) ? demos[r.demo]() : ""}
+    ${r.gallery ? '<div class="gallery"></div>' : Object.hasOwn(demos, r.demo) ? demos[r.demo]() : ""}
     <h3 class="notes-title">${tr("本版改动", "Changes in this release")}</h3>
     <ul class="changes">${r.changes
       .map(
@@ -321,11 +427,12 @@ function renderArticle() {
      <p>${tr("在设置中找到应用数据目录，退出 Bakabase 或停止容器，把整个目录备份到另一处。保存在目录外的媒体原件请单独备份。Docker 升级时沿用原来的数据卷和媒体挂载路径。", "Locate the app data folder in Settings. Quit Bakabase or stop the container, then back up that entire folder. Back up media stored elsewhere separately. Keep your data volume and media mounts when updating Docker.")}</p>
     </details>
     <div class="article-actions">
-     <a class="primary" href="${repo}/releases/tag/v${r.version}" ${external}>${icon("github")}${tr("完整说明与下载", "Full notes and downloads")}${icon("jump", 15)}</a>
+     <a class="primary" data-download-option="release_page" href="${repo}/releases/tag/v${r.version}" ${external}>${icon("github")}${tr("完整说明与下载", "Full notes and downloads")}${icon("jump", 15)}</a>
      <button data-copy class="secondary">${icon("link", 16)}${tr("复制链接", "Copy link")}</button>
     </div>
     ${pageTurn()}`;
-  if (r.demo === "collection") {
+  if (r.gallery) renderGallery(r.gallery, "v25");
+  else if (r.demo === "collection") {
     collectionResult(false);
     document
       .querySelectorAll("[data-mode]")
@@ -370,23 +477,36 @@ function downloads() {
   const releaseURL = repo + "/releases/tag/v" + stable.version;
   const releaseFiles = repo + "/releases/download/v" + stable.version + "/Bakabase-" + stable.version + "-";
   const platforms = [
-    ["windows", "Windows x64", tr("安装版", "Installer"), releaseFiles + "win-x64-Setup.exe"],
-    ["windows", "Windows x64", tr("免安装 ZIP", "Portable ZIP"), releaseFiles + "win-x64-Portable.zip"],
-    ["mac", "macOS", "Apple silicon", releaseFiles + "osx-arm64-Setup.pkg"],
-    ["mac", "macOS", "Intel", releaseFiles + "osx-x64-Setup.pkg"],
+    [
+      "windows",
+      "Windows x64",
+      tr("安装版", "Installer"),
+      releaseFiles + "win-x64-Setup.exe",
+      "windows_installer",
+    ],
+    [
+      "windows",
+      "Windows x64",
+      tr("免安装 ZIP", "Portable ZIP"),
+      releaseFiles + "win-x64-Portable.zip",
+      "windows_portable",
+    ],
+    ["mac", "macOS", "Apple silicon", releaseFiles + "osx-arm64-Setup.pkg", "mac_apple"],
+    ["mac", "macOS", "Intel", releaseFiles + "osx-x64-Setup.pkg", "mac_intel"],
     [
       "docker",
       "Docker / NAS",
       tr("安装指南", "Setup guide"),
       repo + "/blob/main/docs/docker-installation.md",
+      "docker_guide",
     ],
   ];
   openDialog(
     tr("下载 Bakabase", "Download Bakabase"),
     `<p>${channelOf(stable)} · ${stable.version}</p>
-  <div class="downloads">${platforms.map(([key, name, type, url]) => `<a href="${url}" ${external}>${icon(key, 20)}<span>${name}</span><small>${type}</small>${icon(key === "docker" ? "jump" : "download", 17)}</a>`).join("")}</div>
+  <div class="downloads">${platforms.map(([key, name, type, url, option]) => `<a data-download-option="${option}" href="${url}" ${external}>${icon(key, 20)}<span>${name}</span><small>${type}</small>${icon(key === "docker" ? "jump" : "download", 17)}</a>`).join("")}</div>
   <div class="dialog-foot"><a href="${releaseURL}" ${external}>${tr("升级说明", "Upgrade notes")}${icon("jump", 15)}</a>
-  ${beta ? `<a href="${repo}/releases/tag/v${beta.version}" ${external}>${tr("获取测试版", "Get the beta")}${icon("jump", 15)}</a>` : ""}</div>`,
+  ${beta ? `<a data-download-option="beta" href="${repo}/releases/tag/v${beta.version}" ${external}>${tr("获取测试版", "Get the beta")}${icon("jump", 15)}</a>` : ""}</div>`,
   );
 }
 function menu(open) {
@@ -396,32 +516,9 @@ function menu(open) {
 }
 function releaseLinks() {
   return `<div class="downloads">
-    <a href="${repo}/releases/latest" ${external}>${tr("下载正式版", "Download the stable release")}${icon("download")}</a>
-    <a href="${repo}/releases" ${external}>${tr("在 GitHub 查看所有版本", "All releases on GitHub")}${icon("jump")}</a>
+    <a data-download-option="stable" href="${repo}/releases/latest" ${external}>${tr("下载正式版", "Download the stable release")}${icon("download")}</a>
+    <a data-download-option="all_releases" href="${repo}/releases" ${external}>${tr("在 GitHub 查看所有版本", "All releases on GitHub")}${icon("jump")}</a>
   </div>`;
-}
-
-// The website and app both read assets/releases.json. Newest first, [zh-CN, en].
-function validRelease(r) {
-  const pair = (a) => Array.isArray(a) && a.length === 2 && a.every((s) => typeof s === "string" && s.trim());
-  return (
-    typeof r?.version === "string" &&
-    /^\d+\.\d+\.\d+(?:-beta(?:\.\d+)?)?$/.test(r.version) &&
-    r.channel === (r.version.includes("-beta") ? "beta" : "stable") &&
-    typeof r.date === "string" &&
-    /^\d{4}-\d{2}-\d{2}$/.test(r.date) &&
-    pair(r.title) &&
-    pair(r.short) &&
-    pair(r.intro) &&
-    (r.announcement === undefined || pair(r.announcement)) &&
-    (r.demo === undefined || typeof r.demo === "string") &&
-    Array.isArray(r.changes) &&
-    r.changes.length > 0 &&
-    r.changes.every(
-      (c) =>
-        Array.isArray(c) && Number.isSafeInteger(c[0]) && c[0] > 0 && pair(c.slice(1, 3)) && pair(c.slice(3)),
-    )
-  );
 }
 
 async function loadReleases() {
@@ -450,10 +547,17 @@ async function loadReleases() {
 }
 
 shell();
+window.bakabaseStats?.start();
 if (logPage)
   $("main").innerHTML =
     `<p role="status" class="wrap latest">${tr("正在加载更新日志…", "Loading release notes…")}</p>`;
-else homepage();
+else {
+  homepage();
+  if (["#features", "#stories"].includes(location.hash)) {
+    const target = $(location.hash);
+    requestAnimationFrame(() => target?.scrollIntoView({ block: "start", behavior: "instant" }));
+  }
+}
 function updateHash() {
   languageSwitch.hash = location.hash;
   $("[data-locale]").href = languageSwitch.href;

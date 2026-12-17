@@ -1,0 +1,82 @@
+.site-privacy {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.markdown-section .site-privacy {
+  display: block;
+  margin-top: 2rem;
+  color: #466382;
+  font-size: 14px;
+}
+.site-privacy:hover {
+  text-decoration: underline;
+}
+#site-consent {
+  position: fixed;
+  z-index: 50;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  right: 16px;
+  box-sizing: border-box;
+  width: min(414px, 100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid #dbe4f1;
+  background: #fff;
+  color: #142442;
+  font:
+    14px/1.55 system-ui,
+    sans-serif;
+  box-shadow: 0 8px 36px #1933571a;
+}
+#site-consent details {
+  margin: 3px 0 11px;
+}
+#site-consent summary {
+  color: #185fbd;
+  font-size: 13px;
+  cursor: pointer;
+}
+#site-consent p {
+  color: #485971;
+  margin: 5px 0 14px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+#site-consent > div {
+  display: flex;
+  gap: 10px;
+}
+#site-consent button {
+  flex: 1;
+  color: #145ec7;
+  font:
+    550 14px/1.5 system-ui,
+    sans-serif;
+  padding: 7px 10px;
+  background: #f0f6ff;
+  border: 1px solid #d7e6fc;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#site-consent button:hover {
+  background: #e0eeff;
+}
+#site-consent button:focus-visible,
+.site-privacy:focus-visible {
+  outline: 2px solid #0963e7;
+  outline-offset: 3px;
+}
+@media (max-width: 560px) {
+  #site-consent {
+    padding: 13px;
+  }
+  body[data-page="docs"] #site-consent {
+    bottom: calc(48px + env(safe-area-inset-bottom));
+  }
+}

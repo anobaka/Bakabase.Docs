@@ -4,16 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Bakabase Docs</title>
+  <link rel="icon" href="../assets/stack.svg?v=4">
+  <link rel="stylesheet" href="../assets/analytics.css">
   <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
   <meta name="description" content="Bakabase Documentation" />
   <meta name="keywords" content="Bakabase, Docs, Documentation" />
   <meta name="robots" content="index,follow" />
   <style>
     .app-name-link { text-decoration: none; }
+    .app-name-link img { height: 26px; width: auto; }
   </style>
   <!-- Docsify -->
 </head>
-<body>
+<body data-page="docs">
   <div id="app"></div>
   <script>
     (function() {
@@ -41,10 +44,12 @@
       }
     })();
   </script>
+  <script src="../assets/analytics.js"></script>
   <script>
     window.$docsify = {
       name: 'Bakabase',
       nameLink: '../',
+      logo: '../assets/wordmark.svg?v=4',
       basePath: new URL('../', location.href).pathname,
       repo: '',
       loadSidebar: true,
@@ -56,6 +61,9 @@
       },
       plugins: [
         function(hook, vm) {
+          hook.doneEach(function() {
+            window.bakabaseStats?.docs(vm.route.path);
+          });
           hook.afterEach(function(html, next) {
             try {
               var m = vm.route.path && vm.route.path.match(/^\/(en|cn)\//);
