@@ -17,8 +17,8 @@ const {
   pages,
 } = require("./content.cjs");
 
-const CSS_VERSION = "5";
-const ASSET_VERSION = "4";
+const CSS_VERSION = "6";
+const ASSET_VERSION = "6";
 
 const paths = {
   arrow: "M4 12h16m-7-7 7 7-7 7",
@@ -89,25 +89,47 @@ function channelOf(release, en) {
   return release.channel === "beta" ? (en ? "Beta" : "测试版") : en ? "Stable" : "正式版";
 }
 
+const shapes = {
+  down: "M9 1h2v10h2V9h2V7h2v4h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3V7h2v2h2v2h2zM1 15h2v3h14v-3h2v5H1z",
+  sun: "M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM2 2h2v1h1v2H3V4H2zM16 2h2v2h-1v1h-2V3h1zM2 16h1v-1h2v2H4v1H2zM15 15h2v1h1v2h-2v-1h-1zM7 5h6v2h2v6h-2v2H7v-2H5V7h2zm1 2v1H7v4h1v1h4v-1h1V8h-1V7z",
+  moon: "M6 1h7v2h-3v2H8v5h2v2h2v1h5v-2h2v4h-2v2h-2v2H6v-2H3v-3H1V7h2V4h3zM15 3h2v2h2v1h-2v2h-2V6h-2V5h2z",
+  next: "M5 3h4v2h2v2h2v2h2v2h-2v2h-2v2H9v2H5z",
+  star: "M8 0h4v4h2v2h2v2h4v4h-4v2h-2v2h-2v4H8v-4H6v-2H4v-2H0V8h4V6h2V4h2z",
+};
+const px = (type, size = 18) =>
+  `<svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="${size}" height="${size}" fill="currentColor" fill-rule="evenodd"><path d="${shapes[type]}"/></svg>`;
+
+function renderBrand(root, homeHref) {
+  return `<a class="brand" href="${homeHref}" aria-label="Bakabase">
+    <img class="wordmark night" src="${root}assets/wordmark.svg?v=${ASSET_VERSION}" width="180" height="30" alt="Bakabase">
+    <img class="wordmark day" src="${root}assets/wordmark-light.svg?v=${ASSET_VERSION}" width="180" height="30" alt="Bakabase">
+  </a>`;
+}
+
+function sprite(root, key, size) {
+  return `<img class="sprite" src="${root}assets/pixel/${key}.svg" width="${size}" height="${size}" alt="">`;
+}
+
 function renderHeader({ lang, root, pageType, switchHref }) {
   const en = lang === "en";
   const tr = (cn, english) => (en ? english : cn);
   const homeHref = en ? root + "en/" : root;
   const changelogHref = en ? root + "en/changelog/" : root + "changelog/";
   const manualHref = root + "docs/#/" + lang + "/";
-  const brand = `<a class="brand" href="${homeHref}" aria-label="Bakabase"><img class="wordmark" src="${root}assets/wordmark.svg?v=${ASSET_VERSION}" width="182" height="28" alt="Bakabase"></a>`;
+  const brand = renderBrand(root, homeHref);
   return `<header id="header"><div class="wrap bar">${brand}
     <nav id="nav" aria-label="${tr("网站导航", "Main navigation")}">
       <a href="${homeHref}" ${pageType === "home" ? 'aria-current="page"' : ""}>${tr("首页", "Home")}</a>
       <a href="${homeHref}#features">${tr("功能一览", "Features")}</a>
-      <a href="${homeHref}#audiences" ${pageType === "use-case" || pageType === "compare" ? 'aria-current="page"' : ""}>${tr("适用场景", "Use cases")}</a>
+      <a href="${homeHref}#audiences" ${pageType === "use-case" || pageType === "compare" ? 'aria-current="page"' : ""}>${tr("使用场景", "Use cases")}</a>
       <a href="${changelogHref}" ${pageType === "changelog" ? 'aria-current="page"' : ""}>${tr("更新日志", "Changelog")}</a>
       <a href="${manualHref}" ${external}>${tr("使用文档", "Docs")}${icon("jump", 14)}</a>
     </nav>
     <div class="tools">
+      <button data-theme-toggle aria-label="${tr("切换到白天", "Switch to day")}" hidden>${px("sun", 20)}</button>
       <a data-locale aria-label="${tr("Switch to English", "切换到中文")}" href="${switchHref}">${icon("globe", 17)}${tr("EN", "中文")}</a>
       <a class="gh" aria-label="GitHub" href="${REPO}" ${external}>${icon("github", 21)}</a>
-      <button data-download class="nav-download" aria-label="${tr("下载", "Get the app")}">${icon("download", 16)}<span>${tr("下载", "Get the app")}</span></button>
+      <button data-download class="nav-download" aria-label="${tr("下载", "Get the app")}">${px("down", 15)}<span>${tr("下载", "Get the app")}</span></button>
       <button class="mobile" aria-label="${tr("导航菜单", "Menu")}" aria-expanded="false" aria-controls="nav">${icon("more", 23)}</button>
     </div></div></header>`;
 }
@@ -120,7 +142,7 @@ function renderFooter({ lang, root }) {
   const acgHref = (en ? root + "en/" : root) + "use-cases/acg/";
   const creatorHref = (en ? root + "en/" : root) + "use-cases/creator-assets/";
   const fanHref = (en ? root + "en/" : root) + "use-cases/fan-archive/";
-  const brand = `<a class="brand" href="${homeHref}" aria-label="Bakabase"><img class="wordmark" src="${root}assets/wordmark.svg?v=${ASSET_VERSION}" width="182" height="28" alt="Bakabase"></a>`;
+  const brand = renderBrand(root, homeHref);
   return `<footer><div class="wrap footer">${brand}
    <div>
      <a href="${acgHref}">${tr("ACG 方案", "ACG")}</a>
@@ -129,7 +151,7 @@ function renderFooter({ lang, root }) {
      <a href="${REPO}" ${external}>GitHub (GPL v3)</a>
      <a href="${manualHref}" ${external}>${tr("使用文档", "Docs")}</a>
      <a href="${REPO}/issues" ${external}>${tr("反馈问题", "Report an issue")}</a>
-   </div></div></footer>`;
+   </div><a class="top" href="#header" aria-label="${tr("回到顶部", "Back to top")}">${icon("down", 16)}</a></div></footer>`;
 }
 
 function renderDocument({
@@ -152,10 +174,10 @@ function renderDocument({
   const canonicalUrl = SITE_ORIGIN + canonicalPath;
   const cnUrl = SITE_ORIGIN + cnPath;
   const enUrl = SITE_ORIGIN + enPath;
-  const ogImage = SITE_ORIGIN + "/assets/library.png";
+  const ogImage = SITE_ORIGIN + "/assets/night.png";
   const slugAttr = slug ? ` data-slug="${escapeText(slug)}"` : "";
   return `<!doctype html>
-<html lang="${htmlLang}">
+<html lang="${htmlLang}" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -175,13 +197,21 @@ function renderDocument({
     <meta name="twitter:title" content="${escapeText(title)}" />
     <meta name="twitter:description" content="${escapeText(description)}" />
     <meta name="twitter:image" content="${ogImage}" />
+    <script>
+      try {
+        const theme = new URLSearchParams(location.search).get("theme");
+        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
+        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
     ${headExtra}
     <link rel="icon" href="${root}assets/stack.svg?v=${ASSET_VERSION}" />
     <link rel="stylesheet" href="${root}assets/site.css?v=${CSS_VERSION}" />
-    <link rel="stylesheet" href="${root}assets/analytics.css" />
+    <link rel="stylesheet" href="${root}assets/${pageType === "changelog" ? "journal" : "guide"}.css?v=${CSS_VERSION}" />
+    <link rel="stylesheet" href="${root}assets/analytics.css?v=${CSS_VERSION}" />
     <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>
     <script defer src="${root}assets/release-schema.js"></script>
-    <script defer src="${root}assets/analytics.js"></script>
+    <script defer src="${root}assets/analytics.js?v=${CSS_VERSION}"></script>
     <script defer src="${root}assets/site.js?v=${CSS_VERSION}"></script>
   </head>
   <body data-page="${escapeText(pageType)}" data-root="${escapeText(root)}" data-prerendered="true"${slugAttr}>
@@ -264,30 +294,102 @@ function renderHomePage(lang, releases) {
   const firstStory = stories[0];
   const firstShot = firstStory.gallery[0];
 
-  const recentRows = [current, current === stable ? beta : stable]
-    .filter(Boolean)
+  const extra = releases.find((row) => row !== beta && row !== stable);
+  const recentRows = releases
+    .filter((row) => row === beta || row === stable || row === extra)
     .map(
       (r) =>
-        `<a href="${changelogHref}#${r.version}" class="release-row"><span class="pill ${r.channel}">${channelOf(r, en)}</span><span class="num">${r.version}</span><b>${escapeText(r.title[idx])}</b><time datetime="${r.date}">${dateOf(r, en)}</time>${icon("arrow", 20)}</a>`,
+        `<a href="${changelogHref}#${r.version}" class="release-row"><span class="pill ${r.channel}">${channelOf(r, en)}</span><span class="num">v${r.version}</span><b>${escapeText(r.title[idx])}</b><time datetime="${r.date}">${dateOf(r, en)}</time>${icon("arrow", 20)}</a>`,
     )
     .join("");
 
   const mainHtml = `<section class="hero">
-   <div class="wrap intro">
+   <div class="scene" role="img" aria-label="${escapeText(copy.artAlt)}">
+  <img class="night" src="${root}assets/night.png" fetchpriority="high" width="1962" height="801" alt="">
+  <img class="day" src="${root}assets/day.png" decoding="async" width="1964" height="801" alt="">
+  <div class="stars">${[
+    [49, 12, 10],
+    [36, 38, 7],
+    [6, 16, 6],
+    [42, 63, 5],
+    [89, 23, 6],
+    [85, 13, 8],
+    [93, 52, 5],
+    [31, 13, 4],
+  ]
+    .map(([x, y, w], i) => `<i style="--x:${x}%;--y:${y}%;--w:${w}px;--d:${i * -0.7}s"></i>`)
+    .join("")}</div>
+ </div>
+ <div class="wrap intro">
     <div class="hero-copy">
       <a class="news" href="${changelogHref}#${current.version}">
-        <span>${escapeText(current.version)}</span>${escapeText((current.announcement || current.short)[idx])}${icon("right", 14)}
+        <span>${px("star", 12)} v${escapeText(current.version)}</span><strong>${escapeText((current.announcement || current.short)[idx])}</strong>${icon("right", 15)}
       </a>
-      <p class="eyebrow">${escapeText(copy.eyebrow)}</p>
       <h1>${escapeText(copy.h1Top)}<br><em>${escapeText(copy.h1Em)}</em></h1>
-      <p>${escapeText(copy.lead)}</p>
+      <p>${copy.heroLines.map(escapeText).join('<br class="wide-break">')}</p>
       <div class="actions">
-        <button class="primary" data-download>${icon("download")}${escapeText(copy.ctaPrimary)}</button>
-        <a class="secondary" href="#audiences">${escapeText(copy.ctaSecondary)}${icon("down", 16)}</a>
+        <button class="primary" data-download>${px("down")}${escapeText(copy.ctaPrimary)}</button>
+        <a class="secondary" href="#features">${escapeText(copy.ctaSecondary)}${icon("down", 16)}</a>
       </div>
-      <div class="platforms">${copy.platforms.map(([k, label]) => `<span>${icon(k, 17)}${escapeText(label)}</span>`).join("")}</div>
+      <div class="platforms">${copy.platforms.map(([k, label]) => `<span title="${escapeText(label)}">${icon(k, k === "docker" ? 21 : 16)}${{ windows: "Windows", mac: "macOS", docker: "Docker" }[k]}</span>`).join("")}</div>
     </div>
-    <div class="art"><img src="${root}assets/library.png" fetchpriority="high" width="1448" height="1086" alt="${escapeText(copy.artAlt)}"></div>
+   </div></section>
+
+   <section id="features" aria-label="${escapeText(copy.featuresTitle)}">
+     <div class="dock">
+       <div class="wrap feature-tabs" role="group" aria-label="${tr("选择功能", "Choose a feature")}">
+         ${features.map((f, i) => `<button data-tab="${i}" aria-controls="feature-view" aria-pressed="${i === 0}">${sprite(root, f.key, 40)}<span><b>${escapeText(f.label[idx])}</b><small>${escapeText(f.caption[idx])}</small></span></button>`).join("")}
+       </div>
+     </div>
+     <div id="feature-view" class="wrap" aria-live="polite">
+       <div class="feature-copy">
+         <div class="mini">${px("next", 13)}${escapeText(firstFeature.label[idx])}<span class="pill beta">${escapeText(firstFeature.badge[idx])}</span></div>
+         <h3>${escapeText(firstFeature.title[idx])}</h3>
+         <p>${escapeText(firstFeature.desc[idx])}</p>
+         <button class="text-link" data-zoom="${root}imgs/${firstFeature.img[idx]}" data-caption="${escapeText(firstFeature.label[idx])}">${icon("expand", 16)}${tr("查看大图", "View screenshot")}</button>
+       </div>
+       <button class="frame frame-${firstFeature.key}" data-zoom="${root}imgs/${firstFeature.img[idx]}" data-caption="${escapeText(firstFeature.label[idx])}" aria-label="${tr("放大", "Enlarge ") + escapeText(firstFeature.label[idx])}"><span class="clip"><img src="${root}imgs/${firstFeature.img[idx]}" alt="${escapeText(firstFeature.title[idx])}"></span></button>
+     </div>
+     <div class="sr-only">
+       ${features
+         .slice(1)
+         .map((f) => `<h3>${escapeText(f.title[idx])}</h3><p>${escapeText(f.desc[idx])}</p>`)
+         .join("")}
+     </div>
+   </section>
+
+   <section id="stories" class="stories"><div class="wrap">
+     <div class="section-title"><h2>${escapeText(copy.storiesTitle)}</h2>
+       <div role="group" aria-label="${tr("选择场景", "Use cases")}" class="story-tabs">
+        ${stories.map((s, i) => `<button data-story="${s.id}" aria-controls="case-study" aria-pressed="${i === 0}">${sprite(root, s.id, 24)}${escapeText(s.label[idx])}</button>`).join("")}
+       </div>
+     </div>
+     <div id="case-study" aria-live="polite">
+       <div class="study-copy">
+         <div class="topicnum">${px("next", 13)}${escapeText(firstStory.label[idx])}</div>
+         <h3>${escapeText(firstStory.title[idx])}</h3>
+         <p>${escapeText(firstStory.intro[idx])}</p>
+         <ol>${firstStory.steps.map((step) => `<li>${escapeText(step[idx])}</li>`).join("")}</ol>
+         <a href="${changelogHref}#2.4.0" class="text-link">${tr("查看 2.4.0 更新说明", "Read the 2.4.0 notes")} ${icon("arrow", 16)}</a>
+       </div>
+       <div class="gallery">
+         <div class="gallery-meta">
+           <div class="shots" role="group" aria-label="${tr("功能截图", "Screenshots")}">
+             ${firstStory.gallery.map((row, i) => `<button data-page-shot="${i}" aria-pressed="${i === 0}">${escapeText(row[idx + 1])}</button>`).join("")}
+           </div>
+           <button class="see" data-zoom="${root}imgs/v24/${firstShot[0]}" data-caption="${escapeText(firstShot[idx + 1])}">${icon("expand", 14)}${tr("查看大图", "Enlarge")}</button>
+         </div>
+         <div class="gallery-stage" aria-live="polite">
+           <button class="photo" data-zoom="${root}imgs/v24/${firstShot[0]}" data-caption="${escapeText(firstShot[idx + 1])}"><img src="${root}imgs/v24/${firstShot[0]}" alt="${escapeText(firstShot[idx + 1])}"><span>${icon("expand", 16)}</span></button>
+         </div>
+       </div>
+     </div>
+     <div class="sr-only">
+       ${stories
+         .slice(1)
+         .map((s) => `<h3>${escapeText(s.title[idx])}</h3><p>${escapeText(s.intro[idx])}</p>`)
+         .join("")}
+     </div>
    </div></section>
 
    <section id="how-it-works" class="wrap how-section">
@@ -325,27 +427,10 @@ function renderHomePage(lang, releases) {
      </div>
    </section>
 
-   <section id="features" class="wrap">
-     <div class="section-title"><h2>${escapeText(copy.featuresTitle)}</h2>
-      <div class="feature-tabs">${features.map((f, i) => `<button data-tab="${i}" aria-controls="feature-view" aria-pressed="${i === 0}">${icon(f.key, 17)}${escapeText(f.label[idx])}</button>`).join("")}</div>
-     </div>
-     <div id="feature-view" aria-live="polite">
-       <div class="feature-copy">
-         <div class="mini">${icon(firstFeature.key, 21)}${escapeText(firstFeature.label[idx])}<span class="pill beta">${escapeText(firstFeature.badge[idx])}</span></div>
-         <h3>${escapeText(firstFeature.title[idx])}</h3>
-         <p>${escapeText(firstFeature.desc[idx])}</p>
-         <button class="text-link" data-zoom="${root}imgs/${firstFeature.img[idx]}" data-caption="${escapeText(firstFeature.label[idx])}">${icon("expand", 16)}${tr("查看大图", "View screenshot")}</button>
-       </div>
-       <button class="frame frame-${firstFeature.key}" data-zoom="${root}imgs/${firstFeature.img[idx]}" data-caption="${escapeText(firstFeature.label[idx])}" aria-label="${tr("放大", "Enlarge ") + escapeText(firstFeature.label[idx])}"><span class="clip"><img src="${root}imgs/${firstFeature.img[idx]}" alt="${escapeText(firstFeature.title[idx])}"></span></button>
-     </div>
-     <div class="sr-only">
-       ${features.slice(1).map((f) => `<h3>${escapeText(f.title[idx])}</h3><p>${escapeText(f.desc[idx])}</p>`).join("")}
-     </div>
-   </section>
-
    <section id="audiences" class="wrap audiences">
      <div class="section-head">
        <h2>${escapeText(copy.audiencesTitle)}</h2>
+       <p>${escapeText(copy.lead)}</p>
        <p>${escapeText(copy.audiencesLead)}</p>
      </div>
      <div class="audience-grid">
@@ -375,37 +460,6 @@ function renderHomePage(lang, releases) {
            )
            .join("")}
        </div>
-     </div>
-   </section>
-
-   <section id="stories" class="wrap stories">
-     <div class="section-title"><h2>${escapeText(copy.storiesTitle)}</h2>
-       <div role="group" aria-label="${tr("选择场景", "Use cases")}" class="feature-tabs">
-        ${stories.map((s, i) => `<button data-story="${s.id}" aria-controls="case-study" aria-pressed="${i === 0}">${escapeText(s.label[idx])}</button>`).join("")}
-       </div>
-     </div>
-     <div id="case-study" aria-live="polite">
-       <div class="study-copy">
-         <div class="topicnum">01 <span>/ 0${stories.length}</span></div>
-         <h3>${escapeText(firstStory.title[idx])}</h3>
-         <p>${escapeText(firstStory.intro[idx])}</p>
-         <ol>${firstStory.steps.map((step) => `<li>${escapeText(step[idx])}</li>`).join("")}</ol>
-         <a href="${changelogHref}#2.4.0" class="text-link">${tr("查看 2.4.0 更新说明", "Read the 2.4.0 notes")} ${icon("arrow", 16)}</a>
-       </div>
-       <div class="gallery">
-         <div class="gallery-meta">
-           <div class="shots" role="group" aria-label="${tr("功能截图", "Screenshots")}">
-             ${firstStory.gallery.map((row, i) => `<button data-page-shot="${i}" aria-pressed="${i === 0}">${escapeText(row[idx + 1])}</button>`).join("")}
-           </div>
-           <button class="see" data-zoom="${root}imgs/v24/${firstShot[0]}" data-caption="${escapeText(firstShot[idx + 1])}">${icon("expand", 14)}${tr("查看大图", "Enlarge")}</button>
-         </div>
-         <div class="gallery-stage" aria-live="polite">
-           <button class="photo" data-zoom="${root}imgs/v24/${firstShot[0]}" data-caption="${escapeText(firstShot[idx + 1])}"><img src="${root}imgs/v24/${firstShot[0]}" alt="${escapeText(firstShot[idx + 1])}"><span>${icon("expand", 16)}</span></button>
-         </div>
-       </div>
-     </div>
-     <div class="sr-only">
-       ${stories.slice(1).map((s) => `<h3>${escapeText(s.title[idx])}</h3><p>${escapeText(s.intro[idx])}</p>`).join("")}
      </div>
    </section>
 
@@ -584,9 +638,7 @@ function renderTopicPage(key, lang) {
       }
       if (sec.cards) {
         body += `<div class="fact-grid">${sec.cards
-          .map(
-            ([h, p]) => `<div class="fact-card"><h3>${escapeText(h)}</h3><p>${formatInline(p)}</p></div>`,
-          )
+          .map(([h, p]) => `<div class="fact-card"><h3>${escapeText(h)}</h3><p>${formatInline(p)}</p></div>`)
           .join("")}</div>`;
       }
       if (sec.shots) {
@@ -628,7 +680,7 @@ function renderTopicPage(key, lang) {
       <p>${tr("开源（GNU GPL v3），原文件留在原处。先挑一个小目录试收录，确认满意再扩展到整个硬盘或 NAS。", "Open source (GNU GPL v3) with files kept in place. Test on a small folder first, then scale up to drives or NAS.")}</p>
     </div>
     <div class="actions">
-      <button class="primary" data-download>${icon("download")}${tr("下载 Bakabase", "Download Bakabase")}</button>
+      <button class="primary" data-download>${px("down")}${tr("下载 Bakabase", "Download Bakabase")}</button>
       <a class="secondary" data-download-option="best_practices" href="${REPO}/blob/main/docs/${en ? "best-practices.en.md" : "best-practices.md"}" ${external}>${tr("阅读最佳实践", "Best practices")}${icon("jump", 15)}</a>
     </div>
   </section>`;
@@ -644,7 +696,7 @@ function renderTopicPage(key, lang) {
       <h1>${escapeText(copy.h1)}</h1>
       <p class="lead">${escapeText(copy.lead)}</p>
       <div class="actions">
-        <button class="primary" data-download>${icon("download")}${tr("下载 Bakabase", "Download Bakabase")}</button>
+        <button class="primary" data-download>${px("down")}${tr("下载 Bakabase", "Download Bakabase")}</button>
         <a class="secondary" href="${homeHref}">${tr("返回官网首页", "Back to homepage")}</a>
       </div>
       ${heroMedia}

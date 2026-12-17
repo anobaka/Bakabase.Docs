@@ -94,8 +94,16 @@ test("all static entry points load site assets cleanly with valid canonicals and
     assert.ok(mainMatch && mainMatch[1].trim().length > 200, "non-empty main: " + file);
     assert.match(mainMatch[1], /<h1[\s>]/, "h1 present: " + file);
     assert.match(html, /<link rel="canonical" href="https:\/\/www\.bakabase\.com\/[^"]*" \/>/, file);
-    assert.match(html, /<link rel="alternate" hreflang="zh-CN" href="https:\/\/www\.bakabase\.com\/[^"]*" \/>/, file);
-    assert.match(html, /<link rel="alternate" hreflang="en" href="https:\/\/www\.bakabase\.com\/en\/[^"]*" \/>/, file);
+    assert.match(
+      html,
+      /<link rel="alternate" hreflang="zh-CN" href="https:\/\/www\.bakabase\.com\/[^"]*" \/>/,
+      file,
+    );
+    assert.match(
+      html,
+      /<link rel="alternate" hreflang="en" href="https:\/\/www\.bakabase\.com\/en\/[^"]*" \/>/,
+      file,
+    );
 
     const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     assert.ok(ldMatch, "JSON-LD present: " + file);
@@ -139,13 +147,19 @@ async function render(page, lang, data = records, hash = "") {
   const location = new URL((page === "home" ? "" : "changelog/") + "?lang=" + lang + hash, base);
   const nodes = new Map();
   const get = (key) => {
-    if (!nodes.has(key)) nodes.set(key, { dataset: {} });
+    if (!nodes.has(key))
+      nodes.set(key, {
+        dataset: {},
+        setAttribute(k, v) {
+          this[k] = v;
+        },
+      });
     return nodes.get(key);
   };
   const document = {
     querySelector: get,
     querySelectorAll: () => [],
-    documentElement: {},
+    documentElement: { dataset: { theme: "dark" } },
     body: { dataset: { page } },
     addEventListener() {},
   };
@@ -289,7 +303,6 @@ test("historical screenshots have bilingual labels and a project-relative zoom t
   assert.equal(get(".gallery .see").dataset.zoom, "../imgs/v25/" + first[0]);
 });
 
-
 test("homepage JSON-LD includes SoftwareApplication and FAQPage in both languages", () => {
   for (const [file, expectedLang] of [
     ["index.html", "zh-CN"],
@@ -319,11 +332,48 @@ test("download dialog links locale-appropriate Docker guide and first-library gu
   }
 });
 
-
 test("rendered public HTML never exposes internal strategy or review terminology", () => {
   const forbidden =
     /第一梯队|第二梯队|Second Tier|Documented Workflow|Configurable Setup|官方示例|官方最佳实践支撑|通用配置场景|产品事实|能力边界|边界说明|is claimed|unverified|不虚构|不贬低|额外承诺/;
   for (const file of staticPages) {
     assert.doesNotMatch(read(file), forbidden, "internal term leaked in " + file);
   }
+});
+
+test("all page types include the arcade wordmark, theme control and their own assets", () => {
+  for (const file of staticPages) {
+    const html = read(file);
+    assert.match(html, /data-theme="dark"/);
+    assert.match(html, /data-theme-toggle/);
+    assert.match(html, /assets\/wordmark-light\.svg/);
+    assert.match(html, /assets\/wordmark\.svg/);
+    assert.ok(html.includes(file.includes("changelog/") ? "assets/journal.css" : "assets/guide.css"));
+    assert.ok(!html.includes("preview-data.js"));
+  }
+  for (const p of ["assets/night.png", "assets/day.png"]) checkPhoto(p);
+  for (const file of ["index.html", "en/index.html"]) {
+    const html = read(file);
+    assert.match(html, /assets\/night\.png/);
+    assert.match(html, /assets\/day\.png/);
+    assert.equal((html.match(/data-tab="/g) || []).length, 4);
+    assert.equal((html.match(/data-story="/g) || []).length, 3);
+    for (const id of ["features", "stories", "audiences", "how-it-works", "beta", "faq"])
+      assert.ok(html.includes('id="' + id + '"'));
+  }
+  for (const css of ["assets/guide.css", "assets/journal.css"]) {
+    for (const [, ref] of read(css).matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
+      checkFile(path.join("assets", ref));
+    }
+  }
+});
+
+test("theme changes work even when the browser refuses to save settings", async () => {
+  const { context, get } = await render("home", "cn");
+  const button = get("[data-theme-toggle]");
+  assert.equal(context.document.documentElement.dataset.theme, "dark");
+  button.onclick();
+  assert.equal(context.document.documentElement.dataset.theme, "light");
+  assert.match(button.title, /夜晚/);
+  button.onclick();
+  assert.equal(context.document.documentElement.dataset.theme, "dark");
 });

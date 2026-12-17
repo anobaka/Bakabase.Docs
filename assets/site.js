@@ -74,32 +74,82 @@ function icon(name, size = 18) {
   const fill = Boolean(brands[name]);
   return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="${fill ? "currentColor" : "none"}" stroke="${fill ? "none" : "currentColor"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${brands[name] || paths[name]}"/></svg>`;
 }
-const brand = `<a class="brand" href="${index}" aria-label="Bakabase"><img class="wordmark" src="${assets}wordmark.svg?v=4" width="182" height="28" alt="Bakabase"></a>`;
-const download = `<button class="primary" data-download>${icon("download")}${tr("下载 Bakabase", "Download Bakabase")}</button>`;
-const languageSwitch = new URL(location.href);
-if (en) languageSwitch.searchParams.delete("lang");
-else languageSwitch.searchParams.set("lang", "en");
+const shapes = {
+  down: "M9 1h2v10h2V9h2V7h2v4h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3V7h2v2h2v2h2zM1 15h2v3h14v-3h2v5H1z",
+  sun: "M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM2 2h2v1h1v2H3V4H2zM16 2h2v2h-1v1h-2V3h1zM2 16h1v-1h2v2H4v1H2zM15 15h2v1h1v2h-2v-1h-1zM7 5h6v2h2v6h-2v2H7v-2H5V7h2zm1 2v1H7v4h1v1h4v-1h1V8h-1V7z",
+  moon: "M6 1h7v2h-3v2H8v5h2v2h2v1h5v-2h2v4h-2v2h-2v2H6v-2H3v-3H1V7h2V4h3zM15 3h2v2h2v1h-2v2h-2V6h-2V5h2z",
+  next: "M5 3h4v2h2v2h2v2h2v2h-2v2h-2v2H9v2H5z",
+  star: "M8 0h4v4h2v2h2v2h4v4h-4v2h-2v2h-2v4H8v-4H6v-2H4v-2H0V8h4V6h2V4h2z",
+};
+const px = (type, size = 18) =>
+  `<svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="${size}" height="${size}" fill="currentColor" fill-rule="evenodd"><path d="${shapes[type]}"/></svg>`;
+const sprite = (key, size = 42) =>
+  `<img class="sprite" src="${assets}pixel/${key}.svg" width="${size}" height="${size}" alt="">`;
+const brand = `<a class="brand" href="${index}" aria-label="Bakabase"><img class="wordmark night" src="${assets}wordmark.svg?v=6" width="180" height="30" alt="Bakabase"><img class="wordmark day" src="${assets}wordmark-light.svg?v=6" width="180" height="30" alt="Bakabase"></a>`;
+const download = `<button class="primary" data-download>${px("down", 18)}${tr("下载 Bakabase", "Download Bakabase")}</button>`;
+const languageSwitch = new URL(prerendered ? $("[data-locale]").href : location.href);
+if (!prerendered && en) languageSwitch.searchParams.delete("lang");
+else if (!prerendered) languageSwitch.searchParams.set("lang", "en");
 document.documentElement.lang = en ? "en" : "zh-CN";
-
+const root = document.documentElement;
+function setTheme(mode, remember = false) {
+  const isLight = mode === "light";
+  root.dataset.theme = mode;
+  const b = $("[data-theme-toggle]");
+  const title = isLight ? tr("切换到夜晚", "Switch to night") : tr("切换到白天", "Switch to day");
+  b.hidden = false;
+  b.setAttribute("aria-label", title);
+  b.title = title;
+  b.innerHTML = px(isLight ? "moon" : "sun", 20);
+  if (remember) {
+    try {
+      localStorage.setItem("bb.021a.theme", mode);
+    } catch {}
+    const here = new URL(location.href);
+    if (here.searchParams.has("theme")) {
+      here.searchParams.set("theme", mode);
+      try {
+        history.replaceState(null, "", here.href);
+      } catch {}
+    }
+  }
+  if (languageSwitch.searchParams.has("theme")) languageSwitch.searchParams.set("theme", mode);
+  $("[data-locale]").href = languageSwitch.href;
+}
 function shell() {
   $("header").innerHTML = `<div class="wrap bar">${brand}
-    <nav id="nav" aria-label="${tr("网站导航", "Main navigation")}">
-      <a href="${index}" ${!logPage ? 'aria-current="page"' : ""}>${tr("首页", "Home")}</a>
-      <a href="${index}#features">${tr("功能一览", "Features")}</a>
-      <a href="${index}#stories">${tr("使用场景", "Use cases")}</a>
-      <a href="${archive}" ${logPage ? 'aria-current="page"' : ""}>${tr("更新日志", "Changelog")}</a>
-      <a href="${manual}" ${external}>${tr("使用文档", "Docs")}${icon("jump", 14)}</a>
-    </nav>
-    <div class="tools">
-      <a data-locale aria-label="${tr("Switch to English", "切换到中文")}" href="${languageSwitch.href}">${icon("globe", 17)}${tr("EN", "中文")}</a>
-      <a class="gh" aria-label="GitHub" href="${repo}" ${external}>${icon("github", 21)}</a>
-      <button data-download class="nav-download" aria-label="${tr("下载", "Get the app")}">${icon("download", 16)}<span>${tr("下载", "Get the app")}</span></button>
-      <button class="mobile" aria-label="${tr("导航菜单", "Menu")}" aria-expanded="false" aria-controls="nav">${icon("more", 23)}</button>
-    </div></div>`;
+  <nav id="nav" aria-label="${tr("网站导航", "Main navigation")}">
+    <a href="${index}" ${!logPage ? 'aria-current="page"' : ""}>${tr("首页", "Home")}</a>
+    <a href="${index}#features">${tr("功能一览", "Features")}</a>
+    <a href="${index}#stories">${tr("使用场景", "Use cases")}</a>
+    <a href="${archive}" ${logPage ? 'aria-current="page"' : ""}>${tr("更新日志", "Changelog")}</a>
+    <a href="${manual}" ${external}>${tr("使用文档", "Docs")}${icon("jump", 14)}</a>
+  </nav>
+  <div class="tools">
+    <button data-theme-toggle></button>
+    <a data-locale aria-label="${tr("Switch to English", "切换到中文")}" href="${languageSwitch.href}">${icon("globe", 17)}${tr("EN", "中文")}</a>
+    <a class="gh" aria-label="GitHub" href="${repo}" ${external}>${icon("github", 21)}</a>
+    <button data-download class="nav-download" aria-label="${tr("下载", "Get the app")}">${px("down", 15)}<span>${tr("下载", "Get the app")}</span></button>
+    <button class="mobile" aria-label="${tr("导航菜单", "Menu")}" aria-expanded="false" aria-controls="nav">${icon("more", 24)}</button>
+  </div></div>`;
   $("footer").innerHTML = `<div class="wrap footer">${brand}
-   <div><a href="${repo}" ${external}>GitHub</a>
-   <a href="${manual}" ${external}>${tr("使用文档", "Docs")}</a>
-   <a href="${repo}/issues" ${external}>${tr("反馈问题", "Report an issue")}</a></div></div>`;
+  <div><a href="${manual}" ${external}>${tr("使用文档", "Docs")}</a>
+  <a href="${repo}/issues" ${external}>${tr("反馈问题", "Report an issue")}</a>
+  <a href="${repo}" ${external}>${icon("github", 18)} GitHub ${icon("jump", 14)}</a></div>
+  <a class="top" aria-label="${tr("回到顶部", "Back to top")}" href="#header">${icon("down", 17)}</a>
+  </div>`;
+}
+function bindShell() {
+  languageSwitch.hash = location.hash;
+  setTheme(root.dataset.theme === "light" ? "light" : "dark");
+  $("[data-theme-toggle]").onclick = () => setTheme(root.dataset.theme === "light" ? "dark" : "light", true);
+  $("footer .top").onclick = (e) => {
+    e.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  };
 }
 
 const features = [
@@ -154,7 +204,7 @@ function showFeature(i) {
   const pillClass = i < 3 ? "beta" : "stable";
   document.querySelectorAll("[data-tab]").forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
   $("#feature-view").innerHTML = `<div class="feature-copy">
-    <div class="mini">${icon(key, 21)}${text(label)}${badge ? `<span class="pill ${pillClass}">${text(badge)}</span>` : ""}</div>
+    <div class="mini">${px("next", 13)}${text(label)}${badge ? `<span class="pill ${pillClass}">${text(badge)}</span>` : ""}</div>
     <h3>${text(title)}</h3><p>${text(desc)}</p>
     <button class="text-link" data-zoom="${images + img}" data-caption="${text(label)}">${icon("expand", 16)}${tr("查看大图", "View screenshot")}</button></div>
     <button class="frame frame-${key}" data-zoom="${images + img}" data-caption="${text(label)}" aria-label="${tr("放大", "Enlarge ") + text(label)}"><span class="clip"><img src="${images + img}" alt="${text(title)}"></span></button>`;
@@ -220,7 +270,7 @@ function showStory(selectedStory) {
     .querySelectorAll("[data-story]")
     .forEach((b, i) => b.setAttribute("aria-pressed", String(i === selectedStory)));
   $("#case-study").innerHTML = `<div class="study-copy">
-    <div class="topicnum">0${selectedStory + 1} <span>/ 0${stories.length}</span></div>
+    <div class="topicnum">${px("next", 13)}${text(story.label)}</div>
     <h3>${text(story.title)}</h3><p>${text(story.intro)}</p>
     <ol>${story.steps.map((step) => `<li>${text(step)}</li>`).join("")}</ol>
     <a href="${archive}#2.4.0" class="text-link">${tr("查看 2.4.0 更新说明", "Read the 2.4.0 notes")} ${icon("arrow", 16)}</a>
@@ -253,56 +303,112 @@ function renderGallery(shots, directory) {
   display(0);
 }
 
+const captions = [
+  ["补全资料，选择来源", "Covers and source priority"],
+  ["按标签、语言、片长查找", "Tags, languages and runtime"],
+  ["看详情，排片单", "Metadata and watchlists"],
+  ["跨设备搜索与播放", "Search and play across devices"],
+];
 function homepage() {
-  document.title = tr("Bakabase · 本地媒体管理", "Bakabase · Personal media library");
+  document.title = tr("Bakabase · 个人媒体库", "Bakabase · Personal media library");
   $("main").innerHTML = `<section class="hero">
-   <div class="wrap intro">
-    <div class="hero-copy">
-      <a class="news" href="${archive}">
-        <span>${tr("更新日志", "Changelog")}</span>${tr("查看最近更新", "Recent updates")}${icon("right", 14)}
-      </a>
-      <h1>${tr("散落各处的收藏，", "Your collection,")}<br><em>${tr("一搜就找到。", "one search away.")}</em></h1>
-      <p>${tr("用 Bakabase 把电脑和 NAS 上的电影、漫画、音乐和游戏整理成一个媒体库，文件留在原处。", "Bring movies, comics, music and games from your PC and NAS into one searchable library. Files stay where they are.")}</p>
-      <div class="actions">${download}<a class="secondary" href="#features">${tr("探索功能", "Explore features")}${icon("down", 16)}</a></div>
-      <div class="platforms">${["windows", "mac", "docker"].map((p, i) => `<span>${icon(p, 17)}${["Windows", "macOS", "Docker"][i]}</span>`).join("")}</div>
-    </div>
-    <div class="art"><img src="${assets}library.png" fetchpriority="high" width="1448" height="1086" alt="${tr("装着画册、电影、唱片和游戏手柄的蓝色文件夹", "Books, film, a record and a gamepad in a blue folder")}"></div>
-   </div></section>
-   <section id="features" class="wrap">
-     <div class="section-title"><h2>${tr("看看 Bakabase 能做什么", "Explore Bakabase")}</h2>
-      <div class="feature-tabs">${features.map(([key, label], i) => `<button data-tab="${i}" aria-controls="feature-view">${icon(key, 17)}${text(label)}</button>`).join("")}</div>
-     </div>
-     <div id="feature-view" aria-live="polite"></div>
-   </section>
-   <section id="stories" class="wrap stories">
-     <div class="section-title"><h2>${tr("从补齐连载到整理入库", "From missing issues to a tidy library")}</h2>
-       <div role="group" aria-label="${tr("选择场景", "Use cases")}" class="feature-tabs">
-        ${stories.map((s) => `<button data-story="${s.id}" aria-controls="case-study">${text(s.label)}</button>`).join("")}
-       </div>
-     </div>
-     <div id="case-study" aria-live="polite"></div>
-   </section>
-   <section class="wrap latest">
-    <div class="section-title"><h2>${tr("最近更新", "Recent updates")}</h2>
-     <a href="${archive}" class="text-link">${tr("查看更新日志", "View changelog")}${icon("arrow")}</a>
-    </div>
-    <div id="recent"></div>
-   </section>`;
+ <div class="scene" aria-hidden="true">
+  <img class="night" src="${assets}night.png" fetchpriority="high" width="1962" height="801" alt="">
+  <img class="day" src="${assets}day.png" width="1964" height="801" alt="">
+  <div class="stars">${[
+    [49, 12, 10],
+    [36, 38, 7],
+    [6, 16, 6],
+    [42, 63, 5],
+    [89, 23, 6],
+    [85, 13, 8],
+    [93, 52, 5],
+    [31, 13, 4],
+  ]
+    .map(([x, y, w], i) => `<i style="--x:${x}%;--y:${y}%;--w:${w}px;--d:${i * -0.7}s"></i>`)
+    .join("")}</div>
+ </div>
+ <div class="wrap intro"><div class="hero-copy">
+   <a class="news" href="${archive}">${tr("查看最近更新", "Latest release")}${icon("right", 15)}</a>
+   <h1>${tr("收藏再多，", "Your collection,")}<br><em>${tr("一搜就找到。", "one search away.")}</em></h1>
+   <p>${tr("把电脑和 NAS 上的电影、漫画、音乐和游戏，<br class=wide-break>收进同一个媒体库。文件留在原处。", "Bring movies, comics, music and games from your PC and NAS into one searchable library. Your files stay where they are.")}</p>
+   <div class="actions">${download}<a class="secondary" href="#features">${tr("探索功能", "Explore features")}${icon("down", 17)}</a></div>
+   <div class="platforms">${["windows", "mac", "docker"].map((p, i) => `<span>${icon(p, i === 2 ? 21 : 16)}${["Windows", "macOS", "Docker"][i]}</span>`).join("")}</div>
+ </div></div>
+ </section>
+ <section id="features" aria-label="${tr("功能一览", "Features")}">
+   <div class="dock"><div class="wrap feature-tabs" role="group" aria-label="${tr("选择功能", "Choose a feature")}">
+   ${features.map(([key, label], i) => `<button data-tab="${i}" aria-controls="feature-view">${sprite(key, 40)}<span><b>${text(label)}</b><small>${text(captions[i])}</small></span></button>`).join("")}
+   </div></div>
+   <div id="feature-view" class="wrap" aria-live="polite"></div>
+ </section>
+ <section id="stories" class="stories">
+  <div class="wrap">
+  <div class="section-title"><h2>${tr("从追更到归档", "From new issues to neatly filed seasons")}</h2>
+   <div class="story-tabs" role="group" aria-label="${tr("选择场景", "Use cases")}">
+    ${stories.map((s) => `<button data-story="${s.id}" aria-controls="case-study">${sprite(s.id, 24)}${text(s.label)}</button>`).join("")}
+   </div></div>
+   <div id="case-study" aria-live="polite"></div></div>
+ </section>
+ <section class="wrap latest">
+   <div class="section-title"><h2>${tr("最近更新", "Recent updates")}</h2><a class="text-link" href="${archive}">${tr("全部更新日志", "All releases")}${icon("arrow", 18)}</a></div>
+   <div id="recent"></div>
+ </section>`;
   showFeature(0);
   showStory(0);
-  document.querySelectorAll("[data-story]").forEach((b, i) => (b.onclick = () => showStory(i)));
-  document.querySelectorAll("[data-tab]").forEach((b, i) => (b.onclick = () => showFeature(i)));
 }
-
+function bindHome() {
+  document.querySelectorAll("[data-story]").forEach((b, i) => (b.onclick = () => showStory(i)));
+  document.querySelectorAll("[data-tab]").forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        showFeature(i);
+        if ($("#feature-view").getBoundingClientRect().top > window.innerHeight * 0.45) {
+          $("#features").scrollIntoView({
+            block: "start",
+            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+          });
+        }
+      }),
+  );
+  for (const group of [".feature-tabs", ".story-tabs"]) {
+    const tabs = [...document.querySelectorAll(group + " button")];
+    tabs.forEach((button, i) =>
+      button.addEventListener("keydown", (event) => {
+        const shift = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+        if (!shift) return;
+        event.preventDefault();
+        const target = tabs[(i + shift + tabs.length) % tabs.length];
+        target.focus({ preventScroll: true });
+        target.click();
+      }),
+    );
+  }
+  const sections = [$(".hero"), $("#features"), $("#stories")],
+    links = [...document.querySelectorAll("#nav a")].slice(0, 3);
+  function highlight() {
+    let current = 0;
+    for (const [i, section] of sections.entries())
+      if (section.getBoundingClientRect().top < window.innerHeight * 0.31) current = i;
+    links.forEach((link, i) =>
+      i === current ? link.setAttribute("aria-current", "page") : link.removeAttribute("aria-current"),
+    );
+  }
+  if (typeof window.requestAnimationFrame === "function") {
+    window.addEventListener("scroll", highlight, { passive: true });
+    highlight();
+  }
+}
 function recentReleases() {
   $(".news").href = archive + "#" + current.version;
   $(".news").innerHTML =
-    `<span>${current.version}</span>${text(current.announcement || current.short)}${icon("right", 14)}`;
-  $("#recent").innerHTML = [current, current === stable ? beta : stable]
-    .filter(Boolean)
+    `<span>${px("star", 12)} v${current.version}</span><strong>${text(current.announcement || current.short)}</strong>${icon("right", 15)}`;
+  const extra = releaseList.find((item) => item !== stable && item !== beta);
+  const releases = releaseList.filter((r) => r === stable || r === beta || r === extra);
+  $("#recent").innerHTML = releases
     .map(
       (r) =>
-        `<a href="${archive}#${r.version}" class="release-row"><span class="pill ${r.channel}">${channelOf(r)}</span><span class="num">${r.version}</span><b>${text(r.title)}</b><time>${dateOf(r)}</time>${icon("arrow", 20)}</a>`,
+        `<a href="${archive}#${r.version}" class="release-row"><span class="pill ${r.channel}">${channelOf(r)}</span><span class="num">v${r.version}</span><b>${text(r.title)}</b><time>${dateOf(r)}</time>${icon("arrow", 18)}</a>`,
     )
     .join("");
 }
@@ -356,7 +462,10 @@ function renderList() {
     )
     .join("");
   const active = $(".versions [aria-current]");
-  $(".versions").scrollLeft = active.offsetLeft - $(".versions").offsetLeft;
+  const rail = $(".versions");
+  if (active && rail.scrollWidth > rail.clientWidth) rail.scrollLeft = active.offsetLeft - rail.offsetLeft;
+  if (active && rail.scrollHeight > rail.clientHeight)
+    rail.scrollTop = Math.max(0, active.offsetTop - (rail.clientHeight - active.offsetHeight) / 2);
 }
 
 function collectionResult(group) {
@@ -553,7 +662,7 @@ async function loadReleases() {
     stable = releaseList.find((r) => r.channel === "stable");
     if (!stable) throw new Error("Missing stable release");
   } catch {
-    if (!topicPage) {
+    if (!topicPage && !prerendered) {
       $(logPage ? "main" : "#recent").innerHTML = `<section class="wrap latest">
         <p>${tr("暂时无法加载更新日志。", "Release notes are temporarily unavailable.")}</p>
         ${releaseLinks()}
@@ -566,15 +675,16 @@ async function loadReleases() {
 }
 
 function hydrateHome() {
-  document.querySelectorAll("[data-story]").forEach((b, i) => (b.onclick = () => showStory(i)));
-  document.querySelectorAll("[data-tab]").forEach((b, i) => (b.onclick = () => showFeature(i)));
-  document.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => collectionResult(b.dataset.mode === "folder")));
+  document
+    .querySelectorAll("[data-mode]")
+    .forEach((b) => (b.onclick = () => collectionResult(b.dataset.mode === "folder")));
   if (stories[0]?.gallery?.length && document.querySelectorAll("[data-page-shot]").length) {
     renderGallery(stories[0].gallery, "v24");
   }
 }
 
 if (!prerendered) shell();
+bindShell();
 window.bakabaseStats?.start();
 if (logPage) {
   if (!prerendered) {
@@ -584,16 +694,15 @@ if (logPage) {
 } else if (!topicPage) {
   if (prerendered) hydrateHome();
   else homepage();
+  bindHome();
   if (["#features", "#stories", "#audiences", "#faq", "#beta", "#how-it-works"].includes(location.hash)) {
     const target = $(location.hash);
     requestAnimationFrame(() => target?.scrollIntoView({ block: "start", behavior: "instant" }));
   }
 }
 function updateHash() {
-  if (!prerendered) {
-    languageSwitch.hash = location.hash;
-    $("[data-locale]").href = languageSwitch.href;
-  }
+  languageSwitch.hash = location.hash;
+  $("[data-locale]").href = languageSwitch.href;
   if (logPage && selected) selectRelease();
 }
 window.addEventListener("hashchange", updateHash);

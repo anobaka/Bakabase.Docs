@@ -10,12 +10,13 @@ const homeCopy = {
     description:
       "面向 ACG 人群的开源（GNU GPL v3）本地媒体管理工具。整理电脑、多硬盘与 NAS 上的动画、漫画、图集、音声、小说及本地与 Steam 游戏，原文件留在原处；也适用于粉丝圈物料归档与自媒体复杂影音素材管理。",
     eyebrow: "开源（GNU GPL v3）· 原文件留在原处",
-    h1Top: "散落各处的 ACG 收藏，",
+    h1Top: "收藏再多，",
+    heroLines: ["把电脑和 NAS 上的电影、漫画、音乐和游戏，", "收进同一个媒体库。文件留在原处。"],
     h1Em: "一搜就找到。",
     lead: "用开源的 Bakabase 把电脑、多块硬盘和 NAS 上的动画、漫画、图集、音声、小说以及本地与 Steam 游戏整理成统一媒体库。原文件留在原处，不复制、不锁死目录。",
     ctaPrimary: "下载 Bakabase",
-    ctaSecondary: "浏览场景示例",
-    artAlt: "装着动画、漫画、画册、音声与收藏卡片的 Bakabase 蓝色文件夹",
+    ctaSecondary: "探索功能",
+    artAlt: "山坡上的像素收藏店，屋顶有绿色 B 字招牌",
     platforms: [
       ["windows", "Windows x64"],
       ["mac", "macOS (Apple / Intel)"],
@@ -28,7 +29,7 @@ const homeCopy = {
     featuresTitle: "看看 Bakabase 能做什么",
     audiencesTitle: "谁在用 Bakabase",
     audiencesLead: "无论你在整理动画漫画与游戏，管理剪辑素材包，还是归档直拍与写真，Bakabase 都能按你的目录习惯把文件变成可搜索的资料库。",
-    storiesTitle: "从补齐连载到整理入库",
+    storiesTitle: "从追更到归档",
     betaTitle: "2.5 测试版正在打磨的新体验",
     betaLead: "以下特性已在 2.5.0-beta 通道持续更新；正式版入口目前仍为 2.4.0，使用前请核对所装通道。",
     faqTitle: "常见问题",
@@ -42,12 +43,13 @@ const homeCopy = {
     description:
       "Open-source (GNU GPL v3) local media manager built for ACG collectors. Organize anime, manga, artwork, audio works, ebooks, and local or Steam games across PCs, drives, and NAS while keeping files in place—also adaptable for fan archives and creator asset libraries.",
     eyebrow: "Open Source (GNU GPL v3) · Files stay in place",
-    h1Top: "Your ACG collection,",
+    h1Top: "Your collection,",
+    heroLines: ["Bring movies, comics, music and games from your PC and NAS into one searchable library. Your files stay where they are."],
     h1Em: "one search away.",
     lead: "Bring anime, manga, artwork, audio works, ebooks, and local or Steam games across PCs, drives, and NAS into one searchable library. Your original files stay untouched.",
     ctaPrimary: "Download Bakabase",
-    ctaSecondary: "Explore use cases",
-    artAlt: "Bakabase blue folder holding anime, manga, art books, audio works, and collection cards",
+    ctaSecondary: "Explore features",
+    artAlt: "A pixel-art media shop on a hill with a lime B on its roof",
     platforms: [
       ["windows", "Windows x64"],
       ["mac", "macOS (Apple / Intel)"],
@@ -60,7 +62,7 @@ const homeCopy = {
     featuresTitle: "Explore what Bakabase can do",
     audiencesTitle: "Who uses Bakabase",
     audiencesLead: "Whether you collect anime, manga, and games, organize editing assets, or archive fancams and photo sets, Bakabase adapts to your folders and fields.",
-    storiesTitle: "From missing issues to a tidy library",
+    storiesTitle: "From new issues to neatly filed seasons",
     betaTitle: "What’s new in 2.5 Beta",
     betaLead: "These capabilities are actively rolling out on the 2.5.0-beta channel while 2.4.0 remains the stable release.",
     faqTitle: "Frequently asked questions",
@@ -75,6 +77,7 @@ const homeCopy = {
 const features = [
   {
     key: "layers",
+    caption: ["补全资料，选择来源", "Covers and source priority"],
     label: ["元数据与属性", "Metadata & Fields"],
     title: ["补全作品资料，自己定来源优先级", "Enrich metadata and control every source"],
     desc: [
@@ -86,6 +89,7 @@ const features = [
   },
   {
     key: "search",
+    caption: ["按标签、语言、片长查找", "Tags, languages and runtime"],
     label: ["嵌套组合筛选", "Nested Filters"],
     title: ["按作者、字幕、状态或可用秒数精准筛", "Filter by creator, subtitles, status, or duration"],
     desc: [
@@ -97,6 +101,7 @@ const features = [
   },
   {
     key: "video",
+    caption: ["看详情，排片单", "Metadata and watchlists"],
     label: ["详情与播放列表", "Details & Playlists"],
     title: ["每部作品都有资料页，片单随时排好队", "A tailored page for every title and playlist"],
     desc: [
@@ -108,6 +113,7 @@ const features = [
   },
   {
     key: "devices",
+    caption: ["跨设备搜索与播放", "Search and play across devices"],
     label: ["多硬盘与 NAS", "Drives & NAS"],
     title: ["文件放在不同设备，也能一起找、本地播", "Search across drives and NAS, play locally"],
     desc: [

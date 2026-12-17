@@ -80,3 +80,28 @@
     bottom: calc(48px + env(safe-area-inset-bottom));
   }
 }
+
+body:not([data-page="docs"]) #site-consent {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--glow);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 9px;
+  box-shadow: 0 10px 48px #07031e4d;
+}
+body:not([data-page="docs"]) #site-consent summary {
+  color: var(--violet);
+}
+body:not([data-page="docs"]) #site-consent p {
+  color: var(--text);
+}
+body:not([data-page="docs"]) #site-consent button {
+  color: var(--ink);
+  background: var(--surface2);
+  border-color: var(--line);
+  border-radius: 6px;
+}
+body:not([data-page="docs"]) #site-consent button:is(:hover, :focus-visible) {
+  color: var(--accent);
+  border-color: var(--violet);
+}

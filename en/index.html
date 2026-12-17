@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,22 +14,33 @@
     <meta property="og:title" content="Bakabase · Open-Source Local Media Manager for ACG Collections" />
     <meta property="og:description" content="Open-source (GNU GPL v3) local media manager built for ACG collectors. Organize anime, manga, artwork, audio works, ebooks, and local or Steam games across PCs, drives, and NAS while keeping files in place—also adaptable for fan archives and creator asset libraries." />
     <meta property="og:url" content="https://www.bakabase.com/en/" />
-    <meta property="og:image" content="https://www.bakabase.com/assets/library.png" />
+    <meta property="og:image" content="https://www.bakabase.com/assets/night.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Bakabase · Open-Source Local Media Manager for ACG Collections" />
     <meta name="twitter:description" content="Open-source (GNU GPL v3) local media manager built for ACG collectors. Organize anime, manga, artwork, audio works, ebooks, and local or Steam games across PCs, drives, and NAS while keeping files in place—also adaptable for fan archives and creator asset libraries." />
-    <meta name="twitter:image" content="https://www.bakabase.com/assets/library.png" />
+    <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
+    <script>
+      try {
+        const theme = new URLSearchParams(location.search).get("theme");
+        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
+        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
     
-    <link rel="icon" href="../assets/stack.svg?v=4" />
-    <link rel="stylesheet" href="../assets/site.css?v=5" />
-    <link rel="stylesheet" href="../assets/analytics.css" />
+    <link rel="icon" href="../assets/stack.svg?v=6" />
+    <link rel="stylesheet" href="../assets/site.css?v=6" />
+    <link rel="stylesheet" href="../assets/guide.css?v=6" />
+    <link rel="stylesheet" href="../assets/analytics.css?v=6" />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Bakabase","url":"https://www.bakabase.com/en/","applicationCategory":"MultimediaApplication","operatingSystem":"Windows x64, macOS (Apple Silicon, Intel), Linux (Docker)","softwareVersion":"2.4.0","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"inLanguage":"en","description":"Open-source (GNU GPL v3) local media manager built for ACG collectors. Organize anime, manga, artwork, audio works, ebooks, and local or Steam games across PCs, drives, and NAS while keeping files in place—also adaptable for fan archives and creator asset libraries.","downloadUrl":"https://github.com/anobaka/Bakabase/releases/latest","codeRepository":"https://github.com/anobaka/Bakabase","featureList":["Index anime, manga, artwork, audio works, ebooks, and games by title, season, volume, or file while keeping originals in place","Custom properties, creator Data Cards, and nested AND/OR filters","Metadata enrichment from Bangumi, TMDB, and DLsite","Health score checks, collection gap memos, and anime season folder previews","Local multi-version game management and synced Steam library backlog","Footage, photo, SFX, BPM/mood music, and previewable project pack organization","Multi-drive and NAS Docker unified search with local path-mapped playback"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Bakabase and who is it built for?","acceptedAnswer":{"@type":"Answer","text":"Bakabase is an open-source (GNU GPL v3) local media manager built primarily for ACG collectors to organize anime, manga, artwork, audio works, ebooks, and local or Steam games across PCs, drives, and NAS. Fan communities can also organize fancams, stages, and photo sets with custom properties, while creators can manage footage, photos, SFX, music, and project template packs."}},{"@type":"Question","name":"Can Bakabase manage anime, manga, audio works, ebooks, and games together?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can choose a different indexing granularity per folder—by season for anime, by volume for manga, by album for audio, by book or chapter for ebooks, or by title folder for games—and search across all of them using shared properties."}},{"@type":"Question","name":"Does Bakabase support local games and Steam library sync?","acceptedAnswer":{"@type":"Answer","text":"Yes. Local games can be indexed per title or version with regex rules to target the game launcher instead of uninstallers. With your Steam API Key and 64-bit Steam ID, Bakabase syncs your Steam library, playtime, install status, and developers so local and Steam games share one backlog. Note: synced entries may include free games you played (not a purchase receipt), headless Docker cannot inspect another PC’s Steam folder, and mod management is not included."}},{"@type":"Question","name":"Will Bakabase copy or move my original media files?","acceptedAnswer":{"@type":"Answer","text":"No. Indexing, assigning items to multiple libraries or collections, and cross-device search all keep original files in place. Files are only renamed or moved when you explicitly preview and confirm an organization, rename, or acquisition delivery task."}},{"@type":"Question","name":"Do I need a NAS to use Bakabase?","acceptedAnswer":{"@type":"Answer","text":"No. The Windows and macOS all-in-one desktop app runs its own local server and can also index mounted NAS shares directly. Docker on a NAS or always-on server is only needed when you want access while your desktop PC is turned off."}},{"@type":"Question","name":"How do fan archives and content creators use Bakabase?","acceptedAnswer":{"@type":"Answer","text":"Fans organize fancams, stages, and photo sets in place using custom member, event, type, and version fields. Creators index video clips, photos, SFX, music (BPM/mood), and project template packs—setting rules so clicking a template folder plays Preview.mp4—and reuse assets via collections. Note: automatic facial/visual recognition and NLE timeline sync are not built in, and rating JPEGs does not modify RAW/XMP files."}},{"@type":"Question","name":"Is Bakabase completely offline, and what data does the website collect?","acceptedAnswer":{"@type":"Answer","text":"Bakabase runs locally or self-hosted without forcing cloud uploads of your media, though metadata enhancers, downloads, Steam sync, and component installs use the network, and AI data flow depends on your configured model. Website analytics use PostHog (EU), stay off by default (opt-in only), and never record sessions or full URLs."}},{"@type":"Question","name":"What is the difference between 2.4 Stable and 2.5 Beta?","acceptedAnswer":{"@type":"Answer","text":"2.4.0 Stable includes flexible indexing, metadata enhancers, nested filters, health checks, duplicate comparison, download/acquisition flows, anime season organization, local & Steam game management, and multi-device NAS playback. 2.5.0-beta adds detail layout presets and responsive mobile view, colored search tabs, redesigned playlists, 4-scope source priorities, batch rule copy, a bilingual MCP Server, and optional instance password lock."}}]}]}</script>
     <script defer src="../assets/release-schema.js"></script>
-    <script defer src="../assets/analytics.js"></script>
-    <script defer src="../assets/site.js?v=5"></script>
+    <script defer src="../assets/analytics.js?v=6"></script>
+    <script defer src="../assets/site.js?v=6"></script>
   </head>
   <body data-page="home" data-root="../" data-prerendered="true">
-    <header id="header"><div class="wrap bar"><a class="brand" href="../en/" aria-label="Bakabase"><img class="wordmark" src="../assets/wordmark.svg?v=4" width="182" height="28" alt="Bakabase"></a>
+    <header id="header"><div class="wrap bar"><a class="brand" href="../en/" aria-label="Bakabase">
+    <img class="wordmark night" src="../assets/wordmark.svg?v=6" width="180" height="30" alt="Bakabase">
+    <img class="wordmark day" src="../assets/wordmark-light.svg?v=6" width="180" height="30" alt="Bakabase">
+  </a>
     <nav id="nav" aria-label="Main navigation">
       <a href="../en/" aria-current="page">Home</a>
       <a href="../en/#features">Features</a>
@@ -38,27 +49,82 @@
       <a href="../docs/#/en/" target="_blank" rel="noopener noreferrer">Docs<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
     </nav>
     <div class="tools">
+      <button data-theme-toggle aria-label="Switch to day" hidden><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" fill-rule="evenodd"><path d="M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM2 2h2v1h1v2H3V4H2zM16 2h2v2h-1v1h-2V3h1zM2 16h1v-1h2v2H4v1H2zM15 15h2v1h1v2h-2v-1h-1zM7 5h6v2h2v6h-2v2H7v-2H5V7h2zm1 2v1H7v4h1v1h4v-1h1V8h-1V7z"/></svg></button>
       <a data-locale aria-label="切换到中文" href="../"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z"/></svg>中文</a>
       <a class="gh" aria-label="GitHub" href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.56v-2c-3.25.7-3.94-1.35-3.94-1.35-.54-1.36-1.31-1.72-1.31-1.72-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.05 1.8 2.74 1.28 3.42.98.11-.76.41-1.28.74-1.57-2.6-.3-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.2-3.15-.11-.29-.51-1.48.12-3.11 0 0 .99-.32 3.22 1.2a11 11 0 0 1 5.85 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.63.24 2.82.12 3.11.75.82 1.2 1.87 1.2 3.15 0 4.5-2.74 5.49-5.35 5.78.42.36.8 1.08.8 2.17v3.02c0 .31.22.68.81.56A11.7 11.7 0 0 0 12 .6Z"/></svg></a>
-      <button data-download class="nav-download" aria-label="Get the app"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Get the app</span></button>
+      <button data-download class="nav-download" aria-label="Get the app"><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="15" height="15" fill="currentColor" fill-rule="evenodd"><path d="M9 1h2v10h2V9h2V7h2v4h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3V7h2v2h2v2h2zM1 15h2v3h14v-3h2v5H1z"/></svg><span>Get the app</span></button>
       <button class="mobile" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div></div></header>
     <main><section class="hero">
-   <div class="wrap intro">
+   <div class="scene" role="img" aria-label="A pixel-art media shop on a hill with a lime B on its roof">
+  <img class="night" src="../assets/night.png" fetchpriority="high" width="1962" height="801" alt="">
+  <img class="day" src="../assets/day.png" decoding="async" width="1964" height="801" alt="">
+  <div class="stars"><i style="--x:49%;--y:12%;--w:10px;--d:0s"></i><i style="--x:36%;--y:38%;--w:7px;--d:-0.7s"></i><i style="--x:6%;--y:16%;--w:6px;--d:-1.4s"></i><i style="--x:42%;--y:63%;--w:5px;--d:-2.0999999999999996s"></i><i style="--x:89%;--y:23%;--w:6px;--d:-2.8s"></i><i style="--x:85%;--y:13%;--w:8px;--d:-3.5s"></i><i style="--x:93%;--y:52%;--w:5px;--d:-4.199999999999999s"></i><i style="--x:31%;--y:13%;--w:4px;--d:-4.8999999999999995s"></i></div>
+ </div>
+ <div class="wrap intro">
     <div class="hero-copy">
       <a class="news" href="../en/changelog/#2.5.0-beta.74">
-        <span>2.5.0-beta.74</span>Illustrated release notes<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        <span><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="12" height="12" fill="currentColor" fill-rule="evenodd"><path d="M8 0h4v4h2v2h2v2h4v4h-4v2h-2v2h-2v4H8v-4H6v-2H4v-2H0V8h4V6h2V4h2z"/></svg> v2.5.0-beta.74</span><strong>Illustrated release notes</strong><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </a>
-      <p class="eyebrow">Open Source (GNU GPL v3) · Files stay in place</p>
-      <h1>Your ACG collection,<br><em>one search away.</em></h1>
-      <p>Bring anime, manga, artwork, audio works, ebooks, and local or Steam games across PCs, drives, and NAS into one searchable library. Your original files stay untouched.</p>
+      <h1>Your collection,<br><em>one search away.</em></h1>
+      <p>Bring movies, comics, music and games from your PC and NAS into one searchable library. Your files stay where they are.</p>
       <div class="actions">
-        <button class="primary" data-download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Download Bakabase</button>
-        <a class="secondary" href="#audiences">Explore use cases<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+        <button class="primary" data-download><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor" fill-rule="evenodd"><path d="M9 1h2v10h2V9h2V7h2v4h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3V7h2v2h2v2h2zM1 15h2v3h14v-3h2v5H1z"/></svg>Download Bakabase</button>
+        <a class="secondary" href="#features">Explore features<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
       </div>
-      <div class="platforms"><span><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4 10.5 2.8V11H2zm9.6-1.4L22 1v10H11.6ZM2 12h8.5v8.2L2 19zm9.6 0H22v10l-10.4-1.6Z"/></svg>Windows x64</span><span><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.4 1c.1 1.1-.4 2.5-1.2 3.4-.8 1-2 1.6-3.2 1.5-.2-1.2.4-2.5 1.2-3.4A5 5 0 0 1 17.4 1ZM21 17c-.5 1.5-1.3 2.9-2.2 4-1 1.3-2 2.2-3.5 2.1-1.3 0-2-.9-3.5-.9s-2.3.9-3.5.9c-1.5.1-2.6-1.2-3.6-2.6-3-4.4-3.6-10-1.1-12.6a5.6 5.6 0 0 1 4.5-2.2c1.5 0 2.7.96 3.8.96 1 0 2.7-1.12 4.6-1.04a5.7 5.7 0 0 1 4.4 2.37c-4 2.4-3.3 7.4.1 9Z"/></svg>macOS (Apple / Intel)</span><span><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 10h3V7h3v3h1V7h3v3h1V7h3v3h2V8h-2V5h-3v2h-1V4H8v2H4v4H1Zm0 1h15c1.7 0 2.8-.2 3.4-.8-.5-1.2-.3-2.8.3-3.7 1.7.9 2.1 2 2.2 3.1.9-.1 1.6.2 2.1.5-.3 1-1.7 2.1-3.6 2.2C18.7 17.8 15.2 20 9 20 4 20 1.5 17.3 1 11Z"/></svg>Linux / NAS Docker</span></div>
+      <div class="platforms"><span title="Windows x64"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4 10.5 2.8V11H2zm9.6-1.4L22 1v10H11.6ZM2 12h8.5v8.2L2 19zm9.6 0H22v10l-10.4-1.6Z"/></svg>Windows</span><span title="macOS (Apple / Intel)"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.4 1c.1 1.1-.4 2.5-1.2 3.4-.8 1-2 1.6-3.2 1.5-.2-1.2.4-2.5 1.2-3.4A5 5 0 0 1 17.4 1ZM21 17c-.5 1.5-1.3 2.9-2.2 4-1 1.3-2 2.2-3.5 2.1-1.3 0-2-.9-3.5-.9s-2.3.9-3.5.9c-1.5.1-2.6-1.2-3.6-2.6-3-4.4-3.6-10-1.1-12.6a5.6 5.6 0 0 1 4.5-2.2c1.5 0 2.7.96 3.8.96 1 0 2.7-1.12 4.6-1.04a5.7 5.7 0 0 1 4.4 2.37c-4 2.4-3.3 7.4.1 9Z"/></svg>macOS</span><span title="Linux / NAS Docker"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 10h3V7h3v3h1V7h3v3h1V7h3v3h2V8h-2V5h-3v2h-1V4H8v2H4v4H1Zm0 1h15c1.7 0 2.8-.2 3.4-.8-.5-1.2-.3-2.8.3-3.7 1.7.9 2.1 2 2.2 3.1.9-.1 1.6.2 2.1.5-.3 1-1.7 2.1-3.6 2.2C18.7 17.8 15.2 20 9 20 4 20 1.5 17.3 1 11Z"/></svg>Docker</span></div>
     </div>
-    <div class="art"><img src="../assets/library.png" fetchpriority="high" width="1448" height="1086" alt="Bakabase blue folder holding anime, manga, art books, audio works, and collection cards"></div>
+   </div></section>
+
+   <section id="features" aria-label="Explore what Bakabase can do">
+     <div class="dock">
+       <div class="wrap feature-tabs" role="group" aria-label="Choose a feature">
+         <button data-tab="0" aria-controls="feature-view" aria-pressed="true"><img class="sprite" src="../assets/pixel/layers.svg" width="40" height="40" alt=""><span><b>Metadata &amp; Fields</b><small>Covers and source priority</small></span></button><button data-tab="1" aria-controls="feature-view" aria-pressed="false"><img class="sprite" src="../assets/pixel/search.svg" width="40" height="40" alt=""><span><b>Nested Filters</b><small>Tags, languages and runtime</small></span></button><button data-tab="2" aria-controls="feature-view" aria-pressed="false"><img class="sprite" src="../assets/pixel/video.svg" width="40" height="40" alt=""><span><b>Details &amp; Playlists</b><small>Metadata and watchlists</small></span></button><button data-tab="3" aria-controls="feature-view" aria-pressed="false"><img class="sprite" src="../assets/pixel/devices.svg" width="40" height="40" alt=""><span><b>Drives &amp; NAS</b><small>Search and play across devices</small></span></button>
+       </div>
+     </div>
+     <div id="feature-view" class="wrap" aria-live="polite">
+       <div class="feature-copy">
+         <div class="mini"><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="13" height="13" fill="currentColor" fill-rule="evenodd"><path d="M5 3h4v2h2v2h2v2h2v2h-2v2h-2v2H9v2H5z"/></svg>Metadata &amp; Fields<span class="pill beta">2.4 Enhancers · 2.5 Beta Priority UI</span></div>
+         <h3>Enrich metadata and control every source</h3>
+         <p>Fetch covers, tags, and descriptions from sources like Bangumi, TMDB, and DLsite alongside your own custom fields. In 2.5 Beta, set source priorities and empty-value fallback per library or per title.</p>
+         <button class="text-link" data-zoom="../imgs/v25/priority.png" data-caption="Metadata &amp; Fields"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>View screenshot</button>
+       </div>
+       <button class="frame frame-layers" data-zoom="../imgs/v25/priority.png" data-caption="Metadata &amp; Fields" aria-label="Enlarge Metadata &amp; Fields"><span class="clip"><img src="../imgs/v25/priority.png" alt="Enrich metadata and control every source"></span></button>
+     </div>
+     <div class="sr-only">
+       <h3>Filter by creator, subtitles, status, or duration</h3><p>Combine nested AND/OR condition groups across anime, manga, audio, games, or video footage. In 2.5 Beta, color-code and reorder your saved search tabs.</p><h3>A tailored page for every title and playlist</h3><p>Keep cover art, ratings, custom fields, and library memberships in one place, opening files in the built-in viewer or your local apps. 2.5 Beta adds three desktop presets, responsive mobile layout, and a dual-pane playlist manager.</p><h3>Search across drives and NAS, play locally</h3><p>Pair your desktop with a NAS Docker server to search libraries together. Map network paths so your local player opens NAS originals with companion subtitles while files stay where they are.</p>
+     </div>
+   </section>
+
+   <section id="stories" class="stories"><div class="wrap">
+     <div class="section-title"><h2>From new issues to neatly filed seasons</h2>
+       <div role="group" aria-label="Use cases" class="story-tabs">
+        <button data-story="collection" aria-controls="case-study" aria-pressed="true"><img class="sprite" src="../assets/pixel/collection.svg" width="24" height="24" alt="">Missing issues</button><button data-story="downloads" aria-controls="case-study" aria-pressed="false"><img class="sprite" src="../assets/pixel/downloads.svg" width="24" height="24" alt="">Downloads</button><button data-story="organize" aria-controls="case-study" aria-pressed="false"><img class="sprite" src="../assets/pixel/organize.svg" width="24" height="24" alt="">Organize</button>
+       </div>
+     </div>
+     <div id="case-study" aria-live="polite">
+       <div class="study-copy">
+         <div class="topicnum"><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="13" height="13" fill="currentColor" fill-rule="evenodd"><path d="M5 3h4v2h2v2h2v2h2v2h-2v2h-2v2H9v2H5z"/></svg>Missing issues</div>
+         <h3>Spot the missing issue</h3>
+         <p>The collection has August and October, with a gap in September. When the next post arrives, check its extracted text and attachments.</p>
+         <ol><li>Record the months you have.</li><li>Join the ranges after filling the gap.</li></ol>
+         <a href="../en/changelog/#2.4.0" class="text-link">Read the 2.4.0 notes <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+       </div>
+       <div class="gallery">
+         <div class="gallery-meta">
+           <div class="shots" role="group" aria-label="Screenshots">
+             <button data-page-shot="0" aria-pressed="true">Collection memo</button><button data-page-shot="1" aria-pressed="false">Post parser</button>
+           </div>
+           <button class="see" data-zoom="../imgs/v24/collection-memo.png" data-caption="Collection memo"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Enlarge</button>
+         </div>
+         <div class="gallery-stage" aria-live="polite">
+           <button class="photo" data-zoom="../imgs/v24/collection-memo.png" data-caption="Collection memo"><img src="../imgs/v24/collection-memo.png" alt="Collection memo"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
+         </div>
+       </div>
+     </div>
+     <div class="sr-only">
+       <h3>See what stopped a download</h3><p>Some tasks are downloading, while others need a password. Check each status and resume only the tasks that need attention.</p><h3>Check where subtitles will end up</h3><p>A folder can hold several seasons, subtitles and extras. Check each destination and review name conflicts before moving anything.</p>
+     </div>
    </div></section>
 
    <section id="how-it-works" class="wrap how-section">
@@ -96,27 +162,10 @@
      </div>
    </section>
 
-   <section id="features" class="wrap">
-     <div class="section-title"><h2>Explore what Bakabase can do</h2>
-      <div class="feature-tabs"><button data-tab="0" aria-controls="feature-view" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Metadata &amp; Fields</button><button data-tab="1" aria-controls="feature-view" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg>Nested Filters</button><button data-tab="2" aria-controls="feature-view" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6q0-2 2-2h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2ZM10 9l5 3-5 3z"/></svg>Details &amp; Playlists</button><button data-tab="3" aria-controls="feature-view" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 16H4q-2 0-2-2V5q0-2 2-2h13q2 0 2 2V6M8 16v4m-3 0h6M15 9h6q1 0 1 1v10q0 1-1 1h-6q-1 0-1-1V10q0-1 1-1ZM18 18h.01"/></svg>Drives &amp; NAS</button></div>
-     </div>
-     <div id="feature-view" aria-live="polite">
-       <div class="feature-copy">
-         <div class="mini"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Metadata &amp; Fields<span class="pill beta">2.4 Enhancers · 2.5 Beta Priority UI</span></div>
-         <h3>Enrich metadata and control every source</h3>
-         <p>Fetch covers, tags, and descriptions from sources like Bangumi, TMDB, and DLsite alongside your own custom fields. In 2.5 Beta, set source priorities and empty-value fallback per library or per title.</p>
-         <button class="text-link" data-zoom="../imgs/v25/priority.png" data-caption="Metadata &amp; Fields"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>View screenshot</button>
-       </div>
-       <button class="frame frame-layers" data-zoom="../imgs/v25/priority.png" data-caption="Metadata &amp; Fields" aria-label="Enlarge Metadata &amp; Fields"><span class="clip"><img src="../imgs/v25/priority.png" alt="Enrich metadata and control every source"></span></button>
-     </div>
-     <div class="sr-only">
-       <h3>Filter by creator, subtitles, status, or duration</h3><p>Combine nested AND/OR condition groups across anime, manga, audio, games, or video footage. In 2.5 Beta, color-code and reorder your saved search tabs.</p><h3>A tailored page for every title and playlist</h3><p>Keep cover art, ratings, custom fields, and library memberships in one place, opening files in the built-in viewer or your local apps. 2.5 Beta adds three desktop presets, responsive mobile layout, and a dual-pane playlist manager.</p><h3>Search across drives and NAS, play locally</h3><p>Pair your desktop with a NAS Docker server to search libraries together. Map network paths so your local player opens NAS originals with companion subtitles while files stay where they are.</p>
-     </div>
-   </section>
-
    <section id="audiences" class="wrap audiences">
      <div class="section-head">
        <h2>Who uses Bakabase</h2>
+       <p>Bring anime, manga, artwork, audio works, ebooks, and local or Steam games across PCs, drives, and NAS into one searchable library. Your original files stay untouched.</p>
        <p>Whether you collect anime, manga, and games, organize editing assets, or archive fancams and photo sets, Bakabase adapts to your folders and fields.</p>
      </div>
      <div class="audience-grid">
@@ -151,37 +200,6 @@
            <span>Closed visual asset libraries vs open-source, in-place indexing across multiple drives and NAS for video, audio, and project packs.</span>
          </a>
        </div>
-     </div>
-   </section>
-
-   <section id="stories" class="wrap stories">
-     <div class="section-title"><h2>From missing issues to a tidy library</h2>
-       <div role="group" aria-label="Use cases" class="feature-tabs">
-        <button data-story="collection" aria-controls="case-study" aria-pressed="true">Missing issues</button><button data-story="downloads" aria-controls="case-study" aria-pressed="false">Downloads</button><button data-story="organize" aria-controls="case-study" aria-pressed="false">Organize</button>
-       </div>
-     </div>
-     <div id="case-study" aria-live="polite">
-       <div class="study-copy">
-         <div class="topicnum">01 <span>/ 03</span></div>
-         <h3>Spot the missing issue</h3>
-         <p>The collection has August and October, with a gap in September. When the next post arrives, check its extracted text and attachments.</p>
-         <ol><li>Record the months you have.</li><li>Join the ranges after filling the gap.</li></ol>
-         <a href="../en/changelog/#2.4.0" class="text-link">Read the 2.4.0 notes <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-       </div>
-       <div class="gallery">
-         <div class="gallery-meta">
-           <div class="shots" role="group" aria-label="Screenshots">
-             <button data-page-shot="0" aria-pressed="true">Collection memo</button><button data-page-shot="1" aria-pressed="false">Post parser</button>
-           </div>
-           <button class="see" data-zoom="../imgs/v24/collection-memo.png" data-caption="Collection memo"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Enlarge</button>
-         </div>
-         <div class="gallery-stage" aria-live="polite">
-           <button class="photo" data-zoom="../imgs/v24/collection-memo.png" data-caption="Collection memo"><img src="../imgs/v24/collection-memo.png" alt="Collection memo"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
-         </div>
-       </div>
-     </div>
-     <div class="sr-only">
-       <h3>See what stopped a download</h3><p>Some tasks are downloading, while others need a password. Check each status and resume only the tasks that need attention.</p><h3>Check where subtitles will end up</h3><p>A folder can hold several seasons, subtitles and extras. Check each destination and review name conflicts before moving anything.</p>
      </div>
    </section>
 
@@ -248,9 +266,12 @@
     <div class="section-title"><h2>Recent updates</h2>
      <a href="../en/changelog/" class="text-link">View changelog<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div>
-    <div id="recent"><a href="../en/changelog/#2.5.0-beta.74" class="release-row"><span class="pill beta">Beta</span><span class="num">2.5.0-beta.74</span><b>Illustrated release notes in Bakabase</b><time datetime="2026-12-17">December 17, 2026</time><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="../en/changelog/#2.4.0" class="release-row"><span class="pill stable">Stable</span><span class="num">2.4.0</span><b>One search across your PC and NAS</b><time datetime="2026-12-04">December 4, 2026</time><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    <div id="recent"><a href="../en/changelog/#2.5.0-beta.74" class="release-row"><span class="pill beta">Beta</span><span class="num">v2.5.0-beta.74</span><b>Illustrated release notes in Bakabase</b><time datetime="2026-12-17">December 17, 2026</time><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="../en/changelog/#2.5.0-beta.71" class="release-row"><span class="pill beta">Beta</span><span class="num">v2.5.0-beta.71</span><b>One art book or two separate images?</b><time datetime="2026-12-16">December 16, 2026</time><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="../en/changelog/#2.4.0" class="release-row"><span class="pill stable">Stable</span><span class="num">v2.4.0</span><b>One search across your PC and NAS</b><time datetime="2026-12-04">December 4, 2026</time><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
    </section></main>
-    <footer><div class="wrap footer"><a class="brand" href="../en/" aria-label="Bakabase"><img class="wordmark" src="../assets/wordmark.svg?v=4" width="182" height="28" alt="Bakabase"></a>
+    <footer><div class="wrap footer"><a class="brand" href="../en/" aria-label="Bakabase">
+    <img class="wordmark night" src="../assets/wordmark.svg?v=6" width="180" height="30" alt="Bakabase">
+    <img class="wordmark day" src="../assets/wordmark-light.svg?v=6" width="180" height="30" alt="Bakabase">
+  </a>
    <div>
      <a href="../en/use-cases/acg/">ACG</a>
      <a href="../en/use-cases/creator-assets/">Creators</a>
@@ -258,7 +279,7 @@
      <a href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer">GitHub (GPL v3)</a>
      <a href="../docs/#/en/" target="_blank" rel="noopener noreferrer">Docs</a>
      <a href="https://github.com/anobaka/Bakabase/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
-   </div></div></footer>
+   </div><a class="top" href="#header" aria-label="Back to top"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></div></footer>
     <dialog aria-labelledby="dialog-title"></dialog>
   </body>
 </html>
