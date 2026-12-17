@@ -1,0 +1,341 @@
+{
+  "owner_tag": "bakabase-website-analytics-v1",
+  "surface": "website",
+  "notes": [
+    "Every query is restricted to surface=website and explicit 30-day windows.",
+    "Website analytics are strictly opt-in via assets/analytics.js (random per-tab distinct_id, $process_person_profile=false, no referrer, URL or UTM).",
+    "Use Google Search Console and Bing Webmaster Tools alongside this dashboard to measure external search queries and organic impressions."
+  ],
+  "dashboards": [
+    {
+      "key": "website_overview",
+      "name": "Bakabase 官网 · 场景与转化",
+      "description": "追踪 www.bakabase.com 同意统计后的匿名页面访问、受众场景页/对比页表现、首页功能互动及下载转化漏斗。仅含 opt-in 会话，非全量访客数。",
+      "insights": [
+        {
+          "key": "page_views_by_page",
+          "name": "各页面类型访问趋势",
+          "description": "30 天内 site_page_view 次数，按 page（home / use-case / compare / changelog / docs）拆解。",
+          "query": {
+            "kind": "InsightVizNode",
+            "source": {
+              "kind": "TrendsQuery",
+              "dateRange": {
+                "date_from": "-30d"
+              },
+              "interval": "day",
+              "properties": [
+                {
+                  "key": "surface",
+                  "value": "website",
+                  "operator": "exact",
+                  "type": "event"
+                }
+              ],
+              "series": [
+                {
+                  "kind": "EventsNode",
+                  "event": "site_page_view",
+                  "name": "site_page_view",
+                  "custom_name": "页面浏览",
+                  "math": "total"
+                }
+              ],
+              "trendsFilter": {
+                "display": "ActionsLineGraph",
+                "showLegend": true
+              },
+              "breakdownFilter": {
+                "breakdowns": [
+                  {
+                    "property": "page",
+                    "type": "event"
+                  }
+                ]
+              }
+            }
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 5
+          }
+        },
+        {
+          "key": "topic_views",
+          "name": "场景页与对比页访问分布",
+          "description": "30 天内 use-case 与 compare 页的 site_page_view，按 topic（acg / creator-assets / fan-archive / jellyfin-emby / eagle-billfish）拆解。",
+          "query": {
+            "kind": "InsightVizNode",
+            "source": {
+              "kind": "TrendsQuery",
+              "dateRange": {
+                "date_from": "-30d"
+              },
+              "interval": "day",
+              "properties": [
+                {
+                  "key": "surface",
+                  "value": "website",
+                  "operator": "exact",
+                  "type": "event"
+                },
+                {
+                  "key": "page",
+                  "value": [
+                    "use-case",
+                    "compare"
+                  ],
+                  "operator": "exact",
+                  "type": "event"
+                }
+              ],
+              "series": [
+                {
+                  "kind": "EventsNode",
+                  "event": "site_page_view",
+                  "name": "site_page_view",
+                  "custom_name": "专题页浏览",
+                  "math": "total"
+                }
+              ],
+              "trendsFilter": {
+                "display": "ActionsBarValue",
+                "showLegend": true
+              },
+              "breakdownFilter": {
+                "breakdowns": [
+                  {
+                    "property": "topic",
+                    "type": "event"
+                  }
+                ]
+              }
+            }
+          },
+          "layout": {
+            "x": 6,
+            "y": 0,
+            "w": 6,
+            "h": 5
+          }
+        },
+        {
+          "key": "download_funnel",
+          "name": "官网下载转化漏斗（按页面）",
+          "description": "30 分钟窗口内同一匿名标签页的 site_page_view → site_download_open → site_download_click 转化，按入口 page 拆解。",
+          "query": {
+            "kind": "InsightVizNode",
+            "source": {
+              "kind": "FunnelsQuery",
+              "dateRange": {
+                "date_from": "-30d"
+              },
+              "properties": [
+                {
+                  "key": "surface",
+                  "value": "website",
+                  "operator": "exact",
+                  "type": "event"
+                }
+              ],
+              "series": [
+                {
+                  "kind": "EventsNode",
+                  "event": "site_page_view",
+                  "name": "site_page_view",
+                  "custom_name": "访问页面"
+                },
+                {
+                  "kind": "EventsNode",
+                  "event": "site_download_open",
+                  "name": "site_download_open",
+                  "custom_name": "打开下载弹窗"
+                },
+                {
+                  "kind": "EventsNode",
+                  "event": "site_download_click",
+                  "name": "site_download_click",
+                  "custom_name": "点击下载或指南"
+                }
+              ],
+              "funnelsFilter": {
+                "funnelOrderType": "ordered",
+                "funnelWindowInterval": 30,
+                "funnelWindowIntervalUnit": "minute",
+                "funnelVizType": "steps",
+                "funnelStepReference": "total",
+                "layout": "vertical"
+              },
+              "breakdownFilter": {
+                "breakdowns": [
+                  {
+                    "property": "page",
+                    "type": "event"
+                  }
+                ]
+              }
+            }
+          },
+          "layout": {
+            "x": 0,
+            "y": 5,
+            "w": 6,
+            "h": 5
+          }
+        },
+        {
+          "key": "download_options",
+          "name": "下载安装包与建库指南点击分布",
+          "description": "30 天内 site_download_click 按 option 拆解（Windows / macOS / Docker / Beta / 首次建库指南 / 最佳实践）。",
+          "query": {
+            "kind": "InsightVizNode",
+            "source": {
+              "kind": "TrendsQuery",
+              "dateRange": {
+                "date_from": "-30d"
+              },
+              "interval": "day",
+              "properties": [
+                {
+                  "key": "surface",
+                  "value": "website",
+                  "operator": "exact",
+                  "type": "event"
+                }
+              ],
+              "series": [
+                {
+                  "kind": "EventsNode",
+                  "event": "site_download_click",
+                  "name": "site_download_click",
+                  "custom_name": "点击次数",
+                  "math": "total"
+                }
+              ],
+              "trendsFilter": {
+                "display": "ActionsBarValue",
+                "showLegend": true
+              },
+              "breakdownFilter": {
+                "breakdowns": [
+                  {
+                    "property": "option",
+                    "type": "event"
+                  }
+                ]
+              }
+            }
+          },
+          "layout": {
+            "x": 6,
+            "y": 5,
+            "w": 6,
+            "h": 5
+          }
+        },
+        {
+          "key": "lang_split",
+          "name": "中英文访问趋势",
+          "description": "30 天内 site_page_view 按语言（zh-CN / en）拆解，观察中英文流量占比变化。",
+          "query": {
+            "kind": "InsightVizNode",
+            "source": {
+              "kind": "TrendsQuery",
+              "dateRange": {
+                "date_from": "-30d"
+              },
+              "interval": "day",
+              "properties": [
+                {
+                  "key": "surface",
+                  "value": "website",
+                  "operator": "exact",
+                  "type": "event"
+                }
+              ],
+              "series": [
+                {
+                  "kind": "EventsNode",
+                  "event": "site_page_view",
+                  "name": "site_page_view",
+                  "custom_name": "页面浏览",
+                  "math": "total"
+                }
+              ],
+              "trendsFilter": {
+                "display": "ActionsLineGraph",
+                "showLegend": true
+              },
+              "breakdownFilter": {
+                "breakdowns": [
+                  {
+                    "property": "lang",
+                    "type": "event"
+                  }
+                ]
+              }
+            }
+          },
+          "layout": {
+            "x": 0,
+            "y": 10,
+            "w": 6,
+            "h": 5
+          }
+        },
+        {
+          "key": "feature_interest",
+          "name": "首页功能 Tab 点击分布",
+          "description": "30 天内 site_feature_select 按 feature（metadata / filters / details / devices）拆解。",
+          "query": {
+            "kind": "InsightVizNode",
+            "source": {
+              "kind": "TrendsQuery",
+              "dateRange": {
+                "date_from": "-30d"
+              },
+              "interval": "day",
+              "properties": [
+                {
+                  "key": "surface",
+                  "value": "website",
+                  "operator": "exact",
+                  "type": "event"
+                }
+              ],
+              "series": [
+                {
+                  "kind": "EventsNode",
+                  "event": "site_feature_select",
+                  "name": "site_feature_select",
+                  "custom_name": "功能 Tab 点击",
+                  "math": "total"
+                }
+              ],
+              "trendsFilter": {
+                "display": "ActionsBarValue",
+                "showLegend": true
+              },
+              "breakdownFilter": {
+                "breakdowns": [
+                  {
+                    "property": "feature",
+                    "type": "event"
+                  }
+                ]
+              }
+            }
+          },
+          "layout": {
+            "x": 6,
+            "y": 10,
+            "w": 6,
+            "h": 5
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -228,13 +228,15 @@
   };
 
   // Only log bounded choices from the UI, never button text, links or search parameters.
-  const features = ["details", "filters", "playlists", "devices"];
+  const features = ["metadata", "filters", "details", "devices"];
   const downloads = [
     "windows_installer",
     "windows_portable",
     "mac_apple",
     "mac_intel",
     "docker_guide",
+    "first_library_guide",
+    "best_practices",
     "stable",
     "beta",
     "all_releases",
