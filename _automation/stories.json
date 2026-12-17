@@ -1,0 +1,46 @@
+{
+  "1764": {
+    "short": ["新标识与截图对比", "New logo and screenshot galleries"],
+    "title": ["切换截图，看看不同布局", "Compare layouts with screenshot galleries"],
+    "intro": [
+      "打开「系统 → 更新日志」，选一个带多张截图的版本。试试 2.5.0-beta.36，切换几种详情页布局，再点开大图看细节。",
+      "Open System → Changelog and select a version with several screenshots. Try 2.5.0-beta.36 to switch between detail layouts, then open an image for a closer look."
+    ],
+    "announcement": ["更新日志可以切换截图了", "Compare screenshots in the changelog"],
+    "gallery": [
+      ["changelog-light.png", "浅色", "Light"],
+      ["changelog-dark.png", "深色", "Dark"],
+      ["changelog-narrow.png", "窄屏", "Narrow screen"]
+    ],
+    "changes": [
+      [
+        1764,
+        "认准蓝色的 B",
+        "Look for the blue B",
+        "展开菜单时能看到完整的 Bakabase，收起后只保留 B。应用图标也换用了同一套标识。",
+        "The full Bakabase name fits the expanded menu. Collapse it to see the same B as on the app icon."
+      ],
+      [
+        1765,
+        "回看之前的功能",
+        "Revisit earlier features",
+        "回看详情页布局、筛选标签与播放列表、属性值来源优先级，以及排除来源和空值回退的示例。",
+        "Explore examples of detail layouts, filter tags and playlists, source priorities, exclusions and empty-value fallback."
+      ],
+      [
+        1768,
+        "在局域网里看版本亮点",
+        "Read highlights on the local network",
+        "自建更新源同步了对应构建的图文后，Windows 上也能直接查看。没有匹配的图文时，仍可阅读该版本的完整日志。",
+        "Windows can display illustrated notes when a self-hosted update feed mirrors them for the matching build. The full changelog stays available even without screenshots."
+      ],
+      [
+        1769,
+        "从官网了解 Bakabase",
+        "Explore the website",
+        "从项目首页进入官网，在使用场景里查看实际操作和功能截图。",
+        "Visit the website from the project overview to see examples and screenshots for everyday tasks."
+      ]
+    ]
+  }
+}
