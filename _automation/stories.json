@@ -491,5 +491,23 @@
       ["resource-browser-1774-cn.png", "资源卡片与已保存的搜索", "Resource cards and saved searches"],
       ["resource-filter-1774-cn.png", "添加条件与最近筛选", "Add conditions and reuse recent filters"]
     ]
+  },
+  "1775": {
+    "priority": 75,
+    "title": ["资源详情换新外观", "A new look for resource details"],
+    "short": ["资源详情", "Resource details"],
+    "changes": [
+      [
+        1775,
+        "更容易找到播放操作和资源属性",
+        "Find playback controls and properties at a glance",
+        "点击资源封面打开详情。标题和播放按钮更醒目，自定义属性、媒体库和时间信息也更容易分辨。已有布局和属性列数会保留，仍可从右上角切换布局或调整来源优先级。",
+        "Select a cover to open resource details. The title and Play button stand out, and custom properties, libraries and dates are easier to scan. Your layout and column settings are preserved. Use the top-right controls to change layouts or adjust source priority."
+      ]
+    ],
+    "gallery": [
+      ["resource-details-1775-cn.png", "宽屏布局中的封面、播放操作和自定义属性", "Cover, playback controls and custom properties on a wide screen"],
+      ["resource-details-mobile-1775-cn.png", "窄屏下的单列资源详情", "Resource details in a single column on a narrow screen"]
+    ]
   }
 }
