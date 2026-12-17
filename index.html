@@ -3,33 +3,268 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="把电脑和 NAS 上的电影、漫画、音乐和游戏整理成一座可搜索的个人媒体库。"
-    />
+    <meta name="description" content="面向 ACG 人群的开源（GNU GPL v3）本地媒体管理工具。整理电脑、多硬盘与 NAS 上的动画、漫画、图集、音声、小说及本地与 Steam 游戏，原文件留在原处；也适用于粉丝圈物料归档与自媒体复杂影音素材管理。" />
+    <title>Bakabase · 面向 ACG 收藏的开源本地媒体管理工具</title>
+    <link rel="canonical" href="https://www.bakabase.com/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/" />
+    <link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bakabase" />
+    <meta property="og:title" content="Bakabase · 面向 ACG 收藏的开源本地媒体管理工具" />
+    <meta property="og:description" content="面向 ACG 人群的开源（GNU GPL v3）本地媒体管理工具。整理电脑、多硬盘与 NAS 上的动画、漫画、图集、音声、小说及本地与 Steam 游戏，原文件留在原处；也适用于粉丝圈物料归档与自媒体复杂影音素材管理。" />
+    <meta property="og:url" content="https://www.bakabase.com/" />
+    <meta property="og:image" content="https://www.bakabase.com/assets/library.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bakabase · 面向 ACG 收藏的开源本地媒体管理工具" />
+    <meta name="twitter:description" content="面向 ACG 人群的开源（GNU GPL v3）本地媒体管理工具。整理电脑、多硬盘与 NAS 上的动画、漫画、图集、音声、小说及本地与 Steam 游戏，原文件留在原处；也适用于粉丝圈物料归档与自媒体复杂影音素材管理。" />
+    <meta name="twitter:image" content="https://www.bakabase.com/assets/library.png" />
     <script>
-      // Preserve existing Docsify bookmarks, including section links.
       if (/^#\/(cn|en)(?:\/|$)/.test(location.hash)) {
         location.replace("docs/" + location.search + location.hash);
+      } else if (location.protocol !== "file:" && new URLSearchParams(location.search).get("lang") === "en") {
+        location.replace("en/" + location.hash);
       }
     </script>
-    <title>Bakabase · 本地媒体管理</title>
-    <link rel="icon" href="assets/stack.svg?v=4" />
-    <link rel="stylesheet" href="assets/site.css?v=4" />
-    <link rel="stylesheet" href="assets/analytics.css" />
-    <script defer src="assets/release-schema.js"></script>
-    <script defer src="assets/analytics.js"></script>
-    <script defer src="assets/site.js?v=4"></script>
+    <link rel="icon" href="./assets/stack.svg?v=4" />
+    <link rel="stylesheet" href="./assets/site.css?v=5" />
+    <link rel="stylesheet" href="./assets/analytics.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Bakabase","url":"https://www.bakabase.com/","applicationCategory":"MultimediaApplication","operatingSystem":"Windows x64, macOS (Apple Silicon, Intel), Linux (Docker)","softwareVersion":"2.4.0","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"inLanguage":"zh-CN","description":"面向 ACG 人群的开源（GNU GPL v3）本地媒体管理工具。整理电脑、多硬盘与 NAS 上的动画、漫画、图集、音声、小说及本地与 Steam 游戏，原文件留在原处；也适用于粉丝圈物料归档与自媒体复杂影音素材管理。","downloadUrl":"https://github.com/anobaka/Bakabase/releases/latest","codeRepository":"https://github.com/anobaka/Bakabase","featureList":["按作品、季、卷或单文件灵活建库，原文件留在原处","自定义属性、作者/人物数据卡片与嵌套组合筛选","支持从 Bangumi、TMDB、DLsite 等来源补全元数据","资源健康度检查、收集备忘录缺期追踪与动画分季预览整理","支持本地多版本游戏与 Steam 游戏库同步、筛选与启动","支持视频镜头、摄影、音效、配乐与工程预览包分类及跨项目复用","多硬盘与 NAS Docker 统一搜索及本机路径映射原文件播放"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bakabase 是什么，主要适合哪些人？","acceptedAnswer":{"@type":"Answer","text":"Bakabase 是面向 ACG 人群的开源（GNU GPL v3）本地媒体管理工具，用于把分散在电脑、多块硬盘和 NAS 上的动画、漫画、图集、音声、小说以及本地与 Steam 游戏整理成可搜索的媒体库。粉丝圈也可以用自定义属性与数据卡片按人物、活动和版本整理直拍与写真；需要管理复杂素材的自媒体人也能用它组织视频镜头、摄影、音效、配乐与工程素材包。"}},{"@type":"Question","name":"Bakabase 可以同时管理动画、漫画、音声、小说和游戏吗？","acceptedAnswer":{"@type":"Answer","text":"可以。你可以为不同目录设置不同收录粒度（如动画按季、漫画按卷、音声按专辑、小说按书或章节、游戏按作品目录），再复用统一属性跨库查找。不同格式的预览与播放可按内置播放器或本机外部播放器/阅读器配置。"}},{"@type":"Question","name":"Bakabase 支持管理本地游戏和 Steam 游戏库吗？","acceptedAnswer":{"@type":"Answer","text":"支持。本地游戏可按作品或多版本收录，并通过可播放文件正则匹配启动程序、跳过卸载程序；Steam 游戏库可通过填写个人 API Key 与 64 位 Steam ID 同步游戏列表、游玩时间、安装状态与开发商等元数据，并与本地游戏共用自定义“游玩状态”和待玩清单、在本机通过 Steam 启动。注意：同步结果可能含玩过的免费游戏（不等于购买记录），无桌面 Docker 无法读取另一台游戏电脑的安装目录，且不含 Mod 管理功能。"}},{"@type":"Question","name":"Bakabase 会自动复制或移动我的媒体文件吗？","acceptedAnswer":{"@type":"Answer","text":"收录、多库归类、跨项目集合引用与多设备统一搜索都会保留原文件位置，不会自动复制或移动媒体。只有当你主动执行动画分季整理、文件清洗改名、批量移动或获取交付等操作时，才会按确认后的预览计划改动磁盘文件。"}},{"@type":"Question","name":"使用 Bakabase 必须有 NAS 吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。Windows 或 macOS 桌面一体版自带服务端，单台电脑就能建库、整理和播放，也可以直接读取已挂载的 NAS 共享目录。只有在希望关掉日常电脑后仍能从其他设备访问媒体库时，才需要在 NAS 或常开服务器上部署 Docker。"}},{"@type":"Question","name":"粉丝圈和需要复杂素材的自媒体人怎么用 Bakabase？","acceptedAnswer":{"@type":"Answer","text":"粉丝圈可在不移动原文件的前提下，配置人物/成员、活动场次、内容类型和画质/字幕版本等字段来管理直拍、舞台与写真；自媒体人可按文件收录视频镜头、摄影、音效和配乐，按目录收录工程包并配置播放时直达预览片头，用嵌套条件筛出可用素材并通过集合跨项目复用。需要注意的是：暂不支持自动人脸/画面识别或剪辑软件时间线联动，给 JPEG 评分不会回写 RAW/XMP。"}},{"@type":"Question","name":"Bakabase 是否完全离线？官网和软件会收集数据吗？","acceptedAnswer":{"@type":"Answer","text":"Bakabase 围绕本地媒体与自托管服务运行，不强制上传媒体文件，但元数据增强（Bangumi/TMDB/DLsite）、站点/网盘下载、Steam 授权与组件安装需要联网，AI 功能的数据流向取决于所配模型。官方网站的匿名统计采用 PostHog（欧盟区）且默认关闭，仅在用户主动同意后记录页面类别、语言、版本与下载选项，无录屏与完整网址。"}},{"@type":"Question","name":"2.4 正式版和 2.5 测试版有什么区别？","acceptedAnswer":{"@type":"Answer","text":"当前正式版为 2.4.0，包含灵活建库、元数据增强、嵌套筛选、健康度检查、去重对比、获取与下载中心、动画分季整理、本地与 Steam 游戏管理、多设备搜索及 NAS 本机播放等完整核心能力。2.5.0-beta 在测试通道持续新增三套详情布局预设与窄屏适配、彩色搜索标签页、双栏播放列表、4 级属性来源优先级、成组复制路径标记、双语 MCP Server 与可选实例访问密码等体验。"}}]}]}</script>
+    <script defer src="./assets/release-schema.js"></script>
+    <script defer src="./assets/analytics.js"></script>
+    <script defer src="./assets/site.js?v=5"></script>
   </head>
-  <body data-page="home">
-    <header id="header"></header>
-    <main></main>
-    <footer></footer>
+  <body data-page="home" data-root="./" data-prerendered="true">
+    <header id="header"><div class="wrap bar"><a class="brand" href="./" aria-label="Bakabase"><img class="wordmark" src="./assets/wordmark.svg?v=4" width="182" height="28" alt="Bakabase"></a>
+    <nav id="nav" aria-label="网站导航">
+      <a href="./" aria-current="page">首页</a>
+      <a href="./#features">功能一览</a>
+      <a href="./#audiences" >适用场景</a>
+      <a href="./changelog/" >更新日志</a>
+      <a href="./docs/#/cn/" target="_blank" rel="noopener noreferrer">使用文档<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    </nav>
+    <div class="tools">
+      <a data-locale aria-label="Switch to English" href="./en/"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z"/></svg>EN</a>
+      <a class="gh" aria-label="GitHub" href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.56v-2c-3.25.7-3.94-1.35-3.94-1.35-.54-1.36-1.31-1.72-1.31-1.72-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.05 1.8 2.74 1.28 3.42.98.11-.76.41-1.28.74-1.57-2.6-.3-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.2-3.15-.11-.29-.51-1.48.12-3.11 0 0 .99-.32 3.22 1.2a11 11 0 0 1 5.85 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.63.24 2.82.12 3.11.75.82 1.2 1.87 1.2 3.15 0 4.5-2.74 5.49-5.35 5.78.42.36.8 1.08.8 2.17v3.02c0 .31.22.68.81.56A11.7 11.7 0 0 0 12 .6Z"/></svg></a>
+      <button data-download class="nav-download" aria-label="下载"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>下载</span></button>
+      <button class="mobile" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div></div></header>
+    <main><section class="hero">
+   <div class="wrap intro">
+    <div class="hero-copy">
+      <a class="news" href="./changelog/#2.5.0-beta.74">
+        <span>2.5.0-beta.74</span>更新说明有了图文亮点<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+      <p class="eyebrow">开源（GNU GPL v3）· 原文件留在原处</p>
+      <h1>散落各处的 ACG 收藏，<br><em>一搜就找到。</em></h1>
+      <p>用开源的 Bakabase 把电脑、多块硬盘和 NAS 上的动画、漫画、图集、音声、小说以及本地与 Steam 游戏整理成统一媒体库。原文件留在原处，不复制、不锁死目录。</p>
+      <div class="actions">
+        <button class="primary" data-download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载 Bakabase</button>
+        <a class="secondary" href="#audiences">浏览场景示例<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+      </div>
+      <div class="platforms"><span><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4 10.5 2.8V11H2zm9.6-1.4L22 1v10H11.6ZM2 12h8.5v8.2L2 19zm9.6 0H22v10l-10.4-1.6Z"/></svg>Windows x64</span><span><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.4 1c.1 1.1-.4 2.5-1.2 3.4-.8 1-2 1.6-3.2 1.5-.2-1.2.4-2.5 1.2-3.4A5 5 0 0 1 17.4 1ZM21 17c-.5 1.5-1.3 2.9-2.2 4-1 1.3-2 2.2-3.5 2.1-1.3 0-2-.9-3.5-.9s-2.3.9-3.5.9c-1.5.1-2.6-1.2-3.6-2.6-3-4.4-3.6-10-1.1-12.6a5.6 5.6 0 0 1 4.5-2.2c1.5 0 2.7.96 3.8.96 1 0 2.7-1.12 4.6-1.04a5.7 5.7 0 0 1 4.4 2.37c-4 2.4-3.3 7.4.1 9Z"/></svg>macOS (Apple / Intel)</span><span><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 10h3V7h3v3h1V7h3v3h1V7h3v3h2V8h-2V5h-3v2h-1V4H8v2H4v4H1Zm0 1h15c1.7 0 2.8-.2 3.4-.8-.5-1.2-.3-2.8.3-3.7 1.7.9 2.1 2 2.2 3.1.9-.1 1.6.2 2.1.5-.3 1-1.7 2.1-3.6 2.2C18.7 17.8 15.2 20 9 20 4 20 1.5 17.3 1 11Z"/></svg>Linux / NAS Docker</span></div>
+    </div>
+    <div class="art"><img src="./assets/library.png" fetchpriority="high" width="1448" height="1086" alt="装着动画、漫画、画册、音声与收藏卡片的 Bakabase 蓝色文件夹"></div>
+   </div></section>
+
+   <section id="how-it-works" class="wrap how-section">
+     <div class="section-head">
+       <h2>同一批文件，按你想要的粒度建库</h2>
+       <p>收录不移动也不复制磁盘文件。整部作品一张卡、按季按卷收录，还是逐文件精细建档，都可以先看结果再保存。</p>
+     </div>
+     <div class="demo book-demo">
+       <div class="demo-top">
+         <div role="group" class="switch" aria-label="收录方式">
+           <button data-mode="file" aria-pressed="true">按文件收录</button>
+           <button data-mode="folder" aria-pressed="false">按文件夹收录</button>
+         </div>
+         <button data-zoom="./assets/by-file.png" data-caption="按文件收录" class="see"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>查看实图</button>
+       </div>
+       <div class="diagram">
+         <div class="tree">
+           <b><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19V5q0-2 2-2h5l3 3h8q2 0 2 2v11q0 2-2 2H4q-2 0-2-2ZM2 10H22"/></svg>春日画册</b>
+           <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16V5q0-2-2-2H6Q4 3 4 5v14q0 2 2 2h12q2 0 2-2zM4 16l5-5 6 6 5-4M15 8h.1"/></svg>封面.png</span>
+           <span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16V5q0-2-2-2H6Q4 3 4 5v14q0 2 2 2h12q2 0 2-2zM4 16l5-5 6 6 5-4M15 8h.1"/></svg>内页.png</span>
+         </div>
+         <span class="arrow"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+         <div class="result" aria-live="polite">
+           <div class="output file">
+             <div class="tile"><div class="print art-0"></div><span>封面.png</span></div>
+             <div class="tile"><div class="print art-1"></div><span>内页.png</span></div>
+           </div>
+           <div class="outcome">
+             <b>2 条资源</b>
+             <p>封面和内页分别出现在列表里，可以单独搜索。切换“按文件夹收录”则整本画册只显示 1 条资源。</p>
+           </div>
+         </div>
+       </div>
+       <p class="demo-caption">图示来自新版「收录与归类」交互示例（2.5 测试版界面）；按文件或按目录灵活建库在 2.4 正式版已可用。</p>
+     </div>
+   </section>
+
+   <section id="features" class="wrap">
+     <div class="section-title"><h2>看看 Bakabase 能做什么</h2>
+      <div class="feature-tabs"><button data-tab="0" aria-controls="feature-view" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>元数据与属性</button><button data-tab="1" aria-controls="feature-view" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg>嵌套组合筛选</button><button data-tab="2" aria-controls="feature-view" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6q0-2 2-2h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2ZM10 9l5 3-5 3z"/></svg>详情与播放列表</button><button data-tab="3" aria-controls="feature-view" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 16H4q-2 0-2-2V5q0-2 2-2h13q2 0 2 2V6M8 16v4m-3 0h6M15 9h6q1 0 1 1v10q0 1-1 1h-6q-1 0-1-1V10q0-1 1-1ZM18 18h.01"/></svg>多硬盘与 NAS</button></div>
+     </div>
+     <div id="feature-view" aria-live="polite">
+       <div class="feature-copy">
+         <div class="mini"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>元数据与属性<span class="pill beta">2.4 支持增强 · 2.5 Beta 优先级界面</span></div>
+         <h3>补全作品资料，自己定来源优先级</h3>
+         <p>从 Bangumi、TMDB、DLsite 等支持的来源获取封面、标签与简介，也可添加自定义属性。2.5 测试版还支持按全局或单部作品排定来源优先级与空值回退。</p>
+         <button class="text-link" data-zoom="./imgs/v25/priority.png" data-caption="元数据与属性"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>查看大图</button>
+       </div>
+       <button class="frame frame-layers" data-zoom="./imgs/v25/priority.png" data-caption="元数据与属性" aria-label="放大元数据与属性"><span class="clip"><img src="./imgs/v25/priority.png" alt="补全作品资料，自己定来源优先级"></span></button>
+     </div>
+     <div class="sr-only">
+       <h3>按作者、字幕、状态或可用秒数精准筛</h3><p>用“全部满足 / 任一满足”嵌套条件组，在动画、漫画、音声、游戏或视频镜头里快速找回目标。2.5 测试版支持给常用搜索标签页配色并拖拽排序。</p><h3>每部作品都有资料页，片单随时排好队</h3><p>把封面、简介、评分、自定义字段和媒体库归属收在一页；内置浏览器与外部播放器按后缀分工打开。2.5 测试版新增三套宽屏预设、窄屏适配与双栏播放列表管理。</p><h3>文件放在不同设备，也能一起找、本地播</h3><p>把电脑与 NAS Docker 配对，在同一列表统一搜索多处收藏。配置本机路径映射后，可用电脑上的播放器直接打开 NAS 原文件与同目录外挂字幕，原件留在原处。</p>
+     </div>
+   </section>
+
+   <section id="audiences" class="wrap audiences">
+     <div class="section-head">
+       <h2>谁在用 Bakabase</h2>
+       <p>无论你在整理动画漫画与游戏，管理剪辑素材包，还是归档直拍与写真，Bakabase 都能按你的目录习惯把文件变成可搜索的资料库。</p>
+     </div>
+     <div class="audience-grid">
+       <article class="audience-card featured">
+         <span class="pill stable">动画 · 漫画 · 音声 · 游戏</span>
+         <h3>ACG 全形态收藏</h3>
+         <p>把动画番剧、漫画、同人图集、音声广播剧、轻小说，以及本地多版本游戏和 Steam 游戏库装进同一个本地库。支持 Bangumi/TMDB/DLsite 补全、作者与声优跨库检索、动画分季预览和缺口检查。</p>
+         <a class="text-link" href="./use-cases/acg/">查看 ACG 场景方案 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+       </article><article class="audience-card">
+         <span class="pill beta">镜头 · 音效 · 配乐 · 工程包</span>
+         <h3>需要复杂素材的自媒体人</h3>
+         <p>视频镜头、RAW+JPEG 摄影、音效、配乐（BPM/情绪）与带源文件的工程模板包混合建库：点工程包直接播片头预览，用嵌套条件筛出可用镜头，用集合跨项目复用而不复制文件。</p>
+         <a class="text-link" href="./use-cases/creator-assets/">查看自媒体素材方案 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+       </article><article class="audience-card">
+         <span class="pill beta">直拍 · 舞台 · 采访 · 写真</span>
+         <h3>粉丝圈物料归档</h3>
+         <p>原文件夹不用动、不占双倍硬盘空间。按人物/成员、活动场次、时期、内容类型和 4K/中字版本建档，用数据卡片一键聚合同一人物的直拍、舞台、采访和写真。</p>
+         <a class="text-link" href="./use-cases/fan-archive/">查看粉丝圈整理方案 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+       </article>
+     </div>
+     <div class="compare-strip">
+       <div>
+         <h3>正在对比选型？</h3>
+         <p>看看不同工具各自擅长什么，按自己的使用习惯做选择。</p>
+       </div>
+       <div class="compare-links">
+         <a class="compare-card" href="./compare/jellyfin-emby/">
+           <b>Bakabase vs Jellyfin / Emby / Plex</b>
+           <span>影视流媒体服务器 vs 多形态 ACG 混合建库、文件整理与本机直读 NAS 原文件。</span>
+         </a><a class="compare-card" href="./compare/eagle-billfish/">
+           <b>Bakabase vs Eagle / Billfish</b>
+           <span>封闭素材库视觉采集 vs 开源、原文件留原处、支持多硬盘与 NAS 的音视频/工程包管理。</span>
+         </a>
+       </div>
+     </div>
+   </section>
+
+   <section id="stories" class="wrap stories">
+     <div class="section-title"><h2>从补齐连载到整理入库</h2>
+       <div role="group" aria-label="选择场景" class="feature-tabs">
+        <button data-story="collection" aria-controls="case-study" aria-pressed="true">补齐连载</button><button data-story="downloads" aria-controls="case-study" aria-pressed="false">管理下载</button><button data-story="organize" aria-controls="case-study" aria-pressed="false">分季整理</button>
+       </div>
+     </div>
+     <div id="case-study" aria-live="polite">
+       <div class="study-copy">
+         <div class="topicnum">01 <span>/ 03</span></div>
+         <h3>还差哪一期？看一眼时间条</h3>
+         <p>《风标岛图志》收到了八月和十月，中间空着的九月就是待补的一期。找到新的帖子后，可以先核对解析出来的正文和附件。</p>
+         <ol><li>给每条连载记下已收集的月份。</li><li>补齐缺期后，把前后的时间段合并。</li></ol>
+         <a href="./changelog/#2.4.0" class="text-link">查看 2.4.0 更新说明 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+       </div>
+       <div class="gallery">
+         <div class="gallery-meta">
+           <div class="shots" role="group" aria-label="功能截图">
+             <button data-page-shot="0" aria-pressed="true">收集备忘录</button><button data-page-shot="1" aria-pressed="false">帖子解析</button>
+           </div>
+           <button class="see" data-zoom="./imgs/v24/collection-memo.png" data-caption="收集备忘录"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>查看大图</button>
+         </div>
+         <div class="gallery-stage" aria-live="polite">
+           <button class="photo" data-zoom="./imgs/v24/collection-memo.png" data-caption="收集备忘录"><img src="./imgs/v24/collection-memo.png" alt="收集备忘录"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
+         </div>
+       </div>
+     </div>
+     <div class="sr-only">
+       <h3>下载停了，先找卡在哪一步</h3><p>同一批任务里，有的还在下载，有的需要密码。先看任务状态，再选出需要继续处理的项目。</p><h3>移动之前，先看字幕会跟去哪</h3><p>一个目录里混着多季动画、字幕和特典。先看每组文件的新位置，遇到同名冲突就停下来检查。</p>
+     </div>
+   </section>
+
+   <section id="beta" class="wrap beta-band">
+     <div class="section-head">
+       <h2>2.5 测试版正在打磨的新体验</h2>
+       <p>以下特性已在 2.5.0-beta 通道持续更新；正式版入口目前仍为 2.4.0，使用前请核对所装通道。</p>
+     </div>
+     <div class="beta-grid">
+       <a class="beta-card" href="./changelog/#2.5.0-beta.36">
+         <span class="pill beta">2.5.0-beta.36</span>
+         <h3>三套详情预设与窄屏适配</h3>
+         <p>宽屏头图、影库双栏、三栏工作台一键切换；窄屏（&lt;880px）自动适配并可按区块独立定制。</p>
+       </a><a class="beta-card" href="./changelog/#2.5.0-beta.43">
+         <span class="pill beta">2.5.0-beta.43</span>
+         <h3>彩色标签页与双栏播放列表</h3>
+         <p>搜索标签页支持配色、拖拽排序与悬浮交/并逻辑切换；播放列表新增快捷面板与批量添加抽屉。</p>
+       </a><a class="beta-card" href="./changelog/#2.5.0-beta.54">
+         <span class="pill beta">2.5.0-beta.54</span>
+         <h3>4 级来源优先级与空值回退</h3>
+         <p>按全局或单部作品、全部属性或单字段排定来源顺序，移出不用的来源并决定空值是否继续查找。</p>
+       </a><a class="beta-card" href="./changelog/#2.5.0-beta.71">
+         <span class="pill beta">2.5.0-beta.71</span>
+         <h3>新版「收录与归类」、MCP 与访问密码</h3>
+         <p>内置按文件/按文件夹交互示例、成组复制路径标记、双语 MCP Server 与可选实例访问密码。</p>
+       </a>
+     </div>
+   </section>
+
+   <section id="faq" class="wrap faq">
+     <div class="section-head">
+       <h2>常见问题</h2>
+     </div>
+     <div class="faq-list">
+       <details class="faq-item" open>
+         <summary>Bakabase 是什么，主要适合哪些人？<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+         <p>Bakabase 是面向 ACG 人群的开源（GNU GPL v3）本地媒体管理工具，用于把分散在电脑、多块硬盘和 NAS 上的动画、漫画、图集、音声、小说以及本地与 Steam 游戏整理成可搜索的媒体库。粉丝圈也可以用自定义属性与数据卡片按人物、活动和版本整理直拍与写真；需要管理复杂素材的自媒体人也能用它组织视频镜头、摄影、音效、配乐与工程素材包。</p>
+       </details><details class="faq-item" open>
+         <summary>Bakabase 可以同时管理动画、漫画、音声、小说和游戏吗？<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+         <p>可以。你可以为不同目录设置不同收录粒度（如动画按季、漫画按卷、音声按专辑、小说按书或章节、游戏按作品目录），再复用统一属性跨库查找。不同格式的预览与播放可按内置播放器或本机外部播放器/阅读器配置。</p>
+       </details><details class="faq-item">
+         <summary>Bakabase 支持管理本地游戏和 Steam 游戏库吗？<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+         <p>支持。本地游戏可按作品或多版本收录，并通过可播放文件正则匹配启动程序、跳过卸载程序；Steam 游戏库可通过填写个人 API Key 与 64 位 Steam ID 同步游戏列表、游玩时间、安装状态与开发商等元数据，并与本地游戏共用自定义“游玩状态”和待玩清单、在本机通过 Steam 启动。注意：同步结果可能含玩过的免费游戏（不等于购买记录），无桌面 Docker 无法读取另一台游戏电脑的安装目录，且不含 Mod 管理功能。</p>
+       </details><details class="faq-item">
+         <summary>Bakabase 会自动复制或移动我的媒体文件吗？<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+         <p>收录、多库归类、跨项目集合引用与多设备统一搜索都会保留原文件位置，不会自动复制或移动媒体。只有当你主动执行动画分季整理、文件清洗改名、批量移动或获取交付等操作时，才会按确认后的预览计划改动磁盘文件。</p>
+       </details><details class="faq-item">
+         <summary>使用 Bakabase 必须有 NAS 吗？<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+         <p>不需要。Windows 或 macOS 桌面一体版自带服务端，单台电脑就能建库、整理和播放，也可以直接读取已挂载的 NAS 共享目录。只有在希望关掉日常电脑后仍能从其他设备访问媒体库时，才需要在 NAS 或常开服务器上部署 Docker。</p>
+       </details><details class="faq-item">
+         <summary>粉丝圈和需要复杂素材的自媒体人怎么用 Bakabase？<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+         <p>粉丝圈可在不移动原文件的前提下，配置人物/成员、活动场次、内容类型和画质/字幕版本等字段来管理直拍、舞台与写真；自媒体人可按文件收录视频镜头、摄影、音效和配乐，按目录收录工程包并配置播放时直达预览片头，用嵌套条件筛出可用素材并通过集合跨项目复用。需要注意的是：暂不支持自动人脸/画面识别或剪辑软件时间线联动，给 JPEG 评分不会回写 RAW/XMP。</p>
+       </details><details class="faq-item">
+         <summary>Bakabase 是否完全离线？官网和软件会收集数据吗？<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+         <p>Bakabase 围绕本地媒体与自托管服务运行，不强制上传媒体文件，但元数据增强（Bangumi/TMDB/DLsite）、站点/网盘下载、Steam 授权与组件安装需要联网，AI 功能的数据流向取决于所配模型。官方网站的匿名统计采用 PostHog（欧盟区）且默认关闭，仅在用户主动同意后记录页面类别、语言、版本与下载选项，无录屏与完整网址。</p>
+       </details><details class="faq-item">
+         <summary>2.4 正式版和 2.5 测试版有什么区别？<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+         <p>当前正式版为 2.4.0，包含灵活建库、元数据增强、嵌套筛选、健康度检查、去重对比、获取与下载中心、动画分季整理、本地与 Steam 游戏管理、多设备搜索及 NAS 本机播放等完整核心能力。2.5.0-beta 在测试通道持续新增三套详情布局预设与窄屏适配、彩色搜索标签页、双栏播放列表、4 级属性来源优先级、成组复制路径标记、双语 MCP Server 与可选实例访问密码等体验。</p>
+       </details>
+     </div>
+   </section>
+
+   <section class="wrap latest">
+    <div class="section-title"><h2>最近更新</h2>
+     <a href="./changelog/" class="text-link">查看更新日志<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+    <div id="recent"><a href="./changelog/#2.5.0-beta.74" class="release-row"><span class="pill beta">测试版</span><span class="num">2.5.0-beta.74</span><b>在应用里看图文更新说明</b><time datetime="2026-12-17">2026年12月17日</time><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="./changelog/#2.4.0" class="release-row"><span class="pill stable">正式版</span><span class="num">2.4.0</span><b>电脑和 NAS 上的收藏，一起搜</b><time datetime="2026-12-04">2026年12月4日</time><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+   </section></main>
+    <footer><div class="wrap footer"><a class="brand" href="./" aria-label="Bakabase"><img class="wordmark" src="./assets/wordmark.svg?v=4" width="182" height="28" alt="Bakabase"></a>
+   <div>
+     <a href="./use-cases/acg/">ACG 方案</a>
+     <a href="./use-cases/creator-assets/">自媒体素材</a>
+     <a href="./use-cases/fan-archive/">粉丝圈归档</a>
+     <a href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer">GitHub (GPL v3)</a>
+     <a href="./docs/#/cn/" target="_blank" rel="noopener noreferrer">使用文档</a>
+     <a href="https://github.com/anobaka/Bakabase/issues" target="_blank" rel="noopener noreferrer">反馈问题</a>
+   </div></div></footer>
     <dialog aria-labelledby="dialog-title"></dialog>
-    <noscript
-      >请启用 JavaScript 浏览网站。<a href="https://github.com/anobaka/Bakabase/releases"
-        >GitHub Releases</a
-      ></noscript
-    >
   </body>
 </html>

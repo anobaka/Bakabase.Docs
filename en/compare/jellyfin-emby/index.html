@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Compare Bakabase with Jellyfin, Emby, and Plex: TV streaming servers vs unified multi-format ACG organization, file workflows, and direct local playback of NAS originals." />
+    <title>Bakabase vs Jellyfin / Emby / Plex · Choosing a Local Media Manager</title>
+    <link rel="canonical" href="https://www.bakabase.com/en/compare/jellyfin-emby/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/compare/jellyfin-emby/" />
+    <link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/compare/jellyfin-emby/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/compare/jellyfin-emby/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bakabase" />
+    <meta property="og:title" content="Bakabase vs Jellyfin / Emby / Plex · Choosing a Local Media Manager" />
+    <meta property="og:description" content="Compare Bakabase with Jellyfin, Emby, and Plex: TV streaming servers vs unified multi-format ACG organization, file workflows, and direct local playback of NAS originals." />
+    <meta property="og:url" content="https://www.bakabase.com/en/compare/jellyfin-emby/" />
+    <meta property="og:image" content="https://www.bakabase.com/assets/library.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bakabase vs Jellyfin / Emby / Plex · Choosing a Local Media Manager" />
+    <meta name="twitter:description" content="Compare Bakabase with Jellyfin, Emby, and Plex: TV streaming servers vs unified multi-format ACG organization, file workflows, and direct local playback of NAS originals." />
+    <meta name="twitter:image" content="https://www.bakabase.com/assets/library.png" />
+    
+    <link rel="icon" href="../../../assets/stack.svg?v=4" />
+    <link rel="stylesheet" href="../../../assets/site.css?v=5" />
+    <link rel="stylesheet" href="../../../assets/analytics.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Bakabase vs Jellyfin / Emby / Plex · Choosing a Local Media Manager","description":"Compare Bakabase with Jellyfin, Emby, and Plex: TV streaming servers vs unified multi-format ACG organization, file workflows, and direct local playback of NAS originals.","url":"https://www.bakabase.com/en/compare/jellyfin-emby/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Bakabase","url":"https://www.bakabase.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Bakabase share the same NAS media folder as my existing Jellyfin server?","acceptedAnswer":{"@type":"Answer","text":"Yes. Keep their app data volumes separate and mount the same media folders—Bakabase indexing never moves or modifies your original files unless you explicitly run and confirm an organization task."}}]}]}</script>
+    <script defer src="../../../assets/release-schema.js"></script>
+    <script defer src="../../../assets/analytics.js"></script>
+    <script defer src="../../../assets/site.js?v=5"></script>
+  </head>
+  <body data-page="compare" data-root="../../../" data-prerendered="true" data-slug="jellyfin-emby">
+    <header id="header"><div class="wrap bar"><a class="brand" href="../../../en/" aria-label="Bakabase"><img class="wordmark" src="../../../assets/wordmark.svg?v=4" width="182" height="28" alt="Bakabase"></a>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="../../../en/" >Home</a>
+      <a href="../../../en/#features">Features</a>
+      <a href="../../../en/#audiences" aria-current="page">Use cases</a>
+      <a href="../../../en/changelog/" >Changelog</a>
+      <a href="../../../docs/#/en/" target="_blank" rel="noopener noreferrer">Docs<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    </nav>
+    <div class="tools">
+      <a data-locale aria-label="切换到中文" href="../../../compare/jellyfin-emby/"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z"/></svg>中文</a>
+      <a class="gh" aria-label="GitHub" href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.56v-2c-3.25.7-3.94-1.35-3.94-1.35-.54-1.36-1.31-1.72-1.31-1.72-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.05 1.8 2.74 1.28 3.42.98.11-.76.41-1.28.74-1.57-2.6-.3-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.2-3.15-.11-.29-.51-1.48.12-3.11 0 0 .99-.32 3.22 1.2a11 11 0 0 1 5.85 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.63.24 2.82.12 3.11.75.82 1.2 1.87 1.2 3.15 0 4.5-2.74 5.49-5.35 5.78.42.36.8 1.08.8 2.17v3.02c0 .31.22.68.81.56A11.7 11.7 0 0 0 12 .6Z"/></svg></a>
+      <button data-download class="nav-download" aria-label="Get the app"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Get the app</span></button>
+      <button class="mobile" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div></div></header>
+    <main><article class="wrap topic-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../en/">Home</a>
+      <span>/</span>
+      <span>Comparison</span>
+    </nav>
+    <header class="page-hero">
+      <span class="pill beta">Comparison</span>
+      <h1>Bakabase vs Jellyfin / Emby / Plex: when to choose each—or pair both</h1>
+      <p class="lead">Jellyfin, Emby, and Plex excel at streaming movies and TV shows to living-room devices. Bakabase focuses on organizing mixed-format collections with rich custom metadata, file workflows, and local playback.</p>
+      <div class="actions">
+        <button class="primary" data-download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Download Bakabase</button>
+        <a class="secondary" href="../../../en/">Back to homepage</a>
+      </div>
+      
+    </header>
+    <section class="prose-section"><h2>Side-by-side comparison</h2><div class="table-wrap"><table class="fact-table"><thead><tr><th>Dimension</th><th>Jellyfin / Emby / Plex</th><th>Bakabase (Open Source · GPL v3)</th></tr></thead><tbody><tr><td>Primary strength</td><td>Multi-user streaming of movies, TV, and music to TVs, phones, and browsers</td><td>Unified local library for anime, manga, artwork, audio works, ebooks, and local/Steam games</td></tr><tr><td>Mixed ACG &amp; non-video formats</td><td>Video-centric; manga, audio dramas, and games typically require separate apps (Komga, ABS, Playnite)</td><td>Native mixed-granularity indexing in one searchable library with shared creator/tag lookup</td></tr><tr><td>Custom fields &amp; filtering</td><td>Focused on standard movie/TV schemas</td><td>Bangumi, TMDB, and DLsite enrichment plus custom properties, Data Cards, and nested AND/OR filters</td></tr><tr><td>Organization &amp; gap workflows</td><td>Mostly read-only presentation of already-tidy folders</td><td>Includes anime season previews, rename preview workflows, health checks, collection memos, and download queue</td></tr><tr><td>NAS originals &amp; external subtitles</td><td>Browser/TV playback may transcode complex codecs or ASS subtitles</td><td>Desktop pairing + path mapping lets your local player open NAS originals and sibling subtitles directly</td></tr><tr><td>Multi-user &amp; Smart TV apps</td><td>Mature multi-user household permissions and dedicated TV apps</td><td>Personal / multi-device focus (optional instance password lock in 2.5 Beta; not a multi-role TV platform)</td></tr></tbody></table></div></section><section class="prose-section"><h2>Which should you choose?</h2><div class="fact-grid"><div class="fact-card"><h3>Choose Jellyfin / Emby / Plex</h3><p>Your library is mainly movies and TV shows and you want household accounts plus Apple TV / Android TV apps.</p></div><div class="fact-card"><h3>Choose Bakabase</h3><p>You collect anime, manga, art books, audio works, ebooks, or games and want unified creator search, flexible metadata, health/gap checks, and local desktop playback.</p></div><div class="fact-card"><h3>Run both on the same NAS</h3><p>Because Bakabase indexes files in place without altering folders, you can point both tools at the same media mount—streaming TV shows via Jellyfin while organizing everything in Bakabase.</p></div></div></section>
+    <section class="boundary-box">
+    <h2>Good to know before you start</h2>
+    <ul><li>Browser transcoding in Bakabase depends on server hardware and configuration; if living-room Smart TV apps and multi-user household streaming are your priority, use or pair Jellyfin, Emby, or Plex.</li></ul>
+  </section>
+    <section class="prose-section">
+        <h2>Related FAQ</h2>
+        <div class="faq-list"><details class="faq-item" open><summary>Can Bakabase share the same NAS media folder as my existing Jellyfin server?<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Yes. Keep their app data volumes separate and mount the same media folders—Bakabase indexing never moves or modifies your original files unless you explicitly run and confirm an organization task.</p></details></div>
+      </section>
+    <section class="cta-band">
+    <div>
+      <h2>Ready to index your first folder?</h2>
+      <p>Open source (GNU GPL v3) with files kept in place. Test on a small folder first, then scale up to drives or NAS.</p>
+    </div>
+    <div class="actions">
+      <button class="primary" data-download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Download Bakabase</button>
+      <a class="secondary" href="https://github.com/anobaka/Bakabase/blob/main/docs/best-practices.en.md" target="_blank" rel="noopener noreferrer">Best practices<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    </div>
+  </section>
+  </article></main>
+    <footer><div class="wrap footer"><a class="brand" href="../../../en/" aria-label="Bakabase"><img class="wordmark" src="../../../assets/wordmark.svg?v=4" width="182" height="28" alt="Bakabase"></a>
+   <div>
+     <a href="../../../en/use-cases/acg/">ACG</a>
+     <a href="../../../en/use-cases/creator-assets/">Creators</a>
+     <a href="../../../en/use-cases/fan-archive/">Fans</a>
+     <a href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer">GitHub (GPL v3)</a>
+     <a href="../../../docs/#/en/" target="_blank" rel="noopener noreferrer">Docs</a>
+     <a href="https://github.com/anobaka/Bakabase/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
+   </div></div></footer>
+    <dialog aria-labelledby="dialog-title"></dialog>
+  </body>
+</html>

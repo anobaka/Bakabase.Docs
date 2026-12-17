@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { validRelease } = require("../assets/release-schema.js");
+const { renderAll } = require("./render-site.cjs");
 
 const root = path.resolve(__dirname, "..");
 const paths = [
@@ -11,8 +12,12 @@ const paths = [
   "CNAME",
   "_navbar.md",
   "index.html",
+  "robots.txt",
+  "sitemap.xml",
   "assets",
   "changelog",
+  "compare",
+  "use-cases",
   "cn",
   "en",
   "docs",
@@ -125,6 +130,7 @@ if (require.main === module) {
     });
   }
   fs.writeFileSync(path.join(output, "assets/releases.json"), JSON.stringify(entries, null, 2) + "\n");
+  renderAll(output, entries);
   console.log("Published versions with highlights:", entries.map((e) => e.version).join(", "));
 }
 
