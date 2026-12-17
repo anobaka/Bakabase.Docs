@@ -450,8 +450,8 @@
     "short": ["本地版本更新说明", "Local release notes"],
     "title": ["按本地版本查看更新内容", "See what changed in your local build"],
     "intro": [
-      "使用自建更新源时，即使一次装入多个公开版本的改动，也能在一份更新说明里看到这些功能。",
-      "When your update feed bundles changes from several public releases, see the relevant highlights together."
+      "从自建更新源升级时，可以按本地版本查看新增功能。下方用三个示例版本展示如何从概览进入单个版本，再切到完整日志。",
+      "When you update from a self-hosted feed, see what changed in each local build. The examples show an overview of three sample versions and the details of a single release."
     ],
     "changes": [
       [
@@ -468,6 +468,10 @@
         "查看原始记录时，仍然显示本地版本的完整日志。只有能确认对应公开版本时才显示官网和 GitHub 链接。",
         "Full notes still show the local changelog. Website and GitHub links appear only for a verified public match."
       ]
+    ],
+    "gallery": [
+      ["range-overview.png", "跨版本概览示例", "Sample overview"],
+      ["range-detail.png", "单个版本示例", "Sample release"]
     ]
   }
 }
