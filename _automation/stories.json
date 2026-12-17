@@ -1,17 +1,392 @@
 {
-  "1764": {
-    "short": ["新标识与截图对比", "New logo and screenshot galleries"],
-    "title": ["切换截图，看看不同布局", "Compare layouts with screenshot galleries"],
+  "1622": {
+    "priority": 99,
+    "changes": [
+      [
+        1622,
+        "在自己的播放器里打开 NAS 文件",
+        "Play NAS files in your local player",
+        "把服务器路径映射到电脑能访问的共享目录，本机播放器就能一起读取同目录字幕。",
+        "Map a server path to a shared directory on your computer to let your player find subtitles alongside the video."
+      ]
+    ],
+    "short": ["多设备媒体库", "Connected libraries"],
+    "title": ["电脑和 NAS 上的收藏，一起搜", "One search across your PC and NAS"],
     "intro": [
-      "在下方切换浅色、深色和窄屏截图，点开大图看看新的 Bakabase 标识。想对比同一部电影的四种排版？在更新日志里找到「详情页布局」。",
-      "Switch between light, dark and narrow views below. Open a screenshot for a closer look at the new Bakabase logo. To compare four layouts for the same film, find “Detail layouts” in the changelog."
+      "电影放在 NAS，漫画留在电脑。配对设备后，在同一个列表里查找两边的作品。媒体文件继续保存在原来的设备上。",
+      "Keep films on your NAS and comics on your PC. Pair the devices to search both in one list. The media stays on each device."
+    ]
+  },
+  "1661": {
+    "priority": 97,
+    "changes": [
+      [
+        1661,
+        "下载任务集中管理",
+        "One download queue",
+        "在一个队列里查看直链、磁链、种子和支持的网盘任务，跟踪下载和解压进度。",
+        "Track direct links, magnets, torrents and supported cloud drives in one queue, from download to extraction."
+      ]
+    ]
+  },
+  "1689": {
+    "priority": 87,
+    "changes": [
+      [
+        1689,
+        "按季整理动画",
+        "Sort animation by season",
+        "移动前先核对分季结果和目标目录，让字幕和特典跟着正片一起归档。",
+        "Preview seasons and destination folders before moving episodes with their subtitles and extras."
+      ]
+    ]
+  },
+  "1733": {
+    "priority": 90,
+    "changes": [
+      [
+        1733,
+        "从三套宽屏预设开始",
+        "Choose a desktop preset",
+        "在详情页右上角切换头图、双栏或三栏布局，之后还可以自行调整。",
+        "Switch between hero, two-column and three-column layouts from the top right and customize them from there."
+      ]
     ],
-    "announcement": ["更新日志可以切换截图了", "Compare screenshots in the changelog"],
     "gallery": [
-      ["changelog-light.png", "浅色", "Light"],
-      ["changelog-dark.png", "深色", "Dark"],
-      ["changelog-narrow.png", "窄屏", "Narrow screen"]
+      ["resource-detail-hero-cn.png", "宽屏头图", "Hero"],
+      ["resource-detail-three-column-cn.png", "三栏", "Three columns"]
     ],
+    "short": ["宽屏详情布局", "Desktop layouts"],
+    "title": ["在宽屏上并排看封面和属性", "View artwork and details side by side"],
+    "intro": [
+      "同一部电影可以用头图突出封面，也可以分成三栏，方便同时查看简介和属性。",
+      "Choose a hero image to highlight the artwork or use three columns to see the synopsis and metadata together."
+    ]
+  },
+  "1734": {
+    "priority": 88,
+    "changes": [
+      [
+        1734,
+        "窄屏按区块自动适配",
+        "Read comfortably on a phone",
+        "在不同宽度下调整各区块的排列，减轻小屏横向滚动的负担。",
+        "Blocks adapt to the available width, reducing horizontal scrolling on smaller screens."
+      ]
+    ],
+    "gallery": [
+      ["resource-detail-split-workspace-cn.png", "影库双栏", "Split"],
+      ["resource-detail-mobile-cn.png", "手机", "Phone"]
+    ],
+    "short": ["宽窄屏自适应", "Responsive details"],
+    "title": ["详情页跟着屏幕宽度调整", "Details that fit your screen"],
+    "intro": [
+      "在宽屏上试试影库双栏，换到手机上就按区块往下读。",
+      "Try the split workspace on a wide screen, then scroll through the same details section by section on a phone."
+    ]
+  },
+  "1736": {
+    "priority": 70,
+    "changes": [
+      [
+        1736,
+        "按页码回到浏览位置",
+        "Jump to a page",
+        "输入页码直接跳转，也可以从顶部向上加载前一页。",
+        "Enter a page number or scroll up to load the previous page."
+      ]
+    ]
+  },
+  "1737": {
+    "priority": 72,
+    "changes": [
+      [
+        1737,
+        "拖动标签重新排序",
+        "Reorder by dragging",
+        "把经常使用的标签拖到靠前的位置。",
+        "Move frequently used tabs to the front."
+      ]
+    ]
+  },
+  "1738": {
+    "priority": 71,
+    "changes": [
+      [
+        1738,
+        "管理播放列表",
+        "Manage playlists",
+        "从列表入口查看已有片单，或进入管理界面调整内容。",
+        "Open existing lists or manage items in the playlist picker."
+      ]
+    ],
+    "gallery": [
+      ["playlist-popover-cn.png", "快速播放", "Quick play"],
+      ["playlist-manager-picker-cn.png", "管理播放列表", "Playlist manager"]
+    ]
+  },
+  "1739": {
+    "priority": 78,
+    "changes": [
+      [
+        1739,
+        "按颜色认出常用标签",
+        "Color your search tabs",
+        "每个搜索标签可以单独选颜色，视觉上更容易区分。",
+        "Give each search its own color so you can spot it at a glance."
+      ]
+    ],
+    "gallery": [["resource-tabs-color-filter-cn.png", "标签颜色与组合筛选", "Tab colors and filters"]]
+  },
+  "1745": {
+    "priority": 91,
+    "changes": [
+      [
+        1745,
+        "只对一个属性设例外",
+        "Override one field",
+        "例如全库的名称优先采用手动值，评分仍按原有顺序取值。",
+        "For example, prefer manual titles throughout the library and keep the usual order for ratings."
+      ],
+      [
+        1745,
+        "在四个范围之间切换",
+        "Choose a scope",
+        "先选全局或本资源，再选全部属性或单个属性。可以在同一个窗口里检查哪些设置正在生效。",
+        "Choose between all titles or one title, then all properties or one field. Check the active order in the same window."
+      ]
+    ],
+    "short": ["四种来源优先级", "Four levels of priority"],
+    "title": ["同一部作品的属性，一次排好来源", "Set priorities for a whole title"],
+    "intro": [
+      "大部分作品用默认设置，唯独这部电影想优先看自己填写的资料。选「本资源 · 全部属性」，调整一次顺序，便能覆盖整部作品。",
+      "Keep your defaults for most titles. If one film should prioritize your own metadata, change the order once for all its properties."
+    ],
+    "gallery": [["priority.png", "全库的名称优先级", "Title priority across the library"]]
+  },
+  "1747": {
+    "priority": 89,
+    "changes": [
+      [
+        1747,
+        "排除指定来源",
+        "Exclude a source",
+        "移出优先级列表后，这个来源不再参与取值。可以从未使用的来源中加回来。",
+        "Remove a source to exclude it from selection. Add it back from the unused list whenever you like."
+      ],
+      [
+        1747,
+        "遇到空值时决定是否继续",
+        "Decide when to stop",
+        "开启回退会继续查找下一来源，关闭则在该来源为空时停止。全局和单个资源都可设置。",
+        "With fallback on, a blank value moves the search to the next source. Turn it off to stop at that source."
+      ]
+    ],
+    "short": ["排除来源与空值回退", "Exclusions and empty values"],
+    "title": ["不想用的来源，可以直接排除", "Choose which sources get a say"],
+    "intro": [
+      "想优先用 Bangumi 的名称，没填时也保留空白？把不需要的来源移出列表，再关掉 Bangumi 的空值回退。右侧可以对照各来源的值。",
+      "Prefer the Bangumi title, even if it’s blank? Remove unwanted sources and turn off fallback for Bangumi. Compare the available values side by side."
+    ],
+    "gallery": [["exclude.png", "名称的空值回退", "Title fallback"]]
+  },
+  "1749": {
+    "priority": 56,
+    "changes": [
+      [
+        1749,
+        "修复复制后的层级显示",
+        "Correct level display after copying",
+        "重新编辑复制的标记时，正则表达式规则不再误显示成第 0 层。",
+        "Reopening a copied regular expression rule no longer shows it as level zero."
+      ]
+    ]
+  },
+  "1750": {
+    "priority": 86,
+    "changes": [
+      [
+        1750,
+        "移动和复制更直观",
+        "Move and copy more easily",
+        "目标目录较远时可以用对话框挑选。两个位置都看得见时，可以按提示使用快捷键拖动。",
+        "Choose distant folders in the dialog, or use the keyboard shortcuts to drag between nearby locations."
+      ]
+    ],
+    "short": ["预览标记的落点", "Preview mark locations"],
+    "title": ["创建前，看清标记加在哪", "See exactly where marks will go"],
+    "intro": [
+      "选择「以此目录为例」时，匹配到的目录旁会直接显示即将添加的标记。看到角上的小加号，就知道哪些是这次新增的。",
+      "When you use a folder as an example, proposed marks appear next to the folders they match. A small plus identifies each new mark."
+    ]
+  },
+  "1751": {
+    "priority": 77,
+    "changes": [
+      [
+        1751,
+        "拦住重复配置",
+        "Prevent duplicate marks",
+        "同一路径上已有完全相同的标记时，会提示你检查已有配置。",
+        "If an identical mark already exists at a path, you’ll be prompted to review it."
+      ]
+    ]
+  },
+  "1752": {
+    "priority": 67,
+    "changes": [
+      [
+        1752,
+        "新安装自带 7 组常用扩展名",
+        "Seven file groups on new installations",
+        "预置视频、图片、文档与电子书、压缩包、音频、应用程序和字幕分组。已有安装保留原来的分组。",
+        "Start with video, images, documents and ebooks, archives, audio, applications and subtitles. Existing installations keep their own groups."
+      ]
+    ]
+  },
+  "1754": {
+    "priority": 84,
+    "changes": [
+      [
+        1754,
+        "选一个例子，帮你填条件",
+        "Start with an example",
+        "选一个文件或文件夹，再调整层级、类型和名称。填入后可以撤销，需要精细控制时可以单独打开高级选项。",
+        "Choose a file or folder, then adjust the level, type and name. Undo the suggested conditions or open advanced controls for just the setting you need."
+      ],
+      [
+        1754,
+        "看清同步进度",
+        "See when rules take effect",
+        "规则同步后才会生效。未同步和同步中的标记会显示状态角标。",
+        "A badge marks pending and syncing rules. Changes take effect after sync."
+      ]
+    ],
+    "short": ["标记条件与同步状态", "Rule conditions and sync status"],
+    "title": ["从一条真实路径开始设置规则", "Build a rule from a real path"],
+    "intro": [
+      "用自己熟悉的目录试一试，再查看哪些标记正在同步。",
+      "Try a familiar folder, then check which rules are syncing."
+    ]
+  },
+  "1755": {
+    "priority": 85,
+    "changes": [
+      [
+        1755,
+        "先检查，再复制",
+        "Review before copying",
+        "确认前可以检查每个标记会放在哪里，跳过有冲突的项目。常用组合还能保存下来，留给下次使用。",
+        "Review the destination of each mark, skip conflicts and save a set to reuse later."
+      ]
+    ],
+    "short": ["成组复制路径标记", "Copy rules together"],
+    "title": ["给新目录套用一整组规则", "Reuse a whole set of rules"],
+    "intro": [
+      "去年整理过的画册，今年也按同样的方式存放。选好来源和目标目录，就能一次复制多条路径标记，保留每条标记的相对位置。",
+      "This year’s collection follows the same structure as last year’s. Copy several path marks together and keep their relative positions in the new folders."
+    ],
+    "demo": "copy"
+  },
+  "1757": {
+    "priority": 57,
+    "changes": [
+      [
+        1757,
+        "按收藏类型查找整理方法",
+        "Guides for different collections",
+        "新增电影、连载动画、漫画、游戏等收藏的目录示例，方便对照自己的硬盘结构。",
+        "Explore example folders for films, animation, comics, games and other collections."
+      ]
+    ]
+  },
+  "1758": {
+    "priority": 68,
+    "changes": [
+      [
+        1758,
+        "刷新页面不再重复检查更新",
+        "Fewer update checks on refresh",
+        "应用界面打开时，每 5 分钟自动检查一次。想立即检查，仍可在设置中手动操作。",
+        "While the app is open, it checks every five minutes. Check manually in Settings at any time."
+      ]
+    ]
+  },
+  "1759": {
+    "priority": 76,
+    "changes": [
+      [
+        1759,
+        "单设备时，侧栏更清爽",
+        "A simpler sidebar on a single device",
+        "没有其他设备可切换时，侧栏隐藏设备菜单。各设备的设置仍在「系统」中。",
+        "The switcher stays hidden until there is another device to switch to. Each device’s settings are still under System."
+      ]
+    ]
+  },
+  "1760": {
+    "priority": 96,
+    "changes": [
+      [
+        1760,
+        "菜单换了名字，旧名字也能搜",
+        "Old menu names still work",
+        "在「收录与归类」添加规则，在「已配置规则」检查它们。在菜单里搜索“路径标记”也能找到新入口。",
+        "Create rules in Add & organize and review them in Saved rules. Search the menu for “Library Paths” and you’ll find the new location."
+      ]
+    ],
+    "short": ["看懂两种收录方式", "Two ways to add files"],
+    "title": ["一本画册，收录成几条资源？", "One art book or two separate images?"],
+    "intro": [
+      "文件夹里有封面和内页。想逐张找图，还是想整本翻阅？新版「收录与归类」用同一个例子，让你在设置规则前就看清区别。",
+      "A folder holds a cover and an inside page. Would you rather find each image separately or browse them as one book? Try both in the new collection example before setting up a rule."
+    ],
+    "announcement": ["收录规则有了交互示例", "Try the new collection example"],
+    "demo": "collection"
+  },
+  "1762": {
+    "priority": 98,
+    "changes": [
+      [
+        1762,
+        "更新前，先看亮点",
+        "Preview the highlights",
+        "想核对每一项改动，随时可以从「版本亮点」切到「完整日志」。",
+        "Switch from Highlights to Full notes to check every change before updating."
+      ],
+      [
+        1762,
+        "更新后，直接试用",
+        "Try a feature after updating",
+        "带有「去试试」按钮的亮点可以直接打开对应页面。你也可以在「系统」里回看更新日志。",
+        "Where available, select Try it to open the feature. Revisit release notes under System at any time."
+      ],
+      [
+        1762,
+        "一次跨过多个版本",
+        "Catch up across releases",
+        "先在「本次概览」里看这次升级包含的亮点，再选一个版本查看详情。",
+        "Start with the overview of this update, then choose a release to read the details."
+      ],
+      [
+        1762,
+        "保留原始日志",
+        "Keep the original notes handy",
+        "没有图文的版本仍会显示原文。用「跳到改动」可以直接找到变更列表。",
+        "Releases without illustrated highlights still show the original notes. Select Jump to changes to reach the list."
+      ]
+    ],
+    "short": ["图文更新说明", "Illustrated release notes"],
+    "title": ["在应用里看图文更新说明", "Illustrated release notes in Bakabase"],
+    "intro": [
+      "打开应用里的更新日志，就能看到官网的版本亮点。点开截图看细节，遇到感兴趣的功能，还能从更新说明直接去试。",
+      "See highlights from the website in Bakabase. Open a screenshot for a closer look, then try a supported feature directly from its release notes."
+    ],
+    "announcement": ["更新说明有了图文亮点", "Illustrated release notes"],
+    "demo": "changelog"
+  },
+  "1764": {
+    "priority": 95,
     "changes": [
       [
         1764,
@@ -19,21 +394,48 @@
         "Look for the blue B",
         "展开菜单时能看到完整的 Bakabase，收起后只保留 B。应用图标也换用了同一套标识。",
         "The full Bakabase name fits the expanded menu. Collapse it to see the same B as on the app icon."
-      ],
+      ]
+    ]
+  },
+  "1765": {
+    "priority": 93,
+    "changes": [
       [
         1765,
         "回看之前的功能",
         "Revisit earlier features",
         "回看详情页布局、筛选标签与播放列表、属性值来源优先级，以及排除来源和空值回退的示例。",
         "Explore examples of detail layouts, filter tags and playlists, source priorities, exclusions and empty-value fallback."
-      ],
+      ]
+    ],
+    "gallery": [
+      ["changelog-light.png", "浅色", "Light"],
+      ["changelog-dark.png", "深色", "Dark"],
+      ["changelog-narrow.png", "窄屏", "Narrow screen"]
+    ],
+    "short": ["更新日志截图", "Screenshot galleries"],
+    "title": ["切换截图，看看不同布局", "Compare layouts with screenshot galleries"],
+    "intro": [
+      "在下方切换浅色、深色和窄屏截图，点开大图查看细节。",
+      "Switch between light, dark and narrow views below. Open a screenshot for a closer look."
+    ],
+    "announcement": ["更新日志可以切换截图了", "Compare screenshots in the changelog"]
+  },
+  "1768": {
+    "priority": 80,
+    "changes": [
       [
         1768,
         "在局域网里看版本亮点",
         "Read highlights on the local network",
         "自建更新源同步了对应构建的图文后，Windows 上也能直接查看。没有匹配的图文时，仍可阅读该版本的完整日志。",
         "Windows can display illustrated notes when a self-hosted update feed mirrors them for the matching build. The full changelog stays available even without screenshots."
-      ],
+      ]
+    ]
+  },
+  "1769": {
+    "priority": 63,
+    "changes": [
       [
         1769,
         "从官网了解 Bakabase",
@@ -41,6 +443,35 @@
         "从项目首页进入官网，在使用场景里查看实际操作和功能截图。",
         "Visit the website from the project overview to see examples and screenshots for everyday tasks."
       ]
+    ]
+  },
+  "1771": {
+    "priority": 88,
+    "short": ["本地版本更新说明", "Local release notes"],
+    "title": ["按本地版本查看更新内容", "See what changed in your local build"],
+    "intro": [
+      "从自建更新源升级时，可以按本地版本查看新增功能。下方用三个示例版本展示如何从概览进入单个版本，再切到完整日志。",
+      "When you update from a self-hosted feed, see what changed in each local build. The examples show an overview of three sample versions and the details of a single release."
+    ],
+    "changes": [
+      [
+        1771,
+        "按实际收录的改动展示亮点",
+        "Highlights follow your build",
+        "发布服务可以从两次本地构建之间的提交中查找关联功能，复用官网的图文素材。官网尚未发布对应版本时也能生成说明。",
+        "The publisher can reuse reviewed stories for changes between local builds, even before a corresponding version appears on the website."
+      ],
+      [
+        1771,
+        "保留本地完整日志",
+        "Keep the local changelog",
+        "查看原始记录时，仍然显示本地版本的完整日志。只有能确认对应公开版本时才显示官网和 GitHub 链接。",
+        "Full notes still show the local changelog. Website and GitHub links appear only for a verified public match."
+      ]
+    ],
+    "gallery": [
+      ["range-overview.png", "跨版本概览示例", "Sample overview"],
+      ["range-detail.png", "单个版本示例", "Sample release"]
     ]
   }
 }

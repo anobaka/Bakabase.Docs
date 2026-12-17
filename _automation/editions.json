@@ -1,0 +1,103 @@
+{
+  "2.5.0-beta.79": {
+    "short": ["新标识与截图对比", "New logo and screenshot galleries"],
+    "title": ["切换截图，看看不同布局", "Compare layouts with screenshot galleries"],
+    "intro": [
+      "在下方切换浅色、深色和窄屏截图，点开大图看看新的 Bakabase 标识。想对比同一部电影的四种排版？在更新日志里找到「详情页布局」。",
+      "Switch between light, dark and narrow views below. Open a screenshot for a closer look at the new Bakabase logo. To compare four layouts for the same film, find “Detail layouts” in the changelog."
+    ],
+    "announcement": ["更新日志可以切换截图了", "Compare screenshots in the changelog"],
+    "issues": [1764, 1765, 1768, 1769]
+  },
+  "2.5.0-beta.74": {
+    "short": ["图文更新说明", "Illustrated release notes"],
+    "title": ["在应用里看图文更新说明", "Illustrated release notes in Bakabase"],
+    "intro": [
+      "打开应用里的更新日志，就能看到官网的版本亮点。点开截图看细节，遇到感兴趣的功能，还能从更新说明直接去试。",
+      "See highlights from the website in Bakabase. Open a screenshot for a closer look, then try a supported feature directly from its release notes."
+    ],
+    "announcement": ["更新说明有了图文亮点", "Illustrated release notes"],
+    "issues": [1762]
+  },
+  "2.5.0-beta.71": {
+    "short": ["看懂两种收录方式", "Two ways to add files"],
+    "title": ["一本画册，收录成几条资源？", "One art book or two separate images?"],
+    "intro": [
+      "文件夹里有封面和内页。想逐张找图，还是想整本翻阅？新版「收录与归类」用同一个例子，让你在设置规则前就看清区别。",
+      "A folder holds a cover and an inside page. Would you rather find each image separately or browse them as one book? Try both in the new collection example before setting up a rule."
+    ],
+    "announcement": ["收录规则有了交互示例", "Try the new collection example"],
+    "issues": [1760, 1759, 1758, 1757]
+  },
+  "2.5.0-beta.62": {
+    "short": ["成组复制路径标记", "Copy rules together"],
+    "title": ["给新目录套用一整组规则", "Reuse a whole set of rules"],
+    "intro": [
+      "去年整理过的画册，今年也按同样的方式存放。选好来源和目标目录，就能一次复制多条路径标记，保留每条标记的相对位置。",
+      "This year’s collection follows the same structure as last year’s. Copy several path marks together and keep their relative positions in the new folders."
+    ],
+    "issues": [1755, 1754]
+  },
+  "2.5.0-beta.59": {
+    "short": ["预览标记的落点", "Preview mark locations"],
+    "title": ["创建前，看清标记加在哪", "See exactly where marks will go"],
+    "intro": [
+      "选择「以此目录为例」时，匹配到的目录旁会直接显示即将添加的标记。看到角上的小加号，就知道哪些是这次新增的。",
+      "When you use a folder as an example, proposed marks appear next to the folders they match. A small plus identifies each new mark."
+    ],
+    "issues": [1750, 1751, 1752, 1749],
+    "demo": "marks"
+  },
+  "2.5.0-beta.54": {
+    "short": ["排除来源与空值回退", "Exclusions and empty values"],
+    "title": ["不想用的来源，可以直接排除", "Choose which sources get a say"],
+    "intro": [
+      "想优先用 Bangumi 的名称，没填时也保留空白？把不需要的来源移出列表，再关掉 Bangumi 的空值回退。右侧可以对照各来源的值。",
+      "Prefer the Bangumi title, even if it’s blank? Remove unwanted sources and turn off fallback for Bangumi. Compare the available values side by side."
+    ],
+    "issues": [1747]
+  },
+  "2.5.0-beta.52": {
+    "short": ["四种来源优先级", "Four levels of priority"],
+    "title": ["同一部作品的属性，一次排好来源", "Set priorities for a whole title"],
+    "intro": [
+      "大部分作品用默认设置，唯独这部电影想优先看自己填写的资料。选「本资源 · 全部属性」，调整一次顺序，便能覆盖整部作品。",
+      "Keep your defaults for most titles. If one film should prioritize your own metadata, change the order once for all its properties."
+    ],
+    "issues": [1745]
+  },
+  "2.5.0-beta.43": {
+    "short": ["筛选标签与播放列表", "Tabs and playlists"],
+    "title": ["把常用筛选留在手边", "Keep your favorite filters close"],
+    "intro": [
+      "用不同颜色区分「4K 典藏」「待看清单」和「画集原画」。拖动标签换顺序，再把今晚想看的作品加进播放列表。",
+      "Give your 4K films, watchlist and artwork their own colors. Reorder the tabs, then queue up tonight’s picks."
+    ],
+    "issues": [1739, 1737, 1738, 1736]
+  },
+  "2.5.0-beta.36": {
+    "short": ["详情页布局", "Detail layouts"],
+    "title": ["一部电影，看看四种排法", "One film, four ways to browse"],
+    "intro": [
+      "在宽屏上同时查看封面和属性，换到手机上就按区块往下读。切换下方截图，对比同一部《蓝鲸气象站》在不同布局下的样子。",
+      "Keep artwork and metadata side by side on a wide screen, or scroll through sections on a phone. Compare the same film in four layouts below."
+    ],
+    "issues": [1733, 1734],
+    "galleryOrder": [
+      "resource-detail-hero-cn.png",
+      "resource-detail-split-workspace-cn.png",
+      "resource-detail-three-column-cn.png",
+      "resource-detail-mobile-cn.png"
+    ]
+  },
+  "2.4.0": {
+    "short": ["多设备媒体库", "Connected libraries"],
+    "title": ["电脑和 NAS 上的收藏，一起搜", "One search across your PC and NAS"],
+    "intro": [
+      "电影放在 NAS，漫画留在电脑。配对设备后，在同一个列表里查找两边的作品。媒体文件继续保存在原来的设备上。",
+      "Keep films on your NAS and comics on your PC. Pair the devices to search both in one list. The media stays on each device."
+    ],
+    "issues": [1622, 1661, 1689],
+    "demo": "devices"
+  }
+}
