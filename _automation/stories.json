@@ -725,5 +725,30 @@
       ["task-schedule-1784-cn.png", "任务调度", "Task schedule"],
       ["site-account-1784-cn.png", "站点账号设置", "Site account settings"]
     ]
+  },
+  "1788": {
+    "priority": 74,
+    "title": ["在帮助中心直接找到操作步骤", "Find instructions in Help Center"],
+    "short": ["帮助中心", "Help Center"],
+    "changes": [
+      [
+        1788,
+        "按主题、概念或问题查找",
+        "Search for a topic, term or question",
+        "点击左侧菜单底部的问号，输入「同步」查找相关主题和概念。按 Enter 打开第一项，按 Esc 清空搜索。在窄屏上，先打开「帮助目录」。",
+        "Select the question mark at the bottom of the sidebar and search for “sync”. Press Enter to open the first match or Esc to clear the search. On a small screen, open Help topics first."
+      ],
+      [
+        1788,
+        "从应用跳到对应的官网图解",
+        "Open the relevant illustrated guide",
+        "在「快速上手」中点击「图解快速收录」，就能在浏览器里跟着截图操作。回到应用后，仍可继续阅读原来的说明。",
+        "In Getting started, select Add local files to follow the illustrated walkthrough in your browser. Your article stays open in the app."
+      ]
+    ],
+    "gallery": [
+      ["help-center-1788-cn.png", "快速上手与官网图解入口", "Getting started and links to illustrated guides"],
+      ["help-path-example-1788-cn.png", "窄屏下查看目录示例", "Folder examples on a narrow screen"]
+    ]
   }
 }
