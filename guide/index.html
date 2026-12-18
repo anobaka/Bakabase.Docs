@@ -20,22 +20,29 @@
     <meta name="twitter:description" content="从安装到第一次收录，跟着实图整理你的媒体库。" />
     <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
     <script>
-      try {
+      // Resolve the theme before CSS chooses the hero artwork, including in storage-restricted browsers.
+      (() => {
         const theme = new URLSearchParams(location.search).get("theme");
-        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
-        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
-      } catch {}
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.dataset.theme = theme;
+          try { localStorage.setItem("bb.021a.theme", theme); } catch {}
+        } else {
+          try {
+            if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+          } catch {}
+        }
+      })();
     </script>
     <link rel="icon" href="../assets/stack.svg?v=6" />
-    <link rel="stylesheet" href="../assets/site.css?v=7" />
-    <link rel="stylesheet" href="../assets/guide.css?v=7" />
-    <link rel="stylesheet" href="../assets/analytics.css?v=7" />
-    <link rel="stylesheet" href="../assets/handbook.css?v=7" />
-    <script defer src="../assets/handbook.js?v=7"></script>
+    <link rel="stylesheet" href="../assets/site.css?v=8" />
+    <link rel="stylesheet" href="../assets/guide.css?v=8" />
+    <link rel="stylesheet" href="../assets/analytics.css?v=8" />
+    <link rel="stylesheet" href="../assets/handbook.css?v=8" />
+    <script defer src="../assets/handbook.js?v=8"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"使用指南","description":"从安装到第一次收录，跟着实图整理你的媒体库。","inLanguage":"zh-CN","url":"https://www.bakabase.com/guide/"}</script>
     <script defer src="../assets/release-schema.js"></script>
-    <script defer src="../assets/analytics.js?v=7"></script>
-    <script defer src="../assets/site.js?v=7"></script>
+    <script defer src="../assets/analytics.js?v=8"></script>
+    <script defer src="../assets/site.js?v=8"></script>
   </head>
   <body data-page="handbook" data-root="../" data-prerendered="true">
     <header id="header"><div class="wrap bar"><a class="brand" href="../" aria-label="Bakabase">
@@ -66,10 +73,10 @@
         <div class="kb-shot"><img src="../imgs/guide/library-cn.png" alt="" decoding="async"></div>
         <div class="kb-visual-copy"><span><img class="sprite" src="../assets/pixel/organize.svg" width="23" height="23" alt=""><strong>把文件夹收进媒体库</strong></span>
         <p>选择目录、预览范围，确认后再同步。</p></div></a><a class="kb-visual" href="../guide/walkthrough/#browse">
-        <div class="kb-shot"><img src="../imgs/guide/browser-cn.png" alt="" decoding="async"></div>
+        <div class="kb-shot"><img src="../imgs/guide/browser-cn.png" alt="" decoding="async" loading="lazy"></div>
         <div class="kb-visual-copy"><span><img class="sprite" src="../assets/pixel/search.svg" width="23" height="23" alt=""><strong>按条件找到一部电影</strong></span>
         <p>选择 4K，打开符合条件的作品。</p></div></a><a class="kb-visual" href="../guide/walkthrough/#details">
-        <div class="kb-shot"><img src="../imgs/guide/details-cn.png" alt="" decoding="async"></div>
+        <div class="kb-shot"><img src="../imgs/guide/details-cn.png" alt="" decoding="async" loading="lazy"></div>
         <div class="kb-visual-copy"><span><img class="sprite" src="../assets/pixel/video.svg" width="23" height="23" alt=""><strong>查看详情和播放</strong></span>
         <p>查看评分、画质和文件位置。</p></div></a></div>
         <div class="kb-links"><a href="../guide/walkthrough/#cards"><img class="sprite" src="../assets/pixel/layers.svg" width="19" height="19" alt="">设置数据卡片 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="../guide/walkthrough/#devices"><img class="sprite" src="../assets/pixel/devices.svg" width="19" height="19" alt="">连接设备与同步 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>

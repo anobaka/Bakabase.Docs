@@ -179,6 +179,11 @@
 .kb-visual:nth-child(3) .kb-shot {
   background-color: color-mix(in srgb, #4fdafe 10%, var(--surface));
 }
+.kb-shot picture {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
 .kb-shot img {
   width: 100%;
   height: auto;
@@ -499,6 +504,9 @@
 }
 .kb-prose figure {
   margin: 22px 0;
+}
+.kb-prose picture {
+  display: block;
 }
 .kb-prose img {
   display: block;

@@ -27,6 +27,7 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: node --test _tests/*.test.cjs
       - name: Read published Bakabase releases
         env:
@@ -34,6 +35,14 @@ jobs:
         run: gh api --paginate --slurp 'repos/anobaka/Bakabase/releases?per_page=100' > "$RUNNER_TEMP/releases.json"
       - name: Build static files with reviewed stories
         run: node _automation/build.cjs "$RUNNER_TEMP/releases.json" "$RUNNER_TEMP/public"
+      - name: Build optimized images
+        run: node _automation/images.cjs build "$RUNNER_TEMP/public"
+      - name: Report website and repository size
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.before }}
+        run: node _automation/size-report.cjs "$RUNNER_TEMP/public" "$BASE_SHA"
       - name: Skip unchanged scheduled deployments
         id: changes
         run: |

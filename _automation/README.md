@@ -11,7 +11,7 @@ and the application read the same static JSON format.
 2. Add one entry per issue to `stories.json`. Include only text meant for
    users. A change row contains the issue number, Chinese and English titles,
    then Chinese and English descriptions. Several rows may describe one issue.
-3. Put sanitized public screenshots in `imgs/v25/`. Use lower-case filenames,
+3. Prepare new screenshots using the [screenshot command](#screenshots-and-sizes). Put sanitized public screenshots in `imgs/v25/`. Use lower-case filenames,
    localized captions, and PNG, JPEG (.jpg) or WebP files up to 4 MiB each.
    Check the images on a phone and a wide screen.
 4. Run `node --test _tests/*.test.cjs`. Push reviewed changes to `main`.
@@ -72,10 +72,40 @@ with a full checkout, set `WORK` to an existing temporary directory outside
 this repository, with a fresh destination for `public`.
 
 ```sh
+npm ci --ignore-scripts --no-audit --no-fund
 gh api --paginate --slurp 'repos/anobaka/Bakabase/releases?per_page=100' > "$WORK/releases.json"
 node _automation/build.cjs "$WORK/releases.json" "$WORK/public"
+npm run images -- "$WORK/public"
+node _automation/size-report.cjs "$WORK/public" "$(git rev-parse HEAD~1)"
 python3 -m http.server 8080 --bind 127.0.0.1 --directory "$WORK/public"
 ```
+
+## Screenshots and sizes
+
+Use Node 24 with the locked dependencies installed as above. Capture safe
+sample content and review it at full size before committing. Use a unique
+lowercase stem and leave off the extension.
+
+```sh
+npm run screenshot -- "$WORK/my-capture.png" imgs/v25/my-feature-1234-cn
+```
+
+The command strips metadata and picks the smaller lossless encoding, preferring
+WebP on a tie. It refuses to replace existing illustrations. Put only the
+returned file into Git and use its exact name in the bilingual gallery.
+Existing PNG, JPEG and WebP URLs must continue to return the original bytes
+directly for installed clients and local release publishers.
+
+The publication step creates responsive previews in the fresh output directory.
+Keep derivatives out of Git. Check that the guide loads one active step and
+uses the full screenshot on zoom. Verify both themes on the home page.
+
+The Actions summary reports the generated site's uncompressed size, tracked
+files, GitHub's repository size estimate and image changes since the push or
+PR base. The estimate includes history and may lag. Advisory thresholds are
+500 MB for planning storage, 800 MB for reviewing headroom, 1 MB for a new
+or updated image and 10 MB per batch. All units are decimal. An unavailable
+base produces an unknown delta. A reporting outage does not prevent publication.
 
 ## Local history
 
@@ -128,3 +158,21 @@ node --test _tests/*.test.cjs
 
 Publish the site before merging README links to newly added website paths.
 The legacy Docsify routes are retained for existing bookmarks.
+
+## Cloudflare Pages comparison
+
+Use a fresh copy of the GitHub Pages artifact for the same revision. The
+comparison script keeps the release manifest, images and canonical URLs intact,
+omits the custom-domain marker, adds a noindex header and supplies a real 404
+page for missing assets. Website analytics already run only on the official origin.
+
+```sh
+node _automation/compare.cjs "$WORK/public" "$WORK/comparison"
+(cd "$WORK/comparison" && zip -qr "$WORK/comparison.zip" .)
+```
+
+Upload the ZIP to the separate Direct Upload project on Pages. Keep the default
+`pages.dev` URL. Check the root page, localized guides, an image and the release
+manifest for successful responses, and a missing image for 404. Compare the same
+revision from the same test locations. DNS, TLS and first-byte latency affect the
+results independently of the transferred bytes.

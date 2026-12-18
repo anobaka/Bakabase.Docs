@@ -20,24 +20,31 @@
     <meta name="twitter:description" content="Follow the markers to find, play and add media, configure data cards and link devices." />
     <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
     <script>
-      try {
+      // Resolve the theme before CSS chooses the hero artwork, including in storage-restricted browsers.
+      (() => {
         const theme = new URLSearchParams(location.search).get("theme");
-        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
-        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
-      } catch {}
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.dataset.theme = theme;
+          try { localStorage.setItem("bb.021a.theme", theme); } catch {}
+        } else {
+          try {
+            if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+          } catch {}
+        }
+      })();
     </script>
     <link rel="icon" href="../../../assets/stack.svg?v=6" />
-    <link rel="stylesheet" href="../../../assets/site.css?v=7" />
-    <link rel="stylesheet" href="../../../assets/guide.css?v=7" />
-    <link rel="stylesheet" href="../../../assets/analytics.css?v=7" />
-    <link rel="stylesheet" href="../../../assets/handbook.css?v=7" />
-    <script defer src="../../../assets/handbook.js?v=7"></script>
-<link rel="stylesheet" href="../../../assets/walkthrough.css?v=7" />
-    <script defer src="../../../assets/walkthrough.js?v=7"></script>
+    <link rel="stylesheet" href="../../../assets/site.css?v=8" />
+    <link rel="stylesheet" href="../../../assets/guide.css?v=8" />
+    <link rel="stylesheet" href="../../../assets/analytics.css?v=8" />
+    <link rel="stylesheet" href="../../../assets/handbook.css?v=8" />
+    <script defer src="../../../assets/handbook.js?v=8"></script>
+<link rel="stylesheet" href="../../../assets/walkthrough.css?v=8" />
+    <script defer src="../../../assets/walkthrough.js?v=8"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Interactive guides","description":"Follow the markers to find, play and add media, configure data cards and link devices.","inLanguage":"en","url":"https://www.bakabase.com/en/guide/walkthrough/"}</script>
     <script defer src="../../../assets/release-schema.js"></script>
-    <script defer src="../../../assets/analytics.js?v=7"></script>
-    <script defer src="../../../assets/site.js?v=7"></script>
+    <script defer src="../../../assets/analytics.js?v=8"></script>
+    <script defer src="../../../assets/site.js?v=8"></script>
   </head>
   <body data-page="handbook" data-root="../../../" data-prerendered="true">
     <header id="header"><div class="wrap bar"><a class="brand" href="../../../en/" aria-label="Bakabase">
@@ -82,7 +89,7 @@
             </div>
           </div>
           <div class="wt-canvas"><div class="wt-frame">
-            <img class="wt-image" src="../../../imgs/guide/browser-en.png" alt="Find a 4K animated film" fetchpriority="high">
+            <noscript><img class="wt-image" src="../../../imgs/guide/browser-en.png" width="1990" height="720" alt="Find a 4K animated film" loading="lazy"></noscript>
             <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
           </div></div>
           <p class="wt-hint"><span class="wt-enhanced">Select the green marker to continue, or click the image to enlarge it.</span></p>
@@ -90,13 +97,13 @@
         <div class="wt-walk">
           <div class="wt-count"><h3>Walkthrough</h3><span class="wt-index wt-enhanced"></span></div>
           <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i></div>
-          <ol><li class="wt-item"  data-box="13.4,60.8,3.5,5.2" data-src="../../../imgs/guide/browser-en.png" >
+          <ol><li class="wt-item"  data-box="13.4,60.8,3.5,5.2" data-src="../../../imgs/guide/browser-en.png" data-size="1990,720">
         <a href="#browse" class="wt-step"><span class="wt-number">1</span><strong>Choose 4K</strong></a>
         <p>Open Resource. This library has ten animated films. Choose 4K under Resolution. The number in parentheses shows six matches.</p>
-      </li><li class="wt-item" id="browse/2" data-box="19.7,86.3,9,11.8" data-src="../../../imgs/guide/walkthrough/result-en.png" >
+      </li><li class="wt-item" id="browse/2" data-box="19.7,86.3,9,11.8" data-src="../../../imgs/guide/walkthrough/result-en.png" data-size="1990,720">
         <a href="#browse/2" class="wt-step"><span class="wt-number">2</span><strong>Check the matches</strong></a>
         <p>The 6 / 6 counter means all results have loaded. To keep this list while you try another filter, use View in new tab.</p>
-      </li><li class="wt-item" id="browse/3" data-box="29.3,8,14,44.5" data-src="../../../imgs/guide/walkthrough/result-en.png" >
+      </li><li class="wt-item" id="browse/3" data-box="29.3,8,14,44.5" data-src="../../../imgs/guide/walkthrough/result-en.png" data-size="1990,720">
         <a href="#browse/3" class="wt-step"><span class="wt-number">3</span><strong>Open Whale Station</strong></a>
         <p>The tags on each cover show the year, genre and resolution. Select the first cover to open the film’s details.</p>
       </li></ol>
@@ -131,7 +138,7 @@
             </div>
           </div>
           <div class="wt-canvas"><div class="wt-frame">
-            <img class="wt-image" src="../../../imgs/guide/details-en.png" alt="Explore Whale Station" loading="lazy">
+            <noscript><img class="wt-image" src="../../../imgs/guide/details-en.png" width="1420" height="810" alt="Explore Whale Station" loading="lazy"></noscript>
             <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
           </div></div>
           <p class="wt-hint"><span class="wt-enhanced">Select the green marker to continue, or click the image to enlarge it.</span></p>
@@ -139,13 +146,13 @@
         <div class="wt-walk">
           <div class="wt-count"><h3>Walkthrough</h3><span class="wt-index wt-enhanced"></span></div>
           <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i></div>
-          <ol><li class="wt-item"  data-box="29.3,22.8,27.5,6.3" data-src="../../../imgs/guide/details-en.png" data-mobile="../../../imgs/guide/walkthrough/phone-details-en.png" data-small="3.4,44.9,93.1,11.8">
+          <ol><li class="wt-item"  data-box="29.3,22.8,27.5,6.3" data-src="../../../imgs/guide/details-en.png" data-size="1420,810" data-mobile="../../../imgs/guide/walkthrough/phone-details-en.png" data-phone-size="390,844" data-small="3.4,44.9,93.1,11.8">
         <a href="#details" class="wt-step"><span class="wt-number">1</span><strong>Check ratings and likes</strong></a>
         <p>The stars and like count sit below the title. Read the introduction to find out why a weather observer follows a whale into the clouds.</p>
-      </li><li class="wt-item" id="details/2" data-box="8.4,64.2,31.2,11.4" data-src="../../../imgs/guide/details-en.png" data-mobile="../../../imgs/guide/walkthrough/phone-details-en.png" data-small="3.5,80,93,10.8">
+      </li><li class="wt-item" id="details/2" data-box="8.4,64.2,31.2,11.4" data-src="../../../imgs/guide/details-en.png" data-size="1420,810" data-mobile="../../../imgs/guide/walkthrough/phone-details-en.png" data-phone-size="390,844" data-small="3.5,80,93,10.8">
         <a href="#details/2" class="wt-step"><span class="wt-number">2</span><strong>Verify the resolution</strong></a>
         <p>Look under Custom properties. Resolution is set to 4K, which is why this film matched the filter.</p>
-      </li><li class="wt-item" id="details/3" data-box="29.2,29.2,27.4,5.9" data-src="../../../imgs/guide/details-en.png" data-mobile="../../../imgs/guide/walkthrough/phone-details-en.png" data-small="3.5,56.8,61,4.8">
+      </li><li class="wt-item" id="details/3" data-box="29.2,29.2,27.4,5.9" data-src="../../../imgs/guide/details-en.png" data-size="1420,810" data-mobile="../../../imgs/guide/walkthrough/phone-details-en.png" data-phone-size="390,844" data-small="3.5,56.8,61,4.8">
         <a href="#details/3" class="wt-step"><span class="wt-number">3</span><strong>Play or locate the file</strong></a>
         <p>Select Play in browser to start watching. Use the folder button beside it to locate subtitles or artwork stored with the film.</p>
       </li></ol>
@@ -180,7 +187,7 @@
             </div>
           </div>
           <div class="wt-canvas"><div class="wt-frame">
-            <img class="wt-image" src="../../../imgs/guide/library-en.png" alt="Add local films to your library" loading="lazy">
+            <noscript><img class="wt-image" src="../../../imgs/guide/library-en.png" width="1440" height="944" alt="Add local films to your library" loading="lazy"></noscript>
             <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
           </div></div>
           <p class="wt-hint"><span class="wt-enhanced">Select the green marker to continue, or click the image to enlarge it.</span></p>
@@ -188,16 +195,16 @@
         <div class="wt-walk">
           <div class="wt-count"><h3>Walkthrough</h3><span class="wt-index wt-enhanced"></span></div>
           <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <ol><li class="wt-item"  data-box="21,15.6,15,5" data-src="../../../imgs/guide/library-en.png" data-mobile="../../../imgs/guide/walkthrough/phone-library-en.png" data-small="27,26.3,51,5.8">
+          <ol><li class="wt-item"  data-box="21,15.6,15,5" data-src="../../../imgs/guide/library-en.png" data-size="1440,944" data-mobile="../../../imgs/guide/walkthrough/phone-library-en.png" data-phone-size="390,844" data-small="27,26.3,51,5.8">
         <a href="#library" class="wt-step"><span class="wt-number">1</span><strong>Choose a folder to scan</strong></a>
         <p>Go to Media Library → Add &amp; organize → Quick import. Choose the folder containing all your films. Here it’s Animated Films.</p>
-      </li><li class="wt-item" id="library/2" data-box="23,51.6,34.3,4.7" data-src="../../../imgs/guide/library-en.png" data-mobile="../../../imgs/guide/walkthrough/phone-library-en.png" data-small="34.2,74.7,56.1,5.2">
+      </li><li class="wt-item" id="library/2" data-box="23,51.6,34.3,4.7" data-src="../../../imgs/guide/library-en.png" data-size="1440,944" data-mobile="../../../imgs/guide/walkthrough/phone-library-en.png" data-phone-size="390,844" data-small="34.2,74.7,56.1,5.2">
         <a href="#library/2" class="wt-step"><span class="wt-number">2</span><strong>Choose one example</strong></a>
         <p>Expand 2025 and select Whale Station. This tells Bakabase to treat each film folder inside a year folder as a separate resource.</p>
-      </li><li class="wt-item" id="library/3" data-box="21,78.7,36.4,6" data-src="../../../imgs/guide/library-en.png" data-mobile="../../../imgs/guide/walkthrough/phone-preview-en.png" data-small="27.3,27.4,63.3,7">
+      </li><li class="wt-item" id="library/3" data-box="21,78.7,36.4,6" data-src="../../../imgs/guide/library-en.png" data-size="1440,944" data-mobile="../../../imgs/guide/walkthrough/phone-preview-en.png" data-phone-size="390,844" data-small="27.3,27.4,63.3,7">
         <a href="#library/3" class="wt-step"><span class="wt-number">3</span><strong>Pick a destination library</strong></a>
         <p>To organize these items automatically, choose Animated Films under Add to a media library. This applies to resources at the same level under this folder. Your files stay in place.</p>
-      </li><li class="wt-item" id="library/4" data-box="59.8,84.5,10.5,5.2" data-src="../../../imgs/guide/library-en.png" data-mobile="../../../imgs/guide/walkthrough/phone-preview-en.png" data-small="27.3,91.9,35.6,5.5">
+      </li><li class="wt-item" id="library/4" data-box="59.8,84.5,10.5,5.2" data-src="../../../imgs/guide/library-en.png" data-size="1440,944" data-mobile="../../../imgs/guide/walkthrough/phone-preview-en.png" data-phone-size="390,844" data-small="27.3,91.9,35.6,5.5">
         <a href="#library/4" class="wt-step"><span class="wt-number">4</span><strong>Review and sync</strong></a>
         <p>The preview shows ten matching paths. Check that the examples are film folders before selecting Save and sync. If you see year folders instead, choose a film folder as your example.</p>
       </li></ol>
@@ -232,7 +239,7 @@
             </div>
           </div>
           <div class="wt-canvas"><div class="wt-frame">
-            <img class="wt-image" src="../../../imgs/v25/data-card-settings-1779-cn.png" alt="Plan screenings by year and genre" loading="lazy">
+            <noscript><img class="wt-image" src="../../../imgs/v25/data-card-settings-1779-cn.png" width="1920" height="965" alt="Plan screenings by year and genre" loading="lazy"></noscript>
             <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
           </div></div>
           <p class="wt-hint"><span class="wt-tag">Chinese screenshot</span> <span class="wt-enhanced">Select the green marker to continue, or click the image to enlarge it.</span></p>
@@ -240,13 +247,13 @@
         <div class="wt-walk">
           <div class="wt-count"><h3>Walkthrough</h3><span class="wt-index wt-enhanced"></span></div>
           <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i></div>
-          <ol><li class="wt-item"  data-box="25.4,49,17.4,7" data-src="../../../imgs/v25/data-card-settings-1779-cn.png" >
+          <ol><li class="wt-item"  data-box="25.4,49,17.4,7" data-src="../../../imgs/v25/data-card-settings-1779-cn.png" data-size="1920,965">
         <a href="#cards" class="wt-step"><span class="wt-number">1</span><strong>Choose identity fields</strong></a>
         <p>In Data Management → Data Cards, edit a card type. Choose genre and release year as its identity fields. Each year gets a separate card for the same genre.</p>
-      </li><li class="wt-item" id="cards/2" data-box="25.4,61.6,23.7,14.5" data-src="../../../imgs/v25/data-card-settings-1779-cn.png" >
+      </li><li class="wt-item" id="cards/2" data-box="25.4,61.6,23.7,14.5" data-src="../../../imgs/v25/data-card-settings-1779-cn.png" data-size="1920,965">
         <a href="#cards/2" class="wt-step"><span class="wt-number">2</span><strong>Preview the card name</strong></a>
         <p>Insert genre and year into the display name template and separate them with a dot. The preview below shows the order of the two fields.</p>
-      </li><li class="wt-item" id="cards/3" data-box="51.3,26,23,21.5" data-src="../../../imgs/v25/data-card-settings-1779-cn.png" >
+      </li><li class="wt-item" id="cards/3" data-box="51.3,26,23,21.5" data-src="../../../imgs/v25/data-card-settings-1779-cn.png" data-size="1920,965">
         <a href="#cards/3" class="wt-step"><span class="wt-number">3</span><strong>Choose the matching rule</strong></a>
         <p>Choose the fields for automatic linking. Match any includes films that share either field. Choose Match all when both the year and genre must match.</p>
       </li></ol>
@@ -272,7 +279,7 @@
             </div>
           </div>
           <div class="wt-canvas"><div class="wt-frame">
-            <img class="wt-image" src="../../../imgs/v25/device-map-1781-cn.png" alt="Sync settings with another device" loading="lazy">
+            <noscript><img class="wt-image" src="../../../imgs/v25/device-map-1781-cn.png" width="1512" height="880" alt="Sync settings with another device" loading="lazy"></noscript>
             <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
           </div></div>
           <p class="wt-hint"><span class="wt-tag">Chinese screenshot</span> <span class="wt-enhanced">Select the green marker to continue, or click the image to enlarge it.</span></p>
@@ -280,13 +287,13 @@
         <div class="wt-walk">
           <div class="wt-count"><h3>Walkthrough</h3><span class="wt-index wt-enhanced"></span></div>
           <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i></div>
-          <ol><li class="wt-item"  data-box="51.3,47.3,9.3,5.7" data-src="../../../imgs/v25/device-map-1781-cn.png" >
+          <ol><li class="wt-item"  data-box="51.3,47.3,9.3,5.7" data-src="../../../imgs/v25/device-map-1781-cn.png" data-size="1512,880">
         <a href="#devices" class="wt-step"><span class="wt-number">1</span><strong>Find nearby devices</strong></a>
         <p>Go to Multi-device → Device map and select Find nearby devices. Check that the other device is running Bakabase on the same network.</p>
-      </li><li class="wt-item" id="devices/2" data-box="78.2,15,12.8,6.2" data-src="../../../imgs/v25/device-map-1781-cn.png" >
+      </li><li class="wt-item" id="devices/2" data-box="78.2,15,12.8,6.2" data-src="../../../imgs/v25/device-map-1781-cn.png" data-size="1512,880">
         <a href="#devices/2" class="wt-step"><span class="wt-number">2</span><strong>Check sharing permissions</strong></a>
         <p>On the device sharing its settings, open Data sync → This device. Check that approved devices can read its definitions. Enabling sharing also enables remote access. Approve only devices you trust.</p>
-      </li><li class="wt-item" id="devices/3" data-box="3.1,32,93.7,35.5" data-src="../../../imgs/v25/add-sync-1781-cn.png" >
+      </li><li class="wt-item" id="devices/3" data-box="3.1,32,93.7,35.5" data-src="../../../imgs/v25/add-sync-1781-cn.png" data-size="672,358">
         <a href="#devices/3" class="wt-step"><span class="wt-number">3</span><strong>Choose a device or enter its address</strong></a>
         <p>On the receiving device, choose Sync with another device. Select the device or enter its actual address, then follow the prompts to send the request.</p>
       </li></ol>

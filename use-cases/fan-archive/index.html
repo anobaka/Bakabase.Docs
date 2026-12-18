@@ -20,20 +20,27 @@
     <meta name="twitter:description" content="开源免费的本地物料整理工具 Bakabase：原文件夹不动、不占双倍硬盘空间，按人物/成员、活动场次、时期与 4K/中字版本打标签快速找回直拍、舞台、采访和写真。" />
     <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
     <script>
-      try {
+      // Resolve the theme before CSS chooses the hero artwork, including in storage-restricted browsers.
+      (() => {
         const theme = new URLSearchParams(location.search).get("theme");
-        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
-        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
-      } catch {}
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.dataset.theme = theme;
+          try { localStorage.setItem("bb.021a.theme", theme); } catch {}
+        } else {
+          try {
+            if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+          } catch {}
+        }
+      })();
     </script>
     <link rel="icon" href="../../assets/stack.svg?v=6" />
-    <link rel="stylesheet" href="../../assets/site.css?v=7" />
-    <link rel="stylesheet" href="../../assets/guide.css?v=7" />
-    <link rel="stylesheet" href="../../assets/analytics.css?v=7" />
+    <link rel="stylesheet" href="../../assets/site.css?v=8" />
+    <link rel="stylesheet" href="../../assets/guide.css?v=8" />
+    <link rel="stylesheet" href="../../assets/analytics.css?v=8" />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"粉丝圈追星物料整理方案 · 直拍、舞台、写真与多版本归档 · Bakabase","description":"开源免费的本地物料整理工具 Bakabase：原文件夹不动、不占双倍硬盘空间，按人物/成员、活动场次、时期与 4K/中字版本打标签快速找回直拍、舞台、采访和写真。","url":"https://www.bakabase.com/use-cases/fan-archive/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Bakabase","url":"https://www.bakabase.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么说它是整理追星视频时不占双倍空间的开源方案？","acceptedAnswer":{"@type":"Answer","text":"很多素材管理软件默认把拖入的视频复制一份到封闭资源库，几百 GB 直拍会瞬间翻倍占盘；Bakabase 采用原地索引机制，只记录路径与标签元数据，原文件始终留在你原来的硬盘或 NAS 目录里。"}},{"@type":"Question","name":"照片和视频很多，能自动按脸识别出是哪位成员吗？","acceptedAnswer":{"@type":"Answer","text":"不能。Bakabase 目前没有人脸识别功能；你需要按目录层级提取人名，或选中同批物料批量添加人物标签。"}}]}]}</script>
     <script defer src="../../assets/release-schema.js"></script>
-    <script defer src="../../assets/analytics.js?v=7"></script>
-    <script defer src="../../assets/site.js?v=7"></script>
+    <script defer src="../../assets/analytics.js?v=8"></script>
+    <script defer src="../../assets/site.js?v=8"></script>
   </head>
   <body data-page="use-case" data-root="../../" data-prerendered="true" data-slug="fan-archive">
     <header id="header"><div class="wrap bar"><a class="brand" href="../../" aria-label="Bakabase">
@@ -68,7 +75,7 @@
         <button class="primary" data-download><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor" fill-rule="evenodd"><path d="M9 1h2v10h2V9h2V7h2v4h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3V7h2v2h2v2h2zM1 15h2v3h14v-3h2v5H1z"/></svg>下载 Bakabase</button>
         <a class="secondary" href="../../">返回官网首页</a>
       </div>
-      <button class="photo topic-hero-img" data-zoom="../../imgs/v25/playlist-popover-cn.png" data-caption="把直拍、图集与音声编入不同播放列表的快捷面板（2.5 Beta 界面）"><img src="../../imgs/v25/playlist-popover-cn.png" alt="把直拍、图集与音声编入不同播放列表的快捷面板（2.5 Beta 界面）"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
+      <button class="photo topic-hero-img" data-zoom="../../imgs/v25/playlist-popover-cn.png" data-caption="把直拍、图集与音声编入不同播放列表的快捷面板（2.5 Beta 界面）"><img loading="lazy" decoding="async" src="../../imgs/v25/playlist-popover-cn.png" alt="把直拍、图集与音声编入不同播放列表的快捷面板（2.5 Beta 界面）"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
     </header>
     <section class="prose-section"><h2>1. 为什么适合整理大体积追星物料？</h2><div class="fact-grid"><div class="fact-card"><h3>原文件留在原处，不占双倍硬盘</h3><p>不需要把几百 GB 的 4K 直拍复制进软件私有库；硬盘原来占多少空间，建库后还是多少空间，移动硬盘和家里 NAS 都能直接纳入。</p></div><div class="fact-card"><h3>一套物料多维度查找</h3><p>同一个直拍可以同时标上人物、活动场次、时期、画质和字幕状态；既能放进「2026 巡演」合集，也能放进「入坑必看舞台」播放列表，电脑里依然只存一份文件。</p></div><div class="fact-card"><h3>多版本饭拍清清楚楚</h3><p>同一场舞台同时存了 4K 原档、多机位和中字精校？可以合成一张卡在播放时选版本，也可以分卡独立打分并用「版本 / 字幕」字段一键筛出。</p></div><div class="fact-card"><h3>图文、视频、语音装进同一个库</h3><p>直拍视频、活动写真、杂志扫图和广播电台不必拆散到不同软件，用「人物」数据卡片一键聚合同一位推的全部本地物料。</p></div></div></section><section class="prose-section"><h2>2. 抄作业：追星物料 5 个必建字段建议</h2><p class="section-lead">首次建库不必一次填完，建议先拿一个小文件夹试着建下面 5 个自定义属性：</p><div class="table-wrap"><table class="fact-table"><thead><tr><th>建议字段</th><th>字段类型</th><th>示例值</th><th>录入方式</th></tr></thead><tbody><tr><td>人物 / 成员</td><td>多选（支持多人同框）</td><td>成员 A、成员 B、全员</td><td>手动维护，或目录按人名分好时用路径规则自动提取</td></tr><tr><td>活动 / 场次</td><td>文本或单选</td><td>2026 跨年舞台、东京巡演 Day1</td><td>手动维护或从活动目录名自动提取</td></tr><tr><td>内容类型</td><td>单选 / 多选</td><td>直拍、官方舞台、采访、写真、扫图、语音</td><td>按存放目录批量设置固定值</td></tr><tr><td>画质 / 机位版本</td><td>单选 / 多选</td><td>4K 原档、竖屏直拍、多机位</td><td>手动批量打标或按文件名关键词整理</td></tr><tr><td>字幕状态</td><td>单选</td><td>中字精校、生肉、无台词</td><td>手动标记，筛选时直接勾出有中字的版本</td></tr></tbody></table></div></section>
     <section class="boundary-box">

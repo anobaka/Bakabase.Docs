@@ -481,11 +481,11 @@
   width: clamp(95px, 8.5vw, 127px);
   aspect-ratio: 1.35;
   margin-bottom: 4px;
-  background: url(day.png) 76% 50% / cover no-repeat;
+  background: var(--tile-day) 76% 50% / cover no-repeat;
   image-rendering: pixelated;
 }
 .journal .print.art-1 {
-  background-image: url(night.png);
+  background-image: var(--tile-night);
 }
 .journal .outcome b {
   color: var(--accent);

@@ -207,7 +207,7 @@ function showFeature(i) {
     <div class="mini">${px("next", 13)}${text(label)}${badge ? `<span class="pill ${pillClass}">${text(badge)}</span>` : ""}</div>
     <h3>${text(title)}</h3><p>${text(desc)}</p>
     <button class="text-link" data-zoom="${images + img}" data-caption="${text(label)}">${icon("expand", 16)}${tr("查看大图", "View screenshot")}</button></div>
-    <button class="frame frame-${key}" data-zoom="${images + img}" data-caption="${text(label)}" aria-label="${tr("放大", "Enlarge ") + text(label)}"><span class="clip"><img src="${images + img}" alt="${text(title)}"></span></button>`;
+    <button class="frame frame-${key}" data-zoom="${images + img}" data-caption="${text(label)}" aria-label="${tr("放大", "Enlarge ") + text(label)}"><span class="clip"><img loading="lazy" decoding="async" src="${images + img}" alt="${text(title)}"></span></button>`;
 }
 const stories = [
   {
@@ -313,8 +313,6 @@ function homepage() {
   document.title = tr("Bakabase · 个人媒体库", "Bakabase · Personal media library");
   $("main").innerHTML = `<section class="hero">
  <div class="scene" aria-hidden="true">
-  <img class="night" src="${assets}night.png" fetchpriority="high" width="1962" height="801" alt="">
-  <img class="day" src="${assets}day.png" width="1964" height="801" alt="">
   <div class="stars">${[
     [49, 12, 10],
     [36, 38, 7],
@@ -523,7 +521,7 @@ const demos = {
    <div class="other-images"><button class="see" data-zoom="${images}v24/download-center.webp">${tr("下载中心", "Download center")}${icon("expand", 14)}</button><button class="see" data-zoom="${images}v24/resource-folder-naming.png">${tr("分季预览", "Season preview")}${icon("expand", 14)}</button></div></div>`,
 };
 function photo(path, label) {
-  return `<button class="photo" data-zoom="${path}" data-caption="${label}"><img src="${path}" alt="${label}"><span>${icon("expand", 16)}</span></button>`;
+  return `<button class="photo" data-zoom="${path}" data-caption="${label}"><img loading="lazy" decoding="async" src="${path}" alt="${label}"><span>${icon("expand", 16)}</span></button>`;
 }
 function pageTurn() {
   const list = visibleVersions(),

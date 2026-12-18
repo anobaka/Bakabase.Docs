@@ -20,22 +20,29 @@
     <meta name="twitter:description" content="按播出季度找番，核对连续编号的分集，再追踪续集和外传。" />
     <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
     <script>
-      try {
+      // Resolve the theme before CSS chooses the hero artwork, including in storage-restricted browsers.
+      (() => {
         const theme = new URLSearchParams(location.search).get("theme");
-        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
-        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
-      } catch {}
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.dataset.theme = theme;
+          try { localStorage.setItem("bb.021a.theme", theme); } catch {}
+        } else {
+          try {
+            if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+          } catch {}
+        }
+      })();
     </script>
     <link rel="icon" href="../../assets/stack.svg?v=6" />
-    <link rel="stylesheet" href="../../assets/site.css?v=7" />
-    <link rel="stylesheet" href="../../assets/guide.css?v=7" />
-    <link rel="stylesheet" href="../../assets/analytics.css?v=7" />
-    <link rel="stylesheet" href="../../assets/handbook.css?v=7" />
-    <script defer src="../../assets/handbook.js?v=7"></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=8" />
+    <link rel="stylesheet" href="../../assets/guide.css?v=8" />
+    <link rel="stylesheet" href="../../assets/analytics.css?v=8" />
+    <link rel="stylesheet" href="../../assets/handbook.css?v=8" />
+    <script defer src="../../assets/handbook.js?v=8"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"动画的播出季度、分季和续作","description":"按播出季度找番，核对连续编号的分集，再追踪续集和外传。","inLanguage":"zh-CN","url":"https://www.bakabase.com/best-practices/anime/"}</script>
     <script defer src="../../assets/release-schema.js"></script>
-    <script defer src="../../assets/analytics.js?v=7"></script>
-    <script defer src="../../assets/site.js?v=7"></script>
+    <script defer src="../../assets/analytics.js?v=8"></script>
+    <script defer src="../../assets/site.js?v=8"></script>
   </head>
   <body data-page="handbook" data-root="../../" data-prerendered="true">
     <header id="header"><div class="wrap bar"><a class="brand" href="../../" aria-label="Bakabase">

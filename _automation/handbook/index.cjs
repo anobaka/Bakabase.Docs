@@ -137,10 +137,10 @@ function render(route, lang, { escapeText: e, sprite, icon, version, origin }) {
     const start = ["deployment", "setup", "docker", "nas-playback"];
     const options = topics
       .slice(0, 3)
-      .map(([id, key, cnTitle, enTitle, cnText, enText]) => {
+      .map(([id, key, cnTitle, enTitle, cnText, enText], n) => {
         const img = id === "browse" ? "browser" : id;
         return `<a class="kb-visual" href="${pageBase}${walkPath}#${id}">
-        <div class="kb-shot"><img src="${root}imgs/guide/${img}-${lang}.png" alt="" decoding="async"></div>
+        <div class="kb-shot"><img src="${root}imgs/guide/${img}-${lang}.png" alt="" decoding="async"${n ? ' loading="lazy"' : ""}></div>
         <div class="kb-visual-copy"><span>${px(key, 23)}<strong>${e(t(cnTitle, enTitle))}</strong></span>
         <p>${e(t(cnText, enText))}</p></div></a>`;
       })

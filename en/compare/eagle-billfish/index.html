@@ -20,20 +20,27 @@
     <meta name="twitter:description" content="Compare Bakabase with Eagle and Billfish: open-source (GPL v3) in-place indexing across multiple drives and NAS, zero file duplication for large 4K videos, and project pack previews." />
     <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
     <script>
-      try {
+      // Resolve the theme before CSS chooses the hero artwork, including in storage-restricted browsers.
+      (() => {
         const theme = new URLSearchParams(location.search).get("theme");
-        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
-        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
-      } catch {}
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.dataset.theme = theme;
+          try { localStorage.setItem("bb.021a.theme", theme); } catch {}
+        } else {
+          try {
+            if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+          } catch {}
+        }
+      })();
     </script>
     <link rel="icon" href="../../../assets/stack.svg?v=6" />
-    <link rel="stylesheet" href="../../../assets/site.css?v=7" />
-    <link rel="stylesheet" href="../../../assets/guide.css?v=7" />
-    <link rel="stylesheet" href="../../../assets/analytics.css?v=7" />
+    <link rel="stylesheet" href="../../../assets/site.css?v=8" />
+    <link rel="stylesheet" href="../../../assets/guide.css?v=8" />
+    <link rel="stylesheet" href="../../../assets/analytics.css?v=8" />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Bakabase vs Eagle / Billfish · Open-Source In-Place Media & Asset Manager","description":"Compare Bakabase with Eagle and Billfish: open-source (GPL v3) in-place indexing across multiple drives and NAS, zero file duplication for large 4K videos, and project pack previews.","url":"https://www.bakabase.com/en/compare/eagle-billfish/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Bakabase","url":"https://www.bakabase.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does in-place indexing matter for 4K videos and creator footage?","acceptedAnswer":{"@type":"Answer","text":"Copying hundreds of gigabytes into a closed library wastes storage and breaks existing NAS or project folder paths. In-place indexing lets you search, tag, and group files across collections with zero duplication."}}]}]}</script>
     <script defer src="../../../assets/release-schema.js"></script>
-    <script defer src="../../../assets/analytics.js?v=7"></script>
-    <script defer src="../../../assets/site.js?v=7"></script>
+    <script defer src="../../../assets/analytics.js?v=8"></script>
+    <script defer src="../../../assets/site.js?v=8"></script>
   </head>
   <body data-page="compare" data-root="../../../" data-prerendered="true" data-slug="eagle-billfish">
     <header id="header"><div class="wrap bar"><a class="brand" href="../../../en/" aria-label="Bakabase">

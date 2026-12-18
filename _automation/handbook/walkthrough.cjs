@@ -8,20 +8,23 @@ const escape = (s) =>
     .replaceAll(">", "&gt;");
 
 // Each target is [left, top, width, height] in percentages of the complete
-// screenshot. Mobile captures may show a different point in the same scroll.
+// screenshot. Reserve the capture's aspect ratio while the selected step loads.
+// Mobile captures may show a different point in the same scroll.
 function guides(root, lang, t) {
   const guide = (name) => root + "imgs/guide/" + name + "-" + lang + ".png";
   const shot = (name) => guide("walkthrough/" + name);
   const release = (name) => root + "imgs/v25/" + name + "-cn.png";
-  const browser = guide("browser"),
-    result = shot("result");
-  const detail = guide("details"),
-    phone = shot("phone-details");
-  const library = guide("library"),
-    folders = shot("phone-library"),
-    preview = shot("phone-preview");
-  const cards = release("data-card-settings-1779"),
-    map = release("device-map-1781");
+  const capture = (src, width, height) => ({ src, width, height });
+  const browser = capture(guide("browser"), 1990, 720),
+    result = capture(shot("result"), 1990, 720);
+  const detail = capture(guide("details"), 1420, 810),
+    phone = capture(shot("phone-details"), 390, 844);
+  const library = capture(guide("library"), 1440, 944),
+    folders = capture(shot("phone-library"), 390, 844),
+    preview = capture(shot("phone-preview"), 390, 844);
+  const cards = capture(release("data-card-settings-1779"), 1920, 965),
+    map = capture(release("device-map-1781"), 1512, 880),
+    address = capture(release("add-sync-1781"), 672, 358);
   return [
     {
       id: "browse",
@@ -218,7 +221,7 @@ function guides(root, lang, t) {
             "回到接收配置的设备，点击「与另一台设备同步」。选中目标设备，或勾选「输入设备地址」填写实际地址，再按提示发出请求。",
             "On the receiving device, choose Sync with another device. Select the device or enter its actual address, then follow the prompts to send the request.",
           ),
-          release("add-sync-1781"),
+          address,
           [3.1, 32, 93.7, 35.5],
         ],
       ],
@@ -369,11 +372,12 @@ function renderWalkthrough({ lang, root, pageBase }) {
   const button = (name, caption, glyph = "", extra = "") =>
     `<button type="button" class="wt-${name}" ${extra}>${glyph ? `<span aria-hidden="true">${glyph}</span>` : ""}<span>${caption}</span></button>`;
   const sections = topics
-    .map(({ id, title, steps, cn }, pos) => {
+    .map(({ id, title, steps, cn }) => {
+      const first = steps[0][2];
       const rows = steps
-        .map(([name, body, src, box, mobile, small], n) => {
+        .map(([name, body, desktop, box, mobile, small], n) => {
           const key = id + (n ? "/" + (n + 1) : "");
-          return `<li class="wt-item" ${n ? `id="${key}"` : ""} data-box="${box}" data-src="${escape(src)}" ${mobile ? `data-mobile="${escape(mobile)}" data-small="${small}"` : ""}>
+          return `<li class="wt-item" ${n ? `id="${key}"` : ""} data-box="${box}" data-src="${escape(desktop.src)}" data-size="${desktop.width},${desktop.height}"${mobile ? ` data-mobile="${escape(mobile.src)}" data-phone-size="${mobile.width},${mobile.height}" data-small="${small}"` : ""}>
         <a href="#${key}" class="wt-step"><span class="wt-number">${n + 1}</span><strong>${escape(name)}</strong></a>
         <p>${escape(body)}</p>
       </li>`;
@@ -394,7 +398,7 @@ function renderWalkthrough({ lang, root, pageBase }) {
             </div>
           </div>
           <div class="wt-canvas"><div class="wt-frame">
-            <img class="wt-image" src="${escape(steps[0][2])}" alt="${escape(title)}" ${pos ? 'loading="lazy"' : 'fetchpriority="high"'}>
+            <noscript><img class="wt-image" src="${escape(first.src)}" width="${first.width}" height="${first.height}" alt="${escape(title)}" loading="lazy"></noscript>
             <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
           </div></div>
           <p class="wt-hint">${cn && en ? '<span class="wt-tag">Chinese screenshot</span> ' : ""}<span class="wt-enhanced">${t("点绿色标记继续，点截图其他位置放大。", "Select the green marker to continue, or click the image to enlarge it.")}</span></p>

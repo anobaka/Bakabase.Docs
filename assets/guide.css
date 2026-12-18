@@ -146,12 +146,12 @@
   width: clamp(96px, 8.6vw, 128px);
   aspect-ratio: 1.35;
   margin-bottom: 5px;
-  background: url(day.png) 76% 50% / cover no-repeat;
+  background: var(--tile-day) 76% 50% / cover no-repeat;
   image-rendering: pixelated;
 }
 
 .how-section .print.art-1 {
-  background-image: url(night.png);
+  background-image: var(--tile-night);
 }
 .how-section .outcome {
   margin-top: 12px;

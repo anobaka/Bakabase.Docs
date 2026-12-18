@@ -20,20 +20,27 @@
     <meta name="twitter:description" content="Open-source local organizer for fan archives without duplicating storage. Organize fancams, stage videos, interviews, audio, and photo sets in place by member, event, era, and quality/subtitle version." />
     <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
     <script>
-      try {
+      // Resolve the theme before CSS chooses the hero artwork, including in storage-restricted browsers.
+      (() => {
         const theme = new URLSearchParams(location.search).get("theme");
-        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
-        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
-      } catch {}
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.dataset.theme = theme;
+          try { localStorage.setItem("bb.021a.theme", theme); } catch {}
+        } else {
+          try {
+            if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+          } catch {}
+        }
+      })();
     </script>
     <link rel="icon" href="../../../assets/stack.svg?v=6" />
-    <link rel="stylesheet" href="../../../assets/site.css?v=7" />
-    <link rel="stylesheet" href="../../../assets/guide.css?v=7" />
-    <link rel="stylesheet" href="../../../assets/analytics.css?v=7" />
+    <link rel="stylesheet" href="../../../assets/site.css?v=8" />
+    <link rel="stylesheet" href="../../../assets/guide.css?v=8" />
+    <link rel="stylesheet" href="../../../assets/analytics.css?v=8" />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Fan Archive Organization · Fancams, Stages, Photos & Multi-Versions · Bakabase","description":"Open-source local organizer for fan archives without duplicating storage. Organize fancams, stage videos, interviews, audio, and photo sets in place by member, event, era, and quality/subtitle version.","url":"https://www.bakabase.com/en/use-cases/fan-archive/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Bakabase","url":"https://www.bakabase.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will indexing large 4K fancams double my disk usage?","acceptedAnswer":{"@type":"Answer","text":"No. Bakabase indexes files in their original folders and stores only library metadata and cache separately."}},{"@type":"Question","name":"Can Bakabase automatically recognize members’ faces in photos?","acceptedAnswer":{"@type":"Answer","text":"No. Facial recognition is not supported; use structured folder names or batch property editing instead."}}]}]}</script>
     <script defer src="../../../assets/release-schema.js"></script>
-    <script defer src="../../../assets/analytics.js?v=7"></script>
-    <script defer src="../../../assets/site.js?v=7"></script>
+    <script defer src="../../../assets/analytics.js?v=8"></script>
+    <script defer src="../../../assets/site.js?v=8"></script>
   </head>
   <body data-page="use-case" data-root="../../../" data-prerendered="true" data-slug="fan-archive">
     <header id="header"><div class="wrap bar"><a class="brand" href="../../../en/" aria-label="Bakabase">
@@ -68,7 +75,7 @@
         <button class="primary" data-download><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor" fill-rule="evenodd"><path d="M9 1h2v10h2V9h2V7h2v4h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3V7h2v2h2v2h2zM1 15h2v3h14v-3h2v5H1z"/></svg>Download Bakabase</button>
         <a class="secondary" href="../../../en/">Back to homepage</a>
       </div>
-      <button class="photo topic-hero-img" data-zoom="../../../imgs/v25/playlist-popover-cn.png" data-caption="Playlist popover for organizing mixed media items (2.5 Beta UI)"><img src="../../../imgs/v25/playlist-popover-cn.png" alt="Playlist popover for organizing mixed media items (2.5 Beta UI)"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
+      <button class="photo topic-hero-img" data-zoom="../../../imgs/v25/playlist-popover-cn.png" data-caption="Playlist popover for organizing mixed media items (2.5 Beta UI)"><img loading="lazy" decoding="async" src="../../../imgs/v25/playlist-popover-cn.png" alt="Playlist popover for organizing mixed media items (2.5 Beta UI)"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
     </header>
     <section class="prose-section"><h2>1. Why in-place indexing works for large fan archives</h2><div class="fact-grid"><div class="fact-card"><h3>Zero file duplication</h3><p>Unlike closed asset vaults that copy every imported video, Bakabase indexes your existing folders in place across local drives and NAS.</p></div><div class="fact-card"><h3>One file, multiple collections &amp; playlists</h3><p>Place the same stage video in both a tour collection and a best-performances playlist while keeping a single copy on disk.</p></div><div class="fact-card"><h3>Clean multi-version tracking</h3><p>Keep 4K raw, multi-cam, and subbed cuts either on one card (prompting which file to play) or as separate cards filtered by Quality and Subtitles.</p></div><div class="fact-card"><h3>Videos, photos, and audio in one search</h3><p>Group fancams, magazine scans, and radio clips under one Member Data Card instead of splitting them across separate apps.</p></div></div></section><section class="prose-section"><h2>2. Recommended starter fields (5 properties)</h2><p class="section-lead">Start small on one folder and expand over time:</p><div class="table-wrap"><table class="fact-table"><thead><tr><th>Property</th><th>Type</th><th>Example Values</th><th>How to Populate</th></tr></thead><tbody><tr><td>Member / Person</td><td>Multi-select</td><td>Member A, Member B, Group</td><td>Manual batch tagging or path extraction from member folders</td></tr><tr><td>Event / Show</td><td>Text / Select</td><td>2026 Tour Tokyo Day 1, Year-End Stage</td><td>Manual or extracted from event directory names</td></tr><tr><td>Content Type</td><td>Select / Multi-select</td><td>Fancam, Official Stage, Interview, Photoshoot, Radio</td><td>Fixed-value mark per root folder or manual</td></tr><tr><td>Version / Quality</td><td>Select / Multi-select</td><td>4K Raw, Vertical Cam, Multi-cam</td><td>Manual batch tag or filename pattern</td></tr><tr><td>Subtitles</td><td>Select</td><td>Subbed, Raw, No Dialogue</td><td>Manual tag for quick filtering</td></tr></tbody></table></div></section>
     <section class="boundary-box">

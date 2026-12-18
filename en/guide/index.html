@@ -20,22 +20,29 @@
     <meta name="twitter:description" content="Install Bakabase, add your first folder and learn how to organize a collection." />
     <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
     <script>
-      try {
+      // Resolve the theme before CSS chooses the hero artwork, including in storage-restricted browsers.
+      (() => {
         const theme = new URLSearchParams(location.search).get("theme");
-        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
-        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
-      } catch {}
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.dataset.theme = theme;
+          try { localStorage.setItem("bb.021a.theme", theme); } catch {}
+        } else {
+          try {
+            if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+          } catch {}
+        }
+      })();
     </script>
     <link rel="icon" href="../../assets/stack.svg?v=6" />
-    <link rel="stylesheet" href="../../assets/site.css?v=7" />
-    <link rel="stylesheet" href="../../assets/guide.css?v=7" />
-    <link rel="stylesheet" href="../../assets/analytics.css?v=7" />
-    <link rel="stylesheet" href="../../assets/handbook.css?v=7" />
-    <script defer src="../../assets/handbook.js?v=7"></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=8" />
+    <link rel="stylesheet" href="../../assets/guide.css?v=8" />
+    <link rel="stylesheet" href="../../assets/analytics.css?v=8" />
+    <link rel="stylesheet" href="../../assets/handbook.css?v=8" />
+    <script defer src="../../assets/handbook.js?v=8"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Guides","description":"Install Bakabase, add your first folder and learn how to organize a collection.","inLanguage":"en","url":"https://www.bakabase.com/en/guide/"}</script>
     <script defer src="../../assets/release-schema.js"></script>
-    <script defer src="../../assets/analytics.js?v=7"></script>
-    <script defer src="../../assets/site.js?v=7"></script>
+    <script defer src="../../assets/analytics.js?v=8"></script>
+    <script defer src="../../assets/site.js?v=8"></script>
   </head>
   <body data-page="handbook" data-root="../../" data-prerendered="true">
     <header id="header"><div class="wrap bar"><a class="brand" href="../../en/" aria-label="Bakabase">
@@ -66,10 +73,10 @@
         <div class="kb-shot"><img src="../../imgs/guide/library-en.png" alt="" decoding="async"></div>
         <div class="kb-visual-copy"><span><img class="sprite" src="../../assets/pixel/organize.svg" width="23" height="23" alt=""><strong>Add a folder to your library</strong></span>
         <p>Choose a sample folder and check the preview before syncing.</p></div></a><a class="kb-visual" href="../../en/guide/walkthrough/#browse">
-        <div class="kb-shot"><img src="../../imgs/guide/browser-en.png" alt="" decoding="async"></div>
+        <div class="kb-shot"><img src="../../imgs/guide/browser-en.png" alt="" decoding="async" loading="lazy"></div>
         <div class="kb-visual-copy"><span><img class="sprite" src="../../assets/pixel/search.svg" width="23" height="23" alt=""><strong>Find a film with filters</strong></span>
         <p>Narrow the list by quality and open a matching film.</p></div></a><a class="kb-visual" href="../../en/guide/walkthrough/#details">
-        <div class="kb-shot"><img src="../../imgs/guide/details-en.png" alt="" decoding="async"></div>
+        <div class="kb-shot"><img src="../../imgs/guide/details-en.png" alt="" decoding="async" loading="lazy"></div>
         <div class="kb-visual-copy"><span><img class="sprite" src="../../assets/pixel/video.svg" width="23" height="23" alt=""><strong>Inspect and play a title</strong></span>
         <p>Check ratings, video quality and file location.</p></div></a></div>
         <div class="kb-links"><a href="../../en/guide/walkthrough/#cards"><img class="sprite" src="../../assets/pixel/layers.svg" width="19" height="19" alt="">Set up data cards <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="../../en/guide/walkthrough/#devices"><img class="sprite" src="../../assets/pixel/devices.svg" width="19" height="19" alt="">Connect and sync devices <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>

@@ -15,7 +15,33 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          # The first parent of the PR merge commit is the base revision.
+          fetch-depth: 2
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
+      - name: Read public release and repository data
+        id: snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          kib=$(gh api "repos/$GITHUB_REPOSITORY" --jq .size || true)
+          echo "kib=$kib" >> "$GITHUB_OUTPUT"
+          if gh api --paginate --slurp 'repos/anobaka/Bakabase/releases?per_page=100' > "$RUNNER_TEMP/releases.json"; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::No release snapshot available. Skipping the generated site measurement."
+          fi
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: node --test _tests/*.test.cjs
+      - name: Build the website with optimized images
+        if: steps.snapshot.outputs.available == 'true'
+        run: |
+          node _automation/build.cjs "$RUNNER_TEMP/releases.json" "$RUNNER_TEMP/public"
+          node _automation/images.cjs build "$RUNNER_TEMP/public"
+      - name: Report website and repository size
+        continue-on-error: true
+        env:
+          REPOSITORY_KIB: ${{ steps.snapshot.outputs.kib }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node _automation/size-report.cjs "$RUNNER_TEMP/public" "$BASE_SHA"

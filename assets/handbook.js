@@ -53,8 +53,9 @@
     button.dataset.zoom = img.getAttribute("src");
     button.dataset.caption = img.closest("figure")?.querySelector("figcaption")?.textContent || img.alt;
     button.setAttribute("aria-label", t("放大图片", "Enlarge image") + " · " + img.alt);
-    img.replaceWith(button);
-    button.append(img);
+    const preview = img.closest("picture") || img;
+    preview.replaceWith(button);
+    button.append(preview);
   });
 
   // Copy only the code the reader can see. Never include adjacent prose or controls.

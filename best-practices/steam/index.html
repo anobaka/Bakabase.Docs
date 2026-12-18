@@ -20,22 +20,29 @@
     <meta name="twitter:description" content="核对账号和安装状态，按开发商挑游戏，再在要玩的设备上启动。" />
     <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
     <script>
-      try {
+      // Resolve the theme before CSS chooses the hero artwork, including in storage-restricted browsers.
+      (() => {
         const theme = new URLSearchParams(location.search).get("theme");
-        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
-        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
-      } catch {}
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.dataset.theme = theme;
+          try { localStorage.setItem("bb.021a.theme", theme); } catch {}
+        } else {
+          try {
+            if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+          } catch {}
+        }
+      })();
     </script>
     <link rel="icon" href="../../assets/stack.svg?v=6" />
-    <link rel="stylesheet" href="../../assets/site.css?v=7" />
-    <link rel="stylesheet" href="../../assets/guide.css?v=7" />
-    <link rel="stylesheet" href="../../assets/analytics.css?v=7" />
-    <link rel="stylesheet" href="../../assets/handbook.css?v=7" />
-    <script defer src="../../assets/handbook.js?v=7"></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=8" />
+    <link rel="stylesheet" href="../../assets/guide.css?v=8" />
+    <link rel="stylesheet" href="../../assets/analytics.css?v=8" />
+    <link rel="stylesheet" href="../../assets/handbook.css?v=8" />
+    <script defer src="../../assets/handbook.js?v=8"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"管理 Steam 游戏库","description":"核对账号和安装状态，按开发商挑游戏，再在要玩的设备上启动。","inLanguage":"zh-CN","url":"https://www.bakabase.com/best-practices/steam/"}</script>
     <script defer src="../../assets/release-schema.js"></script>
-    <script defer src="../../assets/analytics.js?v=7"></script>
-    <script defer src="../../assets/site.js?v=7"></script>
+    <script defer src="../../assets/analytics.js?v=8"></script>
+    <script defer src="../../assets/site.js?v=8"></script>
   </head>
   <body data-page="handbook" data-root="../../" data-prerendered="true">
     <header id="header"><div class="wrap bar"><a class="brand" href="../../" aria-label="Bakabase">

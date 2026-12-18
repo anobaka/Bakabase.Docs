@@ -185,6 +185,9 @@
 .wt-canvas .wt-portrait {
   max-width: 225px;
 }
+.wt-frame picture {
+  display: block;
+}
 .wt-image {
   display: block;
   width: 100%;

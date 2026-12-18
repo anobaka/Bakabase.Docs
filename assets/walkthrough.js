@@ -55,17 +55,48 @@
       navigate(hash((scene + 1) % lessons.length, 0));
     else navigate(hash(scene, step + direction));
   }
-  function draw(frame) {
+  // Let the URL choose a single capture before exposing its src to the browser.
+  // Adjacent steps often share a screenshot and only move the marker.
+  function loadCapture(frame, path, dimensions, full) {
+    const current = qs(frame, "image");
+    if (current?.getAttribute("src") === path) return current;
+    const picture = document.createElement("picture");
+    const image = document.createElement("img");
+    image.className = "wt-image";
+    [image.width, image.height] = dimensions.split(",").map(Number);
+    image.fetchPriority = "high";
+    const set = !full && window.bakabaseImageSet?.(path);
+    if (set) {
+      const source = document.createElement("source");
+      source.type = "image/webp";
+      source.media = "screen";
+      source.sizes =
+        "(max-width: 850px) 92vw, (max-width: 1000px) calc(92vw - 334px), (max-width: 1565px) 62vw, 1025px";
+      source.srcset = set;
+      picture.append(source);
+      image.addEventListener("error", () => source.remove(), { once: true });
+    }
+    picture.append(image);
+    image.src = path;
+    frame.querySelector("picture")?.remove();
+    frame.prepend(picture);
+    return image;
+  }
+  function draw(frame, full = false) {
     const current = items[step],
       src = current.dataset,
-      mobile = phone && src.mobile;
-    const picture = qs(frame, "image"),
-      point = qs(frame, "spot");
+      mobile = phone && Boolean(src.mobile);
+    const point = qs(frame, "spot");
     const title = current.querySelector("strong").textContent;
     const [x, y, w, h] = (mobile ? src.small : src.box).split(",").map(Number);
     const path = mobile ? src.mobile : src.src;
-    frame.classList.toggle("wt-portrait", Boolean(mobile));
-    if (picture.getAttribute("src") !== path) picture.setAttribute("src", path);
+    frame.classList.toggle("wt-portrait", mobile);
+    const picture = loadCapture(
+      frame,
+      path,
+      mobile ? src.phoneSize : src.size,
+      full || mobile,
+    );
     picture.alt =
       qs(lesson, "title").querySelector("h2").textContent + " · " + title;
     point.hidden = !marked;
@@ -79,6 +110,7 @@
       width: w + "%",
       height: h + "%",
     });
+    return picture;
   }
   function resizeZoom() {
     const picture = qs(zoomArea, "image");
@@ -103,12 +135,16 @@
   }
   function populateZoom() {
     if (!lightbox.open) return;
-    const frame = qs(lesson, "frame").cloneNode(true);
-    zoomArea.replaceChildren(frame);
-    const picture = qs(frame, "image");
-    picture.loading = "eager";
-    picture.addEventListener("load", resizeZoom, { once: true });
-    qs(frame, "spot").onclick = () => move(1);
+    let frame = qs(zoomArea, "frame");
+    if (!frame) {
+      frame = qs(lesson, "frame").cloneNode(false);
+      const point = qs(lesson, "spot").cloneNode(true);
+      point.onclick = () => move(1);
+      frame.append(point);
+      zoomArea.replaceChildren(frame);
+    }
+    const picture = draw(frame, true);
+    picture.onload = resizeZoom;
     lightbox.querySelector("strong").textContent =
       qs(lesson, "index").textContent +
       " · " +

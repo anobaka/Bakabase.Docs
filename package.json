@@ -1,0 +1,15 @@
+{
+  "name": "bakabase-docs",
+  "private": true,
+  "scripts": {
+    "test": "node --test _tests/*.test.cjs",
+    "screenshot": "node _automation/images.cjs screenshot",
+    "images": "node _automation/images.cjs build"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "sharp": "0.35.6"
+  }
+}

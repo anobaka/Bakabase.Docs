@@ -89,3 +89,30 @@ test("local search index and interactive guides point to real localized articles
     }
   }
 });
+
+test("walkthroughs expose steps without fetching a different chapter before reading the hash", () => {
+  for (const prefix of ["", "en/"]) {
+    const landing = file(prefix + "guide/index.html");
+    const cards = [...landing.matchAll(/<div class="kb-shot">([\s\S]*?)<\/div>/g)];
+    assert.equal(cards.length, 3);
+    assert.doesNotMatch(cards[0][1], /loading="lazy"/);
+    for (const [, card] of cards.slice(1)) assert.match(card, /loading="lazy"/);
+
+    const route = prefix + "guide/walkthrough/";
+    const html = file(route + "index.html");
+    const interactive = html.replace(/<noscript>[\s\S]*?<\/noscript>/g, "");
+    assert.doesNotMatch(interactive, /<(?:img|source)\b[^>]*\ssrc(?:set)?="[^"]*imgs\//);
+    const lessons = html.split(/<section id="\w+" class="wt-lesson"/).slice(1);
+    assert.equal(lessons.length, 5);
+    for (const lesson of lessons) {
+      const fallback = lesson.match(/<noscript><img class="wt-image" src="([^"]+)"/)[1];
+      assert.equal(fallback, lesson.match(/data-src="([^"]+)"/)[1]);
+      const captures = [...lesson.matchAll(/data-(?:src|mobile)="([^"]+)" data-(?:phone-)?size="(\d+,\d+)"/g)];
+      assert.equal(captures.length, lesson.match(/data-(src|mobile)=/g).length);
+      for (const [, src, dimensions] of captures) {
+        const png = fs.readFileSync(path.resolve(root, route, src));
+        assert.equal([png.readUInt32BE(16), png.readUInt32BE(20)].join(","), dimensions, src);
+      }
+    }
+  }
+});

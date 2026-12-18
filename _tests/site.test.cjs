@@ -373,7 +373,11 @@ test("all page types include the arcade wordmark, theme control and their own as
   for (const file of ["index.html", "en/index.html"]) {
     const html = read(file);
     assert.match(html, /assets\/night\.png/);
-    assert.match(html, /assets\/day\.png/);
+    assert.doesNotMatch(html, /<img[^>]+src="[^"]*\/(day|night)\.png"/);
+    const css = read("assets/site.css");
+    assert.match(css, /--scene-day: url\("day\.png"\)/);
+    assert.match(css, /--scene-night: url\("night\.png"\)/);
+    assert.match(css, /\[data-theme="light"\] \.scene\s*\{\s*background-image: var\(--scene-day\)/);
     assert.equal((html.match(/data-tab="/g) || []).length, 4);
     assert.equal((html.match(/data-story="/g) || []).length, 3);
     for (const id of ["features", "stories", "audiences", "how-it-works", "beta", "faq"])

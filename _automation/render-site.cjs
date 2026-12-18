@@ -18,7 +18,7 @@ const {
 } = require("./content.cjs");
 
 const handbook = require("./handbook/index.cjs");
-const CSS_VERSION = "7";
+const CSS_VERSION = "8";
 const ASSET_VERSION = "6";
 
 const paths = {
@@ -201,11 +201,18 @@ function renderDocument({
     <meta name="twitter:description" content="${escapeText(description)}" />
     <meta name="twitter:image" content="${ogImage}" />
     <script>
-      try {
+      // Resolve the theme before CSS chooses the hero artwork, including in storage-restricted browsers.
+      (() => {
         const theme = new URLSearchParams(location.search).get("theme");
-        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
-        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
-      } catch {}
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.dataset.theme = theme;
+          try { localStorage.setItem("bb.021a.theme", theme); } catch {}
+        } else {
+          try {
+            if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+          } catch {}
+        }
+      })();
     </script>
     <link rel="icon" href="${root}assets/stack.svg?v=${ASSET_VERSION}" />
     <link rel="stylesheet" href="${root}assets/site.css?v=${CSS_VERSION}" />
@@ -307,8 +314,6 @@ function renderHomePage(lang, releases) {
 
   const mainHtml = `<section class="hero">
    <div class="scene" role="img" aria-label="${escapeText(copy.artAlt)}">
-  <img class="night" src="${root}assets/night.png" fetchpriority="high" width="1962" height="801" alt="">
-  <img class="day" src="${root}assets/day.png" decoding="async" width="1964" height="801" alt="">
   <div class="stars">${[
     [49, 12, 10],
     [36, 38, 7],
@@ -350,7 +355,7 @@ function renderHomePage(lang, releases) {
          <p>${escapeText(firstFeature.desc[idx])}</p>
          <button class="text-link" data-zoom="${root}imgs/${firstFeature.img[idx]}" data-caption="${escapeText(firstFeature.label[idx])}">${icon("expand", 16)}${tr("查看大图", "View screenshot")}</button>
        </div>
-       <button class="frame frame-${firstFeature.key}" data-zoom="${root}imgs/${firstFeature.img[idx]}" data-caption="${escapeText(firstFeature.label[idx])}" aria-label="${tr("放大", "Enlarge ") + escapeText(firstFeature.label[idx])}"><span class="clip"><img src="${root}imgs/${firstFeature.img[idx]}" alt="${escapeText(firstFeature.title[idx])}"></span></button>
+       <button class="frame frame-${firstFeature.key}" data-zoom="${root}imgs/${firstFeature.img[idx]}" data-caption="${escapeText(firstFeature.label[idx])}" aria-label="${tr("放大", "Enlarge ") + escapeText(firstFeature.label[idx])}"><span class="clip"><img loading="lazy" decoding="async" src="${root}imgs/${firstFeature.img[idx]}" alt="${escapeText(firstFeature.title[idx])}"></span></button>
      </div>
      <div class="sr-only">
        ${features
@@ -382,7 +387,7 @@ function renderHomePage(lang, releases) {
            <button class="see" data-zoom="${root}imgs/v24/${firstShot[0]}" data-caption="${escapeText(firstShot[idx + 1])}">${icon("expand", 14)}${tr("查看大图", "Enlarge")}</button>
          </div>
          <div class="gallery-stage" aria-live="polite">
-           <button class="photo" data-zoom="${root}imgs/v24/${firstShot[0]}" data-caption="${escapeText(firstShot[idx + 1])}"><img src="${root}imgs/v24/${firstShot[0]}" alt="${escapeText(firstShot[idx + 1])}"><span>${icon("expand", 16)}</span></button>
+           <button class="photo" data-zoom="${root}imgs/v24/${firstShot[0]}" data-caption="${escapeText(firstShot[idx + 1])}"><img loading="lazy" decoding="async" src="${root}imgs/v24/${firstShot[0]}" alt="${escapeText(firstShot[idx + 1])}"><span>${icon("expand", 16)}</span></button>
          </div>
        </div>
      </div>
@@ -651,7 +656,7 @@ function renderTopicPage(key, lang) {
         body += `<div class="shot-grid">${sec.shots
           .map(
             ([src, caption]) =>
-              `<button class="photo" data-zoom="${root}${src}" data-caption="${escapeText(caption)}"><img src="${root}${src}" alt="${escapeText(caption)}"><span>${icon("expand", 16)}</span></button>`,
+              `<button class="photo" data-zoom="${root}${src}" data-caption="${escapeText(caption)}"><img loading="lazy" decoding="async" src="${root}${src}" alt="${escapeText(caption)}"><span>${icon("expand", 16)}</span></button>`,
           )
           .join("")}</div>`;
       }
@@ -660,7 +665,7 @@ function renderTopicPage(key, lang) {
     .join("");
 
   const heroMedia = copy.heroImg
-    ? `<button class="photo topic-hero-img" data-zoom="${root}${copy.heroImg}" data-caption="${escapeText(copy.heroImgAlt)}"><img src="${root}${copy.heroImg}" alt="${escapeText(copy.heroImgAlt)}"><span>${icon("expand", 16)}</span></button>`
+    ? `<button class="photo topic-hero-img" data-zoom="${root}${copy.heroImg}" data-caption="${escapeText(copy.heroImgAlt)}"><img loading="lazy" decoding="async" src="${root}${copy.heroImg}" alt="${escapeText(copy.heroImgAlt)}"><span>${icon("expand", 16)}</span></button>`
     : "";
 
   const boundariesHtml = `<section class="boundary-box">

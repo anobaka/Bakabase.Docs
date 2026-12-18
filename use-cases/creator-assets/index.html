@@ -20,20 +20,27 @@
     <meta name="twitter:description" content="开源本地素材管理工具 Bakabase 帮助剪辑师与自媒体人原地索引视频镜头、RAW+JPEG 摄影、音效、配乐（BPM/情绪）与带源文件的工程模板包：支持嵌套组合筛选、工程包直达片头预览与跨项目集合复用。" />
     <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
     <script>
-      try {
+      // Resolve the theme before CSS chooses the hero artwork, including in storage-restricted browsers.
+      (() => {
         const theme = new URLSearchParams(location.search).get("theme");
-        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
-        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
-      } catch {}
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.dataset.theme = theme;
+          try { localStorage.setItem("bb.021a.theme", theme); } catch {}
+        } else {
+          try {
+            if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+          } catch {}
+        }
+      })();
     </script>
     <link rel="icon" href="../../assets/stack.svg?v=6" />
-    <link rel="stylesheet" href="../../assets/site.css?v=7" />
-    <link rel="stylesheet" href="../../assets/guide.css?v=7" />
-    <link rel="stylesheet" href="../../assets/analytics.css?v=7" />
+    <link rel="stylesheet" href="../../assets/site.css?v=8" />
+    <link rel="stylesheet" href="../../assets/guide.css?v=8" />
+    <link rel="stylesheet" href="../../assets/analytics.css?v=8" />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"自媒体复杂素材库管理方案 · 镜头、摄影、音效、配乐与工程包 · Bakabase","description":"开源本地素材管理工具 Bakabase 帮助剪辑师与自媒体人原地索引视频镜头、RAW+JPEG 摄影、音效、配乐（BPM/情绪）与带源文件的工程模板包：支持嵌套组合筛选、工程包直达片头预览与跨项目集合复用。","url":"https://www.bakabase.com/use-cases/creator-assets/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Bakabase","url":"https://www.bakabase.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么工程素材包只播 Preview.mp4 不会播到里面的杂项视频？","acceptedAnswer":{"@type":"Answer","text":"为工程包媒体库配置「可播放文件」规则，限定扩展名 `.mp4` 并将文件名模式设为 `^Preview\\.mp4$`，运行规则后点击播放即直达预览片头，需要其他文件时仍可打开原目录。"}},{"@type":"Question","name":"和 Eagle / Billfish 相比，更适合哪类自媒体人？","acceptedAnswer":{"@type":"Answer","text":"如果你主要管大体积 4K 原片、多块硬盘或 NAS 上的音视频与工程包，且不希望软件把几百 GB 素材复制进封闭资源库，开源留原处的 Bakabase 更贴合；若重度依赖浏览器视觉灵感采集与以图搜图，可继续配合专业设计素材工具。"}}]}]}</script>
     <script defer src="../../assets/release-schema.js"></script>
-    <script defer src="../../assets/analytics.js?v=7"></script>
-    <script defer src="../../assets/site.js?v=7"></script>
+    <script defer src="../../assets/analytics.js?v=8"></script>
+    <script defer src="../../assets/site.js?v=8"></script>
   </head>
   <body data-page="use-case" data-root="../../" data-prerendered="true" data-slug="creator-assets">
     <header id="header"><div class="wrap bar"><a class="brand" href="../../" aria-label="Bakabase">
@@ -68,7 +75,7 @@
         <button class="primary" data-download><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor" fill-rule="evenodd"><path d="M9 1h2v10h2V9h2V7h2v4h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3V7h2v2h2v2h2zM1 15h2v3h14v-3h2v5H1z"/></svg>下载 Bakabase</button>
         <a class="secondary" href="../../">返回官网首页</a>
       </div>
-      <button class="photo topic-hero-img" data-zoom="../../imgs/v25/resource-tabs-color-filter-cn.png" data-caption="多维条件筛选与标签页视图示例（2.5 Beta 界面）"><img src="../../imgs/v25/resource-tabs-color-filter-cn.png" alt="多维条件筛选与标签页视图示例（2.5 Beta 界面）"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
+      <button class="photo topic-hero-img" data-zoom="../../imgs/v25/resource-tabs-color-filter-cn.png" data-caption="多维条件筛选与标签页视图示例（2.5 Beta 界面）"><img loading="lazy" decoding="async" src="../../imgs/v25/resource-tabs-color-filter-cn.png" alt="多维条件筛选与标签页视图示例（2.5 Beta 界面）"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
     </header>
     <section class="prose-section"><h2>1. 五类复杂创作素材的混合收录方式</h2><p class="section-lead">原文件留在原有目录，不复制到私有库，按不同素材类型分别设置收录方式：</p><div class="table-wrap"><table class="fact-table"><thead><tr><th>素材类型</th><th>推荐收录粒度</th><th>路径与属性配置</th><th>找回与使用方式</th></tr></thead><tbody><tr><td>视频镜头 / 空镜</td><td>按第 3 层 <code>.mov</code> / <code>.mp4</code> 逐条收录</td><td>目录取「项目」「机位」，文件名正则 <code>^([^_]+)_</code> 取「场景」，手填「可用秒数」「画面」「入选状态」</td><td>用「全部满足 + 任一满足」嵌套条件组精准筛出可用片段</td></tr><tr><td>摄影（JPEG + RAW）</td><td>按拍摄批次目录，或按 JPEG 逐张收录</td><td>按批次归档或给 JPEG 评分筛选</td><td>筛出高分照片后按同名找回原片；评分不改动 RAW/XMP 原文件</td></tr><tr><td>音效（SFX）</td><td>按音频文件逐条收录</td><td>上级目录提取「音效类别」（如环境/转场）</td><td>按类别与名称检索，把多种强度的同类音效加入播放列表连续试听</td></tr><tr><td>配乐（BGM）</td><td>按单曲或专辑目录收录</td><td>填写数字属性 <code>BPM</code> 与多选属性「情绪」</td><td>组合 <code>BPM ≥ 90</code>、<code>BPM ≤ 110</code>、<code>情绪包含轻快</code> 筛选配乐</td></tr><tr><td>PR / AE 工程模板包</td><td>按工程包目录（第 1 层）收录为一张卡</td><td>可播放文件填 <code>.mp4</code>，文件名模式填 <code>^Preview\.mp4$</code>；同卡记来源链接与授权说明</td><td>点击卡片直接播片头预览，确认合适再打开工程目录</td></tr></tbody></table></div></section><section class="prose-section"><h2>2. 嵌套条件筛选与跨项目复用</h2><div class="fact-grid"><div class="fact-card"><h3>“全部满足 + 任一满足”高级嵌套筛选</h3><p>例如根条件组选「全部满足」（<code>项目 = 港口短片</code>、<code>场景 = 雨夜</code>、<code>入选状态 = 候选</code>、<code>可用秒数 ≥ 5</code>），再嵌套「任一满足」子组（<code>画面包含码头</code> 或 <code>画面包含灯塔</code>），直接淘汰不足 5 秒的片段。</p></div><div class="fact-card"><h3>集合跨项目复用，磁盘只存一份</h3><p>把选中的镜头、浪声和配乐加入「港口短片初剪」集合；下个项目继续引用同一段海浪声，原文件继续留在音效库，无需反复复制。</p></div><div class="fact-card"><h3>多块移动硬盘与 NAS 统一索引</h3><p>将多块素材盘与 NAS 目录归入同一媒体库，并用固定值属性标记存放盘位；配合本机路径映射直接用本地播放器预览原片。</p></div><div class="fact-card"><h3>同名旧素材规则对比去重</h3><p>创建去重对比方案，组合严格相等、文本相似度、权重与否决规则筛出疑似重复素材，核对时长与规格后人工决定保留项。</p></div></div></section>
     <section class="boundary-box">

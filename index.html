@@ -20,16 +20,23 @@
     <meta name="twitter:description" content="面向 ACG 人群的开源（GNU GPL v3）本地媒体管理工具。整理电脑、多硬盘与 NAS 上的动画、漫画、图集、音声、小说及本地与 Steam 游戏，原文件留在原处；也适用于粉丝圈物料归档与自媒体复杂影音素材管理。" />
     <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
     <script>
-      try {
+      // Resolve the theme before CSS chooses the hero artwork, including in storage-restricted browsers.
+      (() => {
         const theme = new URLSearchParams(location.search).get("theme");
-        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
-        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
-      } catch {}
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.dataset.theme = theme;
+          try { localStorage.setItem("bb.021a.theme", theme); } catch {}
+        } else {
+          try {
+            if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+          } catch {}
+        }
+      })();
     </script>
     <link rel="icon" href="./assets/stack.svg?v=6" />
-    <link rel="stylesheet" href="./assets/site.css?v=7" />
-    <link rel="stylesheet" href="./assets/guide.css?v=7" />
-    <link rel="stylesheet" href="./assets/analytics.css?v=7" />
+    <link rel="stylesheet" href="./assets/site.css?v=8" />
+    <link rel="stylesheet" href="./assets/guide.css?v=8" />
+    <link rel="stylesheet" href="./assets/analytics.css?v=8" />
     <script>
       if (/^#\/(cn|en)(?:\/|$)/.test(location.hash)) {
         location.replace("docs/" + location.search + location.hash);
@@ -39,8 +46,8 @@
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Bakabase","url":"https://www.bakabase.com/","applicationCategory":"MultimediaApplication","operatingSystem":"Windows x64, macOS (Apple Silicon, Intel), Linux (Docker)","softwareVersion":"2.4.0","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"inLanguage":"zh-CN","description":"面向 ACG 人群的开源（GNU GPL v3）本地媒体管理工具。整理电脑、多硬盘与 NAS 上的动画、漫画、图集、音声、小说及本地与 Steam 游戏，原文件留在原处；也适用于粉丝圈物料归档与自媒体复杂影音素材管理。","downloadUrl":"https://github.com/anobaka/Bakabase/releases/latest","codeRepository":"https://github.com/anobaka/Bakabase","featureList":["按作品、季、卷或单文件灵活建库，原文件留在原处","自定义属性、作者/人物数据卡片与嵌套组合筛选","支持从 Bangumi、TMDB、DLsite 等来源补全元数据","资源健康度检查、收集备忘录缺期追踪与动画分季预览整理","支持本地多版本游戏与 Steam 游戏库同步、筛选与启动","支持视频镜头、摄影、音效、配乐与工程预览包分类及跨项目复用","多硬盘与 NAS Docker 统一搜索及本机路径映射原文件播放"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bakabase 是什么，主要适合哪些人？","acceptedAnswer":{"@type":"Answer","text":"Bakabase 是面向 ACG 人群的开源（GNU GPL v3）本地媒体管理工具，用于把分散在电脑、多块硬盘和 NAS 上的动画、漫画、图集、音声、小说以及本地与 Steam 游戏整理成可搜索的媒体库。粉丝圈也可以用自定义属性与数据卡片按人物、活动和版本整理直拍与写真；需要管理复杂素材的自媒体人也能用它组织视频镜头、摄影、音效、配乐与工程素材包。"}},{"@type":"Question","name":"Bakabase 可以同时管理动画、漫画、音声、小说和游戏吗？","acceptedAnswer":{"@type":"Answer","text":"可以。你可以为不同目录设置不同收录粒度（如动画按季、漫画按卷、音声按专辑、小说按书或章节、游戏按作品目录），再复用统一属性跨库查找。不同格式的预览与播放可按内置播放器或本机外部播放器/阅读器配置。"}},{"@type":"Question","name":"Bakabase 支持管理本地游戏和 Steam 游戏库吗？","acceptedAnswer":{"@type":"Answer","text":"支持。本地游戏可按作品或多版本收录，并通过可播放文件正则匹配启动程序、跳过卸载程序；Steam 游戏库可通过填写个人 API Key 与 64 位 Steam ID 同步游戏列表、游玩时间、安装状态与开发商等元数据，并与本地游戏共用自定义“游玩状态”和待玩清单、在本机通过 Steam 启动。注意：同步结果可能含玩过的免费游戏（不等于购买记录），无桌面 Docker 无法读取另一台游戏电脑的安装目录，且不含 Mod 管理功能。"}},{"@type":"Question","name":"Bakabase 会自动复制或移动我的媒体文件吗？","acceptedAnswer":{"@type":"Answer","text":"收录、多库归类、跨项目集合引用与多设备统一搜索都会保留原文件位置，不会自动复制或移动媒体。只有当你主动执行动画分季整理、文件清洗改名、批量移动或获取交付等操作时，才会按确认后的预览计划改动磁盘文件。"}},{"@type":"Question","name":"使用 Bakabase 必须有 NAS 吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。Windows 或 macOS 桌面一体版自带服务端，单台电脑就能建库、整理和播放，也可以直接读取已挂载的 NAS 共享目录。只有在希望关掉日常电脑后仍能从其他设备访问媒体库时，才需要在 NAS 或常开服务器上部署 Docker。"}},{"@type":"Question","name":"粉丝圈和需要复杂素材的自媒体人怎么用 Bakabase？","acceptedAnswer":{"@type":"Answer","text":"粉丝圈可在不移动原文件的前提下，配置人物/成员、活动场次、内容类型和画质/字幕版本等字段来管理直拍、舞台与写真；自媒体人可按文件收录视频镜头、摄影、音效和配乐，按目录收录工程包并配置播放时直达预览片头，用嵌套条件筛出可用素材并通过集合跨项目复用。需要注意的是：暂不支持自动人脸/画面识别或剪辑软件时间线联动，给 JPEG 评分不会回写 RAW/XMP。"}},{"@type":"Question","name":"Bakabase 是否完全离线？官网和软件会收集数据吗？","acceptedAnswer":{"@type":"Answer","text":"Bakabase 围绕本地媒体与自托管服务运行，不强制上传媒体文件，但元数据增强（Bangumi/TMDB/DLsite）、站点/网盘下载、Steam 授权与组件安装需要联网，AI 功能的数据流向取决于所配模型。官方网站的匿名统计采用 PostHog（欧盟区）且默认关闭，仅在用户主动同意后记录页面类别、语言、版本与下载选项，无录屏与完整网址。"}},{"@type":"Question","name":"2.4 正式版和 2.5 测试版有什么区别？","acceptedAnswer":{"@type":"Answer","text":"当前正式版为 2.4.0，包含灵活建库、元数据增强、嵌套筛选、健康度检查、去重对比、获取与下载中心、动画分季整理、本地与 Steam 游戏管理、多设备搜索及 NAS 本机播放等完整核心能力。2.5.0-beta 在测试通道持续新增三套详情布局预设与窄屏适配、彩色搜索标签页、双栏播放列表、4 级属性来源优先级、成组复制路径标记、双语 MCP Server 与可选实例访问密码等体验。"}}]}]}</script>
     <script defer src="./assets/release-schema.js"></script>
-    <script defer src="./assets/analytics.js?v=7"></script>
-    <script defer src="./assets/site.js?v=7"></script>
+    <script defer src="./assets/analytics.js?v=8"></script>
+    <script defer src="./assets/site.js?v=8"></script>
   </head>
   <body data-page="home" data-root="./" data-prerendered="true">
     <header id="header"><div class="wrap bar"><a class="brand" href="./" aria-label="Bakabase">
@@ -63,8 +70,6 @@
     </div></div></header>
     <main><section class="hero">
    <div class="scene" role="img" aria-label="山坡上的像素收藏店，屋顶有绿色 B 字招牌">
-  <img class="night" src="./assets/night.png" fetchpriority="high" width="1962" height="801" alt="">
-  <img class="day" src="./assets/day.png" decoding="async" width="1964" height="801" alt="">
   <div class="stars"><i style="--x:49%;--y:12%;--w:10px;--d:0s"></i><i style="--x:36%;--y:38%;--w:7px;--d:-0.7s"></i><i style="--x:6%;--y:16%;--w:6px;--d:-1.4s"></i><i style="--x:42%;--y:63%;--w:5px;--d:-2.0999999999999996s"></i><i style="--x:89%;--y:23%;--w:6px;--d:-2.8s"></i><i style="--x:85%;--y:13%;--w:8px;--d:-3.5s"></i><i style="--x:93%;--y:52%;--w:5px;--d:-4.199999999999999s"></i><i style="--x:31%;--y:13%;--w:4px;--d:-4.8999999999999995s"></i></div>
  </div>
  <div class="wrap intro">
@@ -95,7 +100,7 @@
          <p>从 Bangumi、TMDB、DLsite 等支持的来源获取封面、标签与简介，也可添加自定义属性。2.5 测试版还支持按全局或单部作品排定来源优先级与空值回退。</p>
          <button class="text-link" data-zoom="./imgs/v25/priority.png" data-caption="元数据与属性"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>查看大图</button>
        </div>
-       <button class="frame frame-layers" data-zoom="./imgs/v25/priority.png" data-caption="元数据与属性" aria-label="放大元数据与属性"><span class="clip"><img src="./imgs/v25/priority.png" alt="补全作品资料，自己定来源优先级"></span></button>
+       <button class="frame frame-layers" data-zoom="./imgs/v25/priority.png" data-caption="元数据与属性" aria-label="放大元数据与属性"><span class="clip"><img loading="lazy" decoding="async" src="./imgs/v25/priority.png" alt="补全作品资料，自己定来源优先级"></span></button>
      </div>
      <div class="sr-only">
        <h3>按作者、字幕、状态或可用秒数精准筛</h3><p>用“全部满足 / 任一满足”嵌套条件组，在动画、漫画、音声、游戏或视频镜头里快速找回目标。2.5 测试版支持给常用搜索标签页配色并拖拽排序。</p><h3>每部作品都有资料页，片单随时排好队</h3><p>把封面、简介、评分、自定义字段和媒体库归属收在一页；内置浏览器与外部播放器按后缀分工打开。2.5 测试版新增三套宽屏预设、窄屏适配与双栏播放列表管理。</p><h3>文件放在不同设备，也能一起找、本地播</h3><p>把电脑与 NAS Docker 配对，在同一列表统一搜索多处收藏。配置本机路径映射后，可用电脑上的播放器直接打开 NAS 原文件与同目录外挂字幕，原件留在原处。</p>
@@ -124,7 +129,7 @@
            <button class="see" data-zoom="./imgs/v24/collection-memo.png" data-caption="收集备忘录"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>查看大图</button>
          </div>
          <div class="gallery-stage" aria-live="polite">
-           <button class="photo" data-zoom="./imgs/v24/collection-memo.png" data-caption="收集备忘录"><img src="./imgs/v24/collection-memo.png" alt="收集备忘录"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
+           <button class="photo" data-zoom="./imgs/v24/collection-memo.png" data-caption="收集备忘录"><img loading="lazy" decoding="async" src="./imgs/v24/collection-memo.png" alt="收集备忘录"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
          </div>
        </div>
      </div>

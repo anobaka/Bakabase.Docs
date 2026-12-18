@@ -1,5 +1,9 @@
 /* Bakabase · 021-A */
 :root {
+  --scene-night: url("night.png");
+  --scene-day: url("day.png");
+  --tile-night: var(--scene-night);
+  --tile-day: var(--scene-day);
   color-scheme: dark;
   --bg: #0e0d19;
   --surface: #171523;
@@ -341,7 +345,6 @@ body > header {
   background: #100d2d;
 }
 .scene,
-.scene > img,
 .stars,
 .scene:after {
   position: absolute;
@@ -352,10 +355,12 @@ body > header {
 .scene {
   z-index: -1;
   pointer-events: none;
+  background-image: var(--scene-night);
+  background-size: cover;
+  background-position: 64% 52%;
 }
-.scene > img {
-  object-fit: cover;
-  object-position: 64% 52%;
+[data-theme="light"] .scene {
+  background-image: var(--scene-day);
 }
 .scene:after {
   content: "";
@@ -1054,8 +1059,8 @@ dialog.viewer {
     margin: auto;
     mask-image: linear-gradient(90deg, transparent, #000 20% 92%, transparent);
   }
-  .scene > img {
-    object-position: 50% 15%;
+  .scene {
+    background-position: 50% 15%;
   }
 }
 @media (max-width: 1220px) {
@@ -1080,8 +1085,8 @@ dialog.viewer {
   .hero-copy {
     width: 50%;
   }
-  .scene > img {
-    object-position: 59% 50%;
+  .scene {
+    background-position: 59% 50%;
   }
   .intro {
     min-height: 520px;
@@ -1166,8 +1171,8 @@ dialog.viewer {
   .hero-copy .actions > * {
     padding-inline: 18px;
   }
-  .scene > img {
-    object-position: 56% 50%;
+  .scene {
+    background-position: 56% 50%;
   }
   .scene:after {
     background:
@@ -1251,8 +1256,8 @@ dialog.viewer {
     font-size: 15px;
     width: 92%;
   }
-  .scene > img {
-    object-position: 58% 50%;
+  .scene {
+    background-position: 58% 50%;
   }
   .hero-copy .actions > * {
     padding: 13px 15px 15px;
@@ -1412,8 +1417,8 @@ dialog.viewer {
     margin-top: 10px;
     overflow: hidden;
   }
-  .scene > img {
-    object-position: 87% center;
+  .scene {
+    background-position: 87% center;
   }
   .scene:after {
     background: linear-gradient(180deg, #0e0b2b 0%, transparent 9%, transparent 90%, #0e0d19 100%);

@@ -20,16 +20,23 @@
     <meta name="twitter:description" content="查看 Bakabase 正式版（2.4.0）和测试版（2.5.0-beta）的功能亮点、操作示例与完整改动记录。" />
     <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
     <script>
-      try {
+      // Resolve the theme before CSS chooses the hero artwork, including in storage-restricted browsers.
+      (() => {
         const theme = new URLSearchParams(location.search).get("theme");
-        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
-        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
-      } catch {}
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.dataset.theme = theme;
+          try { localStorage.setItem("bb.021a.theme", theme); } catch {}
+        } else {
+          try {
+            if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+          } catch {}
+        }
+      })();
     </script>
     <link rel="icon" href="../assets/stack.svg?v=6" />
-    <link rel="stylesheet" href="../assets/site.css?v=7" />
-    <link rel="stylesheet" href="../assets/journal.css?v=7" />
-    <link rel="stylesheet" href="../assets/analytics.css?v=7" />
+    <link rel="stylesheet" href="../assets/site.css?v=8" />
+    <link rel="stylesheet" href="../assets/journal.css?v=8" />
+    <link rel="stylesheet" href="../assets/analytics.css?v=8" />
     <script>
       if (location.protocol !== "file:" && new URLSearchParams(location.search).get("lang") === "en") {
         location.replace("../en/changelog/" + location.hash);
@@ -37,8 +44,8 @@
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"更新日志 · Bakabase","description":"查看 Bakabase 正式版（2.4.0）和测试版（2.5.0-beta）的功能亮点、操作示例与完整改动记录。","url":"https://www.bakabase.com/changelog/","inLanguage":"zh-CN"}</script>
     <script defer src="../assets/release-schema.js"></script>
-    <script defer src="../assets/analytics.js?v=7"></script>
-    <script defer src="../assets/site.js?v=7"></script>
+    <script defer src="../assets/analytics.js?v=8"></script>
+    <script defer src="../assets/site.js?v=8"></script>
   </head>
   <body data-page="changelog" data-root="../" data-prerendered="true">
     <header id="header"><div class="wrap bar"><a class="brand" href="../" aria-label="Bakabase">

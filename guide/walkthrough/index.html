@@ -20,24 +20,31 @@
     <meta name="twitter:description" content="跟着界面标记练习筛选、播放、收录、数据卡片和设备同步。" />
     <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
     <script>
-      try {
+      // Resolve the theme before CSS chooses the hero artwork, including in storage-restricted browsers.
+      (() => {
         const theme = new URLSearchParams(location.search).get("theme");
-        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
-        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
-      } catch {}
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.dataset.theme = theme;
+          try { localStorage.setItem("bb.021a.theme", theme); } catch {}
+        } else {
+          try {
+            if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+          } catch {}
+        }
+      })();
     </script>
     <link rel="icon" href="../../assets/stack.svg?v=6" />
-    <link rel="stylesheet" href="../../assets/site.css?v=7" />
-    <link rel="stylesheet" href="../../assets/guide.css?v=7" />
-    <link rel="stylesheet" href="../../assets/analytics.css?v=7" />
-    <link rel="stylesheet" href="../../assets/handbook.css?v=7" />
-    <script defer src="../../assets/handbook.js?v=7"></script>
-<link rel="stylesheet" href="../../assets/walkthrough.css?v=7" />
-    <script defer src="../../assets/walkthrough.js?v=7"></script>
+    <link rel="stylesheet" href="../../assets/site.css?v=8" />
+    <link rel="stylesheet" href="../../assets/guide.css?v=8" />
+    <link rel="stylesheet" href="../../assets/analytics.css?v=8" />
+    <link rel="stylesheet" href="../../assets/handbook.css?v=8" />
+    <script defer src="../../assets/handbook.js?v=8"></script>
+<link rel="stylesheet" href="../../assets/walkthrough.css?v=8" />
+    <script defer src="../../assets/walkthrough.js?v=8"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"互动图解","description":"跟着界面标记练习筛选、播放、收录、数据卡片和设备同步。","inLanguage":"zh-CN","url":"https://www.bakabase.com/guide/walkthrough/"}</script>
     <script defer src="../../assets/release-schema.js"></script>
-    <script defer src="../../assets/analytics.js?v=7"></script>
-    <script defer src="../../assets/site.js?v=7"></script>
+    <script defer src="../../assets/analytics.js?v=8"></script>
+    <script defer src="../../assets/site.js?v=8"></script>
   </head>
   <body data-page="handbook" data-root="../../" data-prerendered="true">
     <header id="header"><div class="wrap bar"><a class="brand" href="../../" aria-label="Bakabase">
@@ -82,7 +89,7 @@
             </div>
           </div>
           <div class="wt-canvas"><div class="wt-frame">
-            <img class="wt-image" src="../../imgs/guide/browser-cn.png" alt="找一部 4K 动画电影" fetchpriority="high">
+            <noscript><img class="wt-image" src="../../imgs/guide/browser-cn.png" width="1990" height="720" alt="找一部 4K 动画电影" loading="lazy"></noscript>
             <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
           </div></div>
           <p class="wt-hint"><span class="wt-enhanced">点绿色标记继续，点截图其他位置放大。</span></p>
@@ -90,13 +97,13 @@
         <div class="wt-walk">
           <div class="wt-count"><h3>操作步骤</h3><span class="wt-index wt-enhanced"></span></div>
           <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i></div>
-          <ol><li class="wt-item"  data-box="13.4,56.4,3.5,5.2" data-src="../../imgs/guide/browser-cn.png" >
+          <ol><li class="wt-item"  data-box="13.4,56.4,3.5,5.2" data-src="../../imgs/guide/browser-cn.png" data-size="1990,720">
         <a href="#browse" class="wt-step"><span class="wt-number">1</span><strong>选中 4K</strong></a>
         <p>打开「资源」。示例库有 10 部动画电影，在左侧「画质规格」中点 4K。括号里的 6 表示有六部符合条件。</p>
-      </li><li class="wt-item" id="browse/2" data-box="19.7,86.3,9,11.8" data-src="../../imgs/guide/walkthrough/result-cn.png" >
+      </li><li class="wt-item" id="browse/2" data-box="19.7,86.3,9,11.8" data-src="../../imgs/guide/walkthrough/result-cn.png" data-size="1990,720">
         <a href="#browse/2" class="wt-step"><span class="wt-number">2</span><strong>核对筛选结果</strong></a>
         <p>底部的 6 / 6 表示结果已全部加载。想保留当前列表，可以把下一组筛选结果放到新标签页里比较。</p>
-      </li><li class="wt-item" id="browse/3" data-box="29.3,8,14,44.5" data-src="../../imgs/guide/walkthrough/result-cn.png" >
+      </li><li class="wt-item" id="browse/3" data-box="29.3,8,14,44.5" data-src="../../imgs/guide/walkthrough/result-cn.png" data-size="1990,720">
         <a href="#browse/3" class="wt-step"><span class="wt-number">3</span><strong>打开《蓝鲸气象站》</strong></a>
         <p>封面角上的标签显示了年份、题材和画质。点第一张封面，进入这部电影的详情页。</p>
       </li></ol>
@@ -131,7 +138,7 @@
             </div>
           </div>
           <div class="wt-canvas"><div class="wt-frame">
-            <img class="wt-image" src="../../imgs/guide/details-cn.png" alt="看懂《蓝鲸气象站》的详情页" loading="lazy">
+            <noscript><img class="wt-image" src="../../imgs/guide/details-cn.png" width="1420" height="810" alt="看懂《蓝鲸气象站》的详情页" loading="lazy"></noscript>
             <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
           </div></div>
           <p class="wt-hint"><span class="wt-enhanced">点绿色标记继续，点截图其他位置放大。</span></p>
@@ -139,13 +146,13 @@
         <div class="wt-walk">
           <div class="wt-count"><h3>操作步骤</h3><span class="wt-index wt-enhanced"></span></div>
           <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i></div>
-          <ol><li class="wt-item"  data-box="29.3,22.8,27.5,6.3" data-src="../../imgs/guide/details-cn.png" data-mobile="../../imgs/guide/walkthrough/phone-details-cn.png" data-small="3.4,44.9,93.1,11.8">
+          <ol><li class="wt-item"  data-box="29.3,22.8,27.5,6.3" data-src="../../imgs/guide/details-cn.png" data-size="1420,810" data-mobile="../../imgs/guide/walkthrough/phone-details-cn.png" data-phone-size="390,844" data-small="3.4,44.9,93.1,11.8">
         <a href="#details" class="wt-step"><span class="wt-number">1</span><strong>查看评分和点赞</strong></a>
         <p>片名下面是评分和点赞次数。再读一读简介，看看这位气象观测员为什么会追着蓝鲸飞入云层。</p>
-      </li><li class="wt-item" id="details/2" data-box="8.4,64.2,31.2,11.4" data-src="../../imgs/guide/details-cn.png" data-mobile="../../imgs/guide/walkthrough/phone-details-cn.png" data-small="3.5,80,93,10.8">
+      </li><li class="wt-item" id="details/2" data-box="8.4,64.2,31.2,11.4" data-src="../../imgs/guide/details-cn.png" data-size="1420,810" data-mobile="../../imgs/guide/walkthrough/phone-details-cn.png" data-phone-size="390,844" data-small="3.5,80,93,10.8">
         <a href="#details/2" class="wt-step"><span class="wt-number">2</span><strong>核对画质</strong></a>
         <p>在「自定义属性」中找到「画质规格」。这部电影的值为 4K，所以能在刚才的搜索中找到它。</p>
-      </li><li class="wt-item" id="details/3" data-box="29.2,29.2,27.4,5.9" data-src="../../imgs/guide/details-cn.png" data-mobile="../../imgs/guide/walkthrough/phone-details-cn.png" data-small="3.5,56.8,61,4.8">
+      </li><li class="wt-item" id="details/3" data-box="29.2,29.2,27.4,5.9" data-src="../../imgs/guide/details-cn.png" data-size="1420,810" data-mobile="../../imgs/guide/walkthrough/phone-details-cn.png" data-phone-size="390,844" data-small="3.5,56.8,61,4.8">
         <a href="#details/3" class="wt-step"><span class="wt-number">3</span><strong>播放或查看文件位置</strong></a>
         <p>点击「在浏览器中播放」开始观看。想找同目录的字幕或封面，可以用旁边的文件夹按钮。</p>
       </li></ol>
@@ -180,7 +187,7 @@
             </div>
           </div>
           <div class="wt-canvas"><div class="wt-frame">
-            <img class="wt-image" src="../../imgs/guide/library-cn.png" alt="把本地电影收进媒体库" loading="lazy">
+            <noscript><img class="wt-image" src="../../imgs/guide/library-cn.png" width="1440" height="944" alt="把本地电影收进媒体库" loading="lazy"></noscript>
             <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
           </div></div>
           <p class="wt-hint"><span class="wt-enhanced">点绿色标记继续，点截图其他位置放大。</span></p>
@@ -188,16 +195,16 @@
         <div class="wt-walk">
           <div class="wt-count"><h3>操作步骤</h3><span class="wt-index wt-enhanced"></span></div>
           <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <ol><li class="wt-item"  data-box="21,15.6,15,5" data-src="../../imgs/guide/library-cn.png" data-mobile="../../imgs/guide/walkthrough/phone-library-cn.png" data-small="27,26.3,51,5.8">
+          <ol><li class="wt-item"  data-box="21,15.6,15,5" data-src="../../imgs/guide/library-cn.png" data-size="1440,944" data-mobile="../../imgs/guide/walkthrough/phone-library-cn.png" data-phone-size="390,844" data-small="27,26.3,51,5.8">
         <a href="#library" class="wt-step"><span class="wt-number">1</span><strong>选择要扫描的目录</strong></a>
         <p>从「媒体库 → 收录与归类」打开「快速收录」。选择存放所有电影的目录，示例中是「动画电影」。</p>
-      </li><li class="wt-item" id="library/2" data-box="23,51.6,34.3,4.7" data-src="../../imgs/guide/library-cn.png" data-mobile="../../imgs/guide/walkthrough/phone-library-cn.png" data-small="34.2,69,56.1,5.2">
+      </li><li class="wt-item" id="library/2" data-box="23,51.6,34.3,4.7" data-src="../../imgs/guide/library-cn.png" data-size="1440,944" data-mobile="../../imgs/guide/walkthrough/phone-library-cn.png" data-phone-size="390,844" data-small="34.2,69,56.1,5.2">
         <a href="#library/2" class="wt-step"><span class="wt-number">2</span><strong>用一部电影做示例</strong></a>
         <p>展开年份目录 2025，选中「蓝鲸气象站」。这就告诉 Bakabase，每个年份目录下的每个电影文件夹算一条资源。</p>
-      </li><li class="wt-item" id="library/3" data-box="21,78.7,36.4,6" data-src="../../imgs/guide/library-cn.png" data-mobile="../../imgs/guide/walkthrough/phone-preview-cn.png" data-small="27.3,29.1,63.3,7">
+      </li><li class="wt-item" id="library/3" data-box="21,78.7,36.4,6" data-src="../../imgs/guide/library-cn.png" data-size="1440,944" data-mobile="../../imgs/guide/walkthrough/phone-preview-cn.png" data-phone-size="390,844" data-small="27.3,29.1,63.3,7">
         <a href="#library/3" class="wt-step"><span class="wt-number">3</span><strong>选择归入的媒体库</strong></a>
         <p>需要自动归类时，在「归入媒体库」选择「动画电影」。这项设置会应用到该目录下同层级的资源，原文件保持在原位。</p>
-      </li><li class="wt-item" id="library/4" data-box="59.8,84.5,10.5,5.2" data-src="../../imgs/guide/library-cn.png" data-mobile="../../imgs/guide/walkthrough/phone-preview-cn.png" data-small="27.3,91.9,35.6,5.5">
+      </li><li class="wt-item" id="library/4" data-box="59.8,84.5,10.5,5.2" data-src="../../imgs/guide/library-cn.png" data-size="1440,944" data-mobile="../../imgs/guide/walkthrough/phone-preview-cn.png" data-phone-size="390,844" data-small="27.3,91.9,35.6,5.5">
         <a href="#library/4" class="wt-step"><span class="wt-number">4</span><strong>核对范围，再同步</strong></a>
         <p>预览里有 10 个匹配路径。确认示例都是电影目录，再点「保存并同步」。如果看到的是年份目录，返回上一步重新选择示例。</p>
       </li></ol>
@@ -232,7 +239,7 @@
             </div>
           </div>
           <div class="wt-canvas"><div class="wt-frame">
-            <img class="wt-image" src="../../imgs/v25/data-card-settings-1779-cn.png" alt="用年份和题材整理放映计划" loading="lazy">
+            <noscript><img class="wt-image" src="../../imgs/v25/data-card-settings-1779-cn.png" width="1920" height="965" alt="用年份和题材整理放映计划" loading="lazy"></noscript>
             <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
           </div></div>
           <p class="wt-hint"><span class="wt-enhanced">点绿色标记继续，点截图其他位置放大。</span></p>
@@ -240,13 +247,13 @@
         <div class="wt-walk">
           <div class="wt-count"><h3>操作步骤</h3><span class="wt-index wt-enhanced"></span></div>
           <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i></div>
-          <ol><li class="wt-item"  data-box="25.4,49,17.4,7" data-src="../../imgs/v25/data-card-settings-1779-cn.png" >
+          <ol><li class="wt-item"  data-box="25.4,49,17.4,7" data-src="../../imgs/v25/data-card-settings-1779-cn.png" data-size="1920,965">
         <a href="#cards" class="wt-step"><span class="wt-number">1</span><strong>确定卡片的标识</strong></a>
         <p>在「数据管理 → 数据卡片」编辑卡片类型。示例用题材风格和发行年份共同标识一张卡片，同一题材在不同年份会有不同的卡片。</p>
-      </li><li class="wt-item" id="cards/2" data-box="25.4,61.6,23.7,14.5" data-src="../../imgs/v25/data-card-settings-1779-cn.png" >
+      </li><li class="wt-item" id="cards/2" data-box="25.4,61.6,23.7,14.5" data-src="../../imgs/v25/data-card-settings-1779-cn.png" data-size="1920,965">
         <a href="#cards/2" class="wt-step"><span class="wt-number">2</span><strong>预览卡片名称</strong></a>
         <p>在展示名称模板里依次插入题材风格和发行年份，中间加一个分隔符。下方的预览会显示两个属性的排列顺序。</p>
-      </li><li class="wt-item" id="cards/3" data-box="51.3,26,23,21.5" data-src="../../imgs/v25/data-card-settings-1779-cn.png" >
+      </li><li class="wt-item" id="cards/3" data-box="51.3,26,23,21.5" data-src="../../imgs/v25/data-card-settings-1779-cn.png" data-size="1920,965">
         <a href="#cards/3" class="wt-step"><span class="wt-number">3</span><strong>选择匹配方式</strong></a>
         <p>勾选用来自动关联资源的属性。选「任一匹配」会纳入符合任一条件的资源。只想收集指定年份的某一题材时，选「全部匹配」。</p>
       </li></ol>
@@ -272,7 +279,7 @@
             </div>
           </div>
           <div class="wt-canvas"><div class="wt-frame">
-            <img class="wt-image" src="../../imgs/v25/device-map-1781-cn.png" alt="与另一台设备同步配置" loading="lazy">
+            <noscript><img class="wt-image" src="../../imgs/v25/device-map-1781-cn.png" width="1512" height="880" alt="与另一台设备同步配置" loading="lazy"></noscript>
             <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
           </div></div>
           <p class="wt-hint"><span class="wt-enhanced">点绿色标记继续，点截图其他位置放大。</span></p>
@@ -280,13 +287,13 @@
         <div class="wt-walk">
           <div class="wt-count"><h3>操作步骤</h3><span class="wt-index wt-enhanced"></span></div>
           <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i></div>
-          <ol><li class="wt-item"  data-box="51.3,47.3,9.3,5.7" data-src="../../imgs/v25/device-map-1781-cn.png" >
+          <ol><li class="wt-item"  data-box="51.3,47.3,9.3,5.7" data-src="../../imgs/v25/device-map-1781-cn.png" data-size="1512,880">
         <a href="#devices" class="wt-step"><span class="wt-number">1</span><strong>查找附近设备</strong></a>
         <p>在「多设备互联 → 设备关系图」中点击「查找附近设备」。确认另一台设备正在运行 Bakabase，并且和本机在同一个局域网内。</p>
-      </li><li class="wt-item" id="devices/2" data-box="78.2,15,12.8,6.2" data-src="../../imgs/v25/device-map-1781-cn.png" >
+      </li><li class="wt-item" id="devices/2" data-box="78.2,15,12.8,6.2" data-src="../../imgs/v25/device-map-1781-cn.png" data-size="1512,880">
         <a href="#devices/2" class="wt-step"><span class="wt-number">2</span><strong>确认共享权限</strong></a>
         <p>在要分享配置的设备上打开「数据同步 → 本机」，检查是否允许已批准的设备读取定义。开启共享也会开启远程访问，只批准自己信任的设备。</p>
-      </li><li class="wt-item" id="devices/3" data-box="3.1,32,93.7,35.5" data-src="../../imgs/v25/add-sync-1781-cn.png" >
+      </li><li class="wt-item" id="devices/3" data-box="3.1,32,93.7,35.5" data-src="../../imgs/v25/add-sync-1781-cn.png" data-size="672,358">
         <a href="#devices/3" class="wt-step"><span class="wt-number">3</span><strong>选择设备或输入地址</strong></a>
         <p>回到接收配置的设备，点击「与另一台设备同步」。选中目标设备，或勾选「输入设备地址」填写实际地址，再按提示发出请求。</p>
       </li></ol>
