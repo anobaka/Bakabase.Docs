@@ -528,5 +528,145 @@
       ["library-quick-import-1776-cn.png", "快速收录的匹配预览", "Matching paths in Quick import"],
       ["library-marks-mobile-1776-cn.png", "窄屏下的路径标记面板", "Path marks on a narrow screen"]
     ]
+  },
+  "1777": {
+    "priority": 80,
+    "title": ["侧栏导航换新", "A refreshed sidebar"],
+    "short": ["查找菜单", "Page search"],
+    "intro": [
+      "侧栏换上了像素图标。展开时可以看清当前所在的页面，收起后也能凭图标找到对应分组。",
+      "Pixel icons identify each section in the sidebar. Expand it to see the current page or collapse it and use the icons to find your way around."
+    ],
+    "changes": [
+      [
+        1777,
+        "用键盘直达常用页面",
+        "Jump to a page from the keyboard",
+        "按 Ctrl+K（Mac 上按 ⌘K）打开「查找菜单」，输入「资源」等关键词。结果旁会列出所属菜单，用上下键选中目标，再按回车打开。",
+        "Press Ctrl+K (⌘K on Mac) to open Find a page. Type a keyword such as “resource” and check the section beside each match. Use the arrow keys to choose a page and press Enter to open it."
+      ]
+    ],
+    "gallery": [
+      ["menu-search-1777-cn.png", "菜单搜索", "Menu search"]
+    ]
+  },
+  "1778": {
+    "priority": 73,
+    "title": ["媒体库概览换新", "A clearer library overview"],
+    "short": ["媒体库概览", "Library overview"],
+    "changes": [
+      [
+        1778,
+        "从媒体库卡片继续收录",
+        "Add items from a library card",
+        "在「媒体库 → 概览」中搜索库名，或筛选还没有资源的媒体库。新版卡片把资源数量和操作放在一起，点击「添加本地资源」继续收录，或点「浏览资源」查看已有内容。",
+        "Open Media Library → Overview to search by name or filter for empty libraries. Each card groups the item count with the actions to add local resources or browse what’s already there."
+      ]
+    ],
+    "gallery": [
+      ["library-overview-1778-cn.png", "媒体库卡片", "Library cards"]
+    ]
+  },
+  "1779": {
+    "priority": 72,
+    "title": ["文件类型分组更清晰", "File type groups at a glance"],
+    "short": ["文件类型分组", "File type groups"],
+    "changes": [
+      [
+        1779,
+        "按组核对扩展名",
+        "Review extensions by group",
+        "打开「数据管理 → 文件类型分组」，每行都能看到组名和对应的扩展名。点击行末的铅笔调整分组，或用右上角更醒目的「添加组」单独整理一类文件。",
+        "Open Data Management → File Type Groups to see each group and its extensions on one row. Select the pencil to edit a group or choose Add a group to organize another file type."
+      ]
+    ],
+    "gallery": [
+      ["file-groups-1779-cn.png", "文件类型分组", "File type groups"]
+    ]
+  },
+  "1780": {
+    "priority": 71,
+    "title": ["平台账号配置入口更醒目", "Clearer account setup for other platforms"],
+    "short": ["其他平台", "Other platforms"],
+    "changes": [
+      [
+        1780,
+        "从 Steam 页面开始配置",
+        "Set up your Steam account",
+        "打开「其他平台 → Steam」，尚未配置账号时，页面会突出显示「前往配置」。完成设置后，可从页面顶部启动同步或刷新游戏列表。",
+        "Open Other Platforms → Steam. If you haven’t set up your account, the highlighted button takes you to the configuration form. After setup, use the controls at the top to sync or refresh the game list."
+      ]
+    ],
+    "gallery": [
+      ["steam-setup-1780-cn.png", "Steam 配置", "Steam setup"]
+    ]
+  },
+  "1781": {
+    "priority": 70,
+    "title": ["设备关系图换新", "A refreshed device map"],
+    "short": ["设备关系图", "Device map"],
+    "changes": [
+      [
+        1781,
+        "查看设备之间的管理和同步关系",
+        "Check which devices manage or sync with each other",
+        "在「多设备互联 → 设备关系图」中，选中设备或连线即可查看详情。图上只有本机时，点击「查找附近设备」寻找同一局域网内的其他 Bakabase 设备。",
+        "In Multi-device → Device map, select a device or connection to inspect its details. If only this device appears, choose Find nearby devices to look for other Bakabase installations on your network."
+      ]
+    ],
+    "gallery": [
+      ["device-map-1781-cn.png", "设备关系图", "Device map"]
+    ]
+  },
+  "1782": {
+    "priority": 69,
+    "title": ["工作流编辑器换新", "A refreshed workflow editor"],
+    "short": ["工作流", "Workflows"],
+    "changes": [
+      [
+        1782,
+        "在画布上找到待配置的步骤",
+        "Spot steps that need attention",
+        "从「工具 → 工作流」打开编辑器。启用开关和保存按钮采用了新的配色。遇到橙色圆点时，选中对应节点，在右侧补齐设置，再保存工作流。",
+        "Open the editor from Tools → Workflows. The Enabled switch and Save button now stand out from the canvas. Select a node marked with an orange dot, complete its settings on the right, then save the workflow."
+      ]
+    ],
+    "gallery": [
+      ["workflow-editor-1782-cn.png", "工作流画布", "Workflow canvas"]
+    ]
+  },
+  "1783": {
+    "priority": 68,
+    "title": ["AI 用量与审计日志更易读", "Clearer AI usage and audit logs"],
+    "short": ["AI 用量", "AI usage"],
+    "changes": [
+      [
+        1783,
+        "查看用量，再按模型查找调用",
+        "Review usage and find calls by model",
+        "「AI → 用量统计」用卡片展示今日和本月的用量、调用次数与缓存命中率。在「审计日志」中输入模型名称，按回车或点击新增的「搜索」按钮，再打开详情查看单次调用。",
+        "AI → Usage Stats shows daily and monthly token totals, calls and cache hit rate in a grid of cards. In Audit Log, enter a model name and press Enter or click the new Search button. Open a result to inspect the call."
+      ]
+    ],
+    "gallery": [
+      ["ai-usage-1783-cn.png", "AI 用量（示例）", "AI usage (sample)"]
+    ]
+  },
+  "1784": {
+    "priority": 67,
+    "title": ["后台任务调度更易读", "Clearer background task schedules"],
+    "short": ["后台任务", "Background tasks"],
+    "changes": [
+      [
+        1784,
+        "核对任务间隔和最早运行时间",
+        "Check the interval and earliest start time",
+        "在「系统 → 后台任务」中，点击可重复任务的调度时间。间隔、单位和最早运行时间的标签移到了输入框上方。请按运行 Bakabase 的设备所在时区填写。",
+        "In System → Background Task, select a recurring task’s schedule. Labels now sit above the interval, unit and earliest start time. Use the time zone of the device running Bakabase."
+      ]
+    ],
+    "gallery": [
+      ["task-schedule-1784-cn.png", "任务调度", "Task schedule"]
+    ]
   }
 }
