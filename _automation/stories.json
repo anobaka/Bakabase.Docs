@@ -531,7 +531,7 @@
   },
   "1777": {
     "priority": 80,
-    "title": ["侧栏导航换新", "A refreshed sidebar"],
+    "title": ["侧栏导航与小 Baka 换新", "New sidebar and Baka task panel"],
     "short": ["查找菜单", "Page search"],
     "intro": [
       "侧栏换上了像素图标。展开时可以看清当前所在的页面，收起后也能凭图标找到对应分组。",
@@ -540,14 +540,15 @@
     "changes": [
       [
         1777,
-        "用键盘直达常用页面",
-        "Jump to a page from the keyboard",
-        "按 Ctrl+K（Mac 上按 ⌘K）打开「查找菜单」，输入「资源」等关键词。结果旁会列出所属菜单，用上下键选中目标，再按回车打开。",
-        "Press Ctrl+K (⌘K on Mac) to open Find a page. Type a keyword such as “resource” and check the section beside each match. Use the arrow keys to choose a page and press Enter to open it."
+        "搜索页面，随时查看任务",
+        "Find a page or check a task",
+        "按 Ctrl+K（Mac 上按 ⌘K）搜索页面，用方向键选择后按回车打开。点击小 Baka 可以查看任务进度，按类型或状态筛选。双击小 Baka 可以打开聊天面板。",
+        "Press Ctrl+K (⌘K on Mac) to search for a page, then use the arrow keys and Enter to open it. Click Baka to see progress and filter background tasks by type or status. Double-click Baka to open the chat panel."
       ]
     ],
     "gallery": [
-      ["menu-search-1777-cn.png", "菜单搜索", "Menu search"]
+      ["menu-search-1777-cn.png", "菜单搜索", "Menu search"],
+      ["baka-tasks-1777-cn.png", "小 Baka 的任务筛选、进度与操作示例", "Sample tasks, progress and controls in the Baka panel"]
     ]
   },
   "1778": {
@@ -569,18 +570,19 @@
   },
   "1779": {
     "priority": 72,
-    "title": ["文件类型分组更清晰", "File type groups at a glance"],
-    "short": ["文件类型分组", "File type groups"],
+    "title": ["数据卡片与文件类型分组换新", "Data cards and file type groups"],
+    "short": ["数据管理", "Data management"],
     "changes": [
       [
         1779,
-        "按组核对扩展名",
-        "Review extensions by group",
-        "打开「数据管理 → 文件类型分组」，每行都能看到组名和对应的扩展名。点击行末的铅笔调整分组，或用右上角更醒目的「添加组」单独整理一类文件。",
-        "Open Data Management → File Type Groups to see each group and its extensions on one row. Select the pencil to edit a group or choose Add a group to organize another file type."
+        "整理数据卡片与扩展名",
+        "Organize cards and extensions",
+        "在「数据管理 → 数据卡片」中编辑卡片类型，可以同时核对标识属性、名称预览和关联规则。窄屏下也能在展示模板里调整属性位置。在「文件类型分组」中点击组名旁的铅笔即可修改扩展名。",
+        "In Data Management → Data Cards, edit a card type to review its identity fields, name preview and linking rules together. Reposition fields in the display template on smaller screens too. In File Type Groups, select the pencil in a group’s row to edit its extensions."
       ]
     ],
     "gallery": [
+      ["data-card-settings-1779-cn.png", "数据卡片的基础配置、自动关联与更新规则", "Identity, automatic linking and update rules for a card type"],
       ["file-groups-1779-cn.png", "文件类型分组", "File type groups"]
     ]
   },
