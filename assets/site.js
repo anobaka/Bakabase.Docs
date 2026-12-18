@@ -598,25 +598,28 @@ function downloads() {
     openDialog(tr("下载 Bakabase", "Download Bakabase"), releaseLinks());
     return;
   }
-  const releaseURL = repo + "/releases/tag/v" + stable.version;
-  const releaseFiles = repo + "/releases/download/v" + stable.version + "/Bakabase-" + stable.version + "-";
+  const { version } = stable;
+  const releaseURL = repo + "/releases/tag/v" + version;
+  // The CDN routes these versioned archives to the matching GitHub asset outside mainland China.
+  const archiveFile = (platform, file) =>
+    `https://cdn-public.anobaka.com/app/bakabase/archives/${version}/${platform}/Bakabase-${version}-${platform}-${file}`;
   const platforms = [
     [
       "windows",
       "Windows x64",
       tr("安装版", "Installer"),
-      releaseFiles + "win-x64-Setup.exe",
+      archiveFile("win-x64", "Setup.exe"),
       "windows_installer",
     ],
     [
       "windows",
       "Windows x64",
       tr("免安装 ZIP", "Portable ZIP"),
-      releaseFiles + "win-x64-Portable.zip",
+      archiveFile("win-x64", "Portable.zip"),
       "windows_portable",
     ],
-    ["mac", "macOS", "Apple silicon", releaseFiles + "osx-arm64-Setup.pkg", "mac_apple"],
-    ["mac", "macOS", "Intel", releaseFiles + "osx-x64-Setup.pkg", "mac_intel"],
+    ["mac", "macOS", "Apple silicon", archiveFile("osx-arm64", "Setup.pkg"), "mac_apple"],
+    ["mac", "macOS", "Intel", archiveFile("osx-x64", "Setup.pkg"), "mac_intel"],
     [
       "docker",
       "Docker / NAS",
