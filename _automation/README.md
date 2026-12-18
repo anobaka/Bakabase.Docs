@@ -65,9 +65,17 @@ The checked-in `assets/releases.json` preserves the original static preview
 and historical fallback. Matching verified releases are recomposed on each
 build. An unrecognized release keeps its Markdown in the app.
 
-The Publish website workflow runs on pushes to `main` and checks the GitHub
-release list at minutes 17 and 47 of each hour. An unchanged schedule skips
-deployment. Use **Run workflow** on `main` for an immediate check. To preview
+The Publish website workflow runs on relevant pushes to `main` and checks
+the GitHub release list at minutes 17 and 47 of each hour. Each host exposes
+an `assets/site-build.json` fingerprint derived from the website inputs and
+reviewed release entries. Changing only the Cloudflare staging rules affects
+only the backup fingerprint. When both are current, scheduled checks skip
+package installation, tests, image generation and publication. A later
+check can repair a stale destination independently. Unreachable hosts are
+retried on the next poll. Use **Run workflow** on `main` with `changed` to
+check again, or force a rebuild with `github`, `cloudflare` or `both`.
+
+To preview
 with a full checkout, set `WORK` to an existing temporary directory outside
 this repository, with a fresh destination for `public`.
 
@@ -159,20 +167,29 @@ node --test _tests/*.test.cjs
 Publish the site before merging README links to newly added website paths.
 The legacy Docsify routes are retained for existing bookmarks.
 
-## Cloudflare Pages comparison
+## Cloudflare Pages backup
 
-Use a fresh copy of the GitHub Pages artifact for the same revision. The
-comparison script keeps the release manifest, images and canonical URLs intact,
-omits the custom-domain marker, adds a noindex header and supplies a real 404
-page for missing assets. Website analytics already run only on the official origin.
+The [backup](https://bakabase-compare.pages.dev/) uses the existing Direct
+Upload project `bakabase-compare`. It shares the GitHub Pages artifact,
+including its exact release manifest and images. The two deployment jobs run
+independently. A failed backup check stays visible in Actions and cannot
+cancel the primary deployment. Pull requests stage and test the site without
+deployment secrets.
+
+Keep `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in the repository's
+`cloudflare-pages` environment, restricted to the `main` branch. Grant only
+Pages Write for the intended account and rotate the token in the same
+environment. Only the Wrangler upload step receives these values. Set the
+repository variable `PAGES_MIRROR_ENABLED` to `true` when both secrets are
+ready. Unset it to pause the mirror without interrupting GitHub Pages. The backup
+omits CNAME and adds a noindex header and a real 404 page. The analytics
+client runs only on the official origin.
+
+After upload, verify the fingerprint, localized pages, manifest, screenshots
+and missing-file response against the prepared output. Compare both sites
+using the same revision and test locations. For a local staging rehearsal
+after the build above, use a fresh destination.
 
 ```sh
 node _automation/compare.cjs "$WORK/public" "$WORK/comparison"
-(cd "$WORK/comparison" && zip -qr "$WORK/comparison.zip" .)
 ```
-
-Upload the ZIP to the separate Direct Upload project on Pages. Keep the default
-`pages.dev` URL. Check the root page, localized guides, an image and the release
-manifest for successful responses, and a missing image for 404. Compare the same
-revision from the same test locations. DNS, TLS and first-byte latency affect the
-results independently of the transferred bytes.

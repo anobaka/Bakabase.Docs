@@ -2,6 +2,13 @@ name: Website
 on:
   pull_request:
     branches: [main]
+    paths-ignore:
+      - 'README*'
+      - 'start.bat'
+      - '.gitignore'
+      - '_automation/README.md'
+      - '_automation/posthog-*'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -39,6 +46,7 @@ jobs:
         run: |
           node _automation/build.cjs "$RUNNER_TEMP/releases.json" "$RUNNER_TEMP/public"
           node _automation/images.cjs build "$RUNNER_TEMP/public"
+          node _automation/compare.cjs "$RUNNER_TEMP/public" "$RUNNER_TEMP/backup"
       - name: Report website and repository size
         continue-on-error: true
         env:

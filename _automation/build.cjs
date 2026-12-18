@@ -142,15 +142,19 @@ function assemble(base, stories, releases, editions = {}) {
   return entries;
 }
 
-if (require.main === module) {
-  const [releaseFile, output] = process.argv.slice(2);
+function releaseEntries(releaseFile) {
   const base = require("../assets/releases.json");
   const releases = JSON.parse(fs.readFileSync(releaseFile, "utf8")).flat();
   assert(
     releases.some((r) => source(r)?.version === "2.5.0-beta.74"),
     "Incomplete release snapshot",
   );
-  const entries = assemble(base, require("./stories.json"), releases, require("./editions.json"));
+  return assemble(base, require("./stories.json"), releases, require("./editions.json"));
+}
+
+if (require.main === module) {
+  const [releaseFile, output] = process.argv.slice(2);
+  const entries = releaseEntries(releaseFile);
   fs.mkdirSync(output);
   for (const item of paths) {
     fs.cpSync(path.join(root, item), path.join(output, item), {
@@ -166,4 +170,4 @@ if (require.main === module) {
   console.log("Published versions with highlights:", entries.map((e) => e.version).join(", "));
 }
 
-module.exports = { assemble };
+module.exports = { assemble, paths, releaseEntries };

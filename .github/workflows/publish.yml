@@ -2,7 +2,19 @@ name: Publish website
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'README*'
+      - 'start.bat'
+      - '.gitignore'
+      - '_automation/README.md'
+      - '_automation/posthog-*'
   workflow_dispatch:
+    inputs:
+      target:
+        description: Check for changes or explicitly republish a destination
+        type: choice
+        options: [changed, github, cloudflare, both]
+        default: changed
   schedule:
     - cron: "17,47 * * * *"
 
@@ -19,7 +31,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     outputs:
-      publish: ${{ steps.changes.outputs.publish }}
+      github: ${{ steps.plan.outputs.github }}
+      cloudflare: ${{ steps.plan.outputs.cloudflare }}
+      mirror_version: ${{ steps.plan.outputs.mirror_version }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -27,40 +41,44 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
-      - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: node --test _tests/*.test.cjs
       - name: Read published Bakabase releases
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --paginate --slurp 'repos/anobaka/Bakabase/releases?per_page=100' > "$RUNNER_TEMP/releases.json"
-      - name: Build static files with reviewed stories
-        run: node _automation/build.cjs "$RUNNER_TEMP/releases.json" "$RUNNER_TEMP/public"
-      - name: Build optimized images
-        run: node _automation/images.cjs build "$RUNNER_TEMP/public"
+      - name: Select changed destinations
+        id: plan
+        env:
+          MIRROR_ENABLED: ${{ vars.PAGES_MIRROR_ENABLED }}
+          TARGET: ${{ inputs.target }}
+        run: node _automation/plan.cjs "$RUNNER_TEMP/releases.json"
+      - name: Install image tools
+        if: github.event_name != 'schedule' || steps.plan.outputs.build == 'true'
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Test site, release notes and mirror
+        if: github.event_name != 'schedule' || steps.plan.outputs.build == 'true'
+        run: node --test _tests/*.test.cjs
+      - name: Build both sites from the same release snapshot
+        if: steps.plan.outputs.build == 'true'
+        env:
+          REVISION: ${{ steps.plan.outputs.site_version }}
+        run: |
+          node _automation/build.cjs "$RUNNER_TEMP/releases.json" "$RUNNER_TEMP/public"
+          node _automation/images.cjs build "$RUNNER_TEMP/public"
+          printf '{"revision":"%s"}\n' "$REVISION" > "$RUNNER_TEMP/public/assets/site-build.json"
       - name: Report website and repository size
+        if: github.event_name != 'schedule' || steps.plan.outputs.build == 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           BASE_SHA: ${{ github.event.before }}
         run: node _automation/size-report.cjs "$RUNNER_TEMP/public" "$BASE_SHA"
-      - name: Skip unchanged scheduled deployments
-        id: changes
-        run: |
-          if [[ "$GITHUB_EVENT_NAME" == schedule ]] &&
-            curl --fail --silent --show-error --max-time 30 --retry 2 \
-              https://www.bakabase.com/assets/releases.json -o "$RUNNER_TEMP/live.json" &&
-            cmp -s "$RUNNER_TEMP/live.json" "$RUNNER_TEMP/public/assets/releases.json"; then
-            echo "publish=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "publish=true" >> "$GITHUB_OUTPUT"
-          fi
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
-        if: steps.changes.outputs.publish == 'true'
+        if: steps.plan.outputs.build == 'true'
         with:
           path: ${{ runner.temp }}/public
 
   deploy:
-    if: needs.assemble.outputs.publish == 'true'
+    if: needs.assemble.outputs.github == 'true'
     needs: assemble
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -74,3 +92,44 @@ jobs:
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+
+  mirror:
+    name: Publish and verify Cloudflare Pages
+    if: github.ref == 'refs/heads/main' && needs.assemble.outputs.cloudflare == 'true'
+    needs: assemble
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: cloudflare-pages
+      url: https://bakabase-compare.pages.dev/
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/pages-artifact
+      - name: Prepare the existing Direct Upload project
+        env:
+          REVISION: ${{ needs.assemble.outputs.mirror_version }}
+        run: |
+          mkdir "$RUNNER_TEMP/source"
+          tar -xf "$RUNNER_TEMP/pages-artifact/artifact.tar" -C "$RUNNER_TEMP/source"
+          node _automation/compare.cjs "$RUNNER_TEMP/source" "$RUNNER_TEMP/backup"
+          printf '{"revision":"%s"}\n' "$REVISION" > "$RUNNER_TEMP/backup/assets/site-build.json"
+          npm ci --prefix _automation/cloudflare --ignore-scripts --no-audit --no-fund
+      - name: Deploy static files to bakabase-compare
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN" || exit 1
+          _automation/cloudflare/node_modules/.bin/wrangler pages deploy "$RUNNER_TEMP/backup" \
+            --project-name bakabase-compare --branch main --commit-hash "$GITHUB_SHA"
+      - name: Verify the published backup
+        run: node _automation/verify-pages.cjs "$RUNNER_TEMP/backup"
