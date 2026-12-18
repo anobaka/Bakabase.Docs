@@ -1,3 +1,5 @@
+> 这里是旧版手册。新版本请查看 [新版使用指南](https://www.bakabase.com/guide/) · [收藏管理最佳实践](https://www.bakabase.com/best-practices/)
+
 # 感谢使用
 
 Bakabase 是一款离线媒体管理库，用于本地媒体快速处理、搜索、预览与播放。

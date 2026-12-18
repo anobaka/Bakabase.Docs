@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="从安装到第一次收录，跟着实图整理你的媒体库。" />
+    <title>使用指南 · Bakabase</title>
+    <link rel="canonical" href="https://www.bakabase.com/guide/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/" />
+    <link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bakabase" />
+    <meta property="og:title" content="使用指南 · Bakabase" />
+    <meta property="og:description" content="从安装到第一次收录，跟着实图整理你的媒体库。" />
+    <meta property="og:url" content="https://www.bakabase.com/guide/" />
+    <meta property="og:image" content="https://www.bakabase.com/assets/night.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="使用指南 · Bakabase" />
+    <meta name="twitter:description" content="从安装到第一次收录，跟着实图整理你的媒体库。" />
+    <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
+    <script>
+      try {
+        const theme = new URLSearchParams(location.search).get("theme");
+        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
+        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
+    <link rel="icon" href="../assets/stack.svg?v=6" />
+    <link rel="stylesheet" href="../assets/site.css?v=7" />
+    <link rel="stylesheet" href="../assets/guide.css?v=7" />
+    <link rel="stylesheet" href="../assets/analytics.css?v=7" />
+    <link rel="stylesheet" href="../assets/handbook.css?v=7" />
+    <script defer src="../assets/handbook.js?v=7"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"使用指南","description":"从安装到第一次收录，跟着实图整理你的媒体库。","inLanguage":"zh-CN","url":"https://www.bakabase.com/guide/"}</script>
+    <script defer src="../assets/release-schema.js"></script>
+    <script defer src="../assets/analytics.js?v=7"></script>
+    <script defer src="../assets/site.js?v=7"></script>
+  </head>
+  <body data-page="handbook" data-root="../" data-prerendered="true">
+    <header id="header"><div class="wrap bar"><a class="brand" href="../" aria-label="Bakabase">
+    <img class="wordmark night" src="../assets/wordmark.svg?v=6" width="180" height="30" alt="Bakabase">
+    <img class="wordmark day" src="../assets/wordmark-light.svg?v=6" width="180" height="30" alt="Bakabase">
+  </a>
+    <nav id="nav" aria-label="网站导航">
+      <a href="../" >首页</a>
+      <a href="../#features">功能一览</a>
+      <a href="../#audiences" >使用场景</a>
+      <a href="../changelog/" >更新日志</a>
+      <a href="../guide/" aria-current="page">使用指南</a>
+    </nav>
+    <div class="tools">
+      <button data-theme-toggle aria-label="切换到白天" hidden><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" fill-rule="evenodd"><path d="M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM2 2h2v1h1v2H3V4H2zM16 2h2v2h-1v1h-2V3h1zM2 16h1v-1h2v2H4v1H2zM15 15h2v1h1v2h-2v-1h-1zM7 5h6v2h2v6h-2v2H7v-2H5V7h2zm1 2v1H7v4h1v1h4v-1h1V8h-1V7z"/></svg></button>
+      <a data-locale aria-label="Switch to English" href="../en/guide/"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z"/></svg>EN</a>
+      <a class="gh" aria-label="GitHub" href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.56v-2c-3.25.7-3.94-1.35-3.94-1.35-.54-1.36-1.31-1.72-1.31-1.72-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.05 1.8 2.74 1.28 3.42.98.11-.76.41-1.28.74-1.57-2.6-.3-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.2-3.15-.11-.29-.51-1.48.12-3.11 0 0 .99-.32 3.22 1.2a11 11 0 0 1 5.85 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.63.24 2.82.12 3.11.75.82 1.2 1.87 1.2 3.15 0 4.5-2.74 5.49-5.35 5.78.42.36.8 1.08.8 2.17v3.02c0 .31.22.68.81.56A11.7 11.7 0 0 0 12 .6Z"/></svg></a>
+      <button data-download class="nav-download" aria-label="下载"><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="15" height="15" fill="currentColor" fill-rule="evenodd"><path d="M9 1h2v10h2V9h2V7h2v4h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3V7h2v2h2v2h2zM1 15h2v3h14v-3h2v5H1z"/></svg><span>下载</span></button>
+      <button class="mobile" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div></div></header>
+    <main><div class="kb-bar"><div class="kb-width">
+    <nav aria-label="指南栏目"><a href="../guide/" aria-current="page">使用指南</a><a href="../guide/walkthrough/" >互动图解</a><a href="../best-practices/" >最佳实践</a></nav>
+    <button class="kb-search" data-kb-open hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg><span>搜索指南</span><kbd>/</kbd></button>
+  </div></div><div class="kb-width kb-index"><div class="kb-title"><h1>使用指南</h1><p>从安装到第一次收录，跟着实图整理你的媒体库。</p></div>
+      <section>
+        <div class="kb-heading"><h2><img class="sprite" src="../assets/pixel/video.svg" width="25" height="25" alt="">跟着实图操作</h2><a href="../guide/walkthrough/">全部图解 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+        <div class="kb-visuals"><a class="kb-visual" href="../guide/walkthrough/#library">
+        <div class="kb-shot"><img src="../imgs/guide/library-cn.png" alt="" decoding="async"></div>
+        <div class="kb-visual-copy"><span><img class="sprite" src="../assets/pixel/organize.svg" width="23" height="23" alt=""><strong>把文件夹收进媒体库</strong></span>
+        <p>选择目录、预览范围，确认后再同步。</p></div></a><a class="kb-visual" href="../guide/walkthrough/#browse">
+        <div class="kb-shot"><img src="../imgs/guide/browser-cn.png" alt="" decoding="async"></div>
+        <div class="kb-visual-copy"><span><img class="sprite" src="../assets/pixel/search.svg" width="23" height="23" alt=""><strong>按条件找到一部电影</strong></span>
+        <p>选择 4K，打开符合条件的作品。</p></div></a><a class="kb-visual" href="../guide/walkthrough/#details">
+        <div class="kb-shot"><img src="../imgs/guide/details-cn.png" alt="" decoding="async"></div>
+        <div class="kb-visual-copy"><span><img class="sprite" src="../assets/pixel/video.svg" width="23" height="23" alt=""><strong>查看详情和播放</strong></span>
+        <p>查看评分、画质和文件位置。</p></div></a></div>
+        <div class="kb-links"><a href="../guide/walkthrough/#cards"><img class="sprite" src="../assets/pixel/layers.svg" width="19" height="19" alt="">设置数据卡片 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="../guide/walkthrough/#devices"><img class="sprite" src="../assets/pixel/devices.svg" width="19" height="19" alt="">连接设备与同步 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      </section>
+      <section><div class="kb-heading"><h2><img class="sprite" src="../assets/pixel/devices.svg" width="25" height="25" alt="">安装与连接</h2></div><div class="kb-list"><a class="kb-item" href="../guide/deployment/">
+    <span class="kb-number" aria-hidden="true">01</span>
+    <span><strong>选桌面版还是服务器？</strong><small>先决定哪台设备负责建库，再决定从哪里播放。</small></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="kb-item" href="../guide/setup/">
+    <span class="kb-number" aria-hidden="true">02</span>
+    <span><strong>首次设置与导入已有数据</strong><small>分清应用数据和媒体文件，检查导入路径后再切换。</small></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="kb-item" href="../guide/docker/">
+    <span class="kb-number" aria-hidden="true">03</span>
+    <span><strong>在 Docker 或 NAS 上安装</strong><small>挂载数据和媒体目录，完成首次设置，再开放局域网访问。</small></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="kb-item" href="../guide/nas-playback/">
+    <span class="kb-number" aria-hidden="true">04</span>
+    <span><strong>在电脑上播放 NAS 原文件</strong><small>把 Docker 路径映射到共享目录，让本机播放器找到外挂字幕。</small></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
+      <section><div class="kb-heading"><h2><img class="sprite" src="../assets/pixel/collection.svg" width="25" height="25" alt="">收藏管理最佳实践</h2><a href="../best-practices/">查看全部 · 17 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      <div class="kb-list"><a class="kb-item" href="../best-practices/movies/">
+    <span class="kb-number" aria-hidden="true">01</span>
+    <span><strong>先试着收录两部电影</strong><small>选文件夹，再选正片，对照预览里两条和三条记录的区别。</small></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="kb-item" href="../best-practices/seasons/">
+    <span class="kb-number" aria-hidden="true">02</span>
+    <span><strong>剧集按整剧、季还是集收录？</strong><small>按自己的追剧习惯收录，把同名的 S01 文件夹显示为不同剧集。</small></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="kb-item" href="../best-practices/synopsis/">
+    <span class="kb-number" aria-hidden="true">03</span>
+    <span><strong>保留自己的简介</strong><small>只调整一部影片的简介来源，手写内容为空时再显示 TMDB 的版本。</small></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="kb-item" href="../best-practices/comics/">
+    <span class="kb-number" aria-hidden="true">04</span>
+    <span><strong>漫画和图集</strong><small>把散图和压缩包按卷收录，再用作者卡片跨库找作品。</small></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="kb-item" href="../best-practices/drives/">
+    <span class="kb-number" aria-hidden="true">05</span>
+    <span><strong>多块硬盘和网络存储</strong><small>把两块盘归入一个库，让观看电脑通过共享路径打开原文件。</small></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="kb-item" href="../best-practices/health/">
+    <span class="kb-number" aria-hidden="true">06</span>
+    <span><strong>找缺封面和缺字幕的目录</strong><small>用两条评分规则筛出待补资料的目录，再查看扣分原因。</small></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
+      <section><div class="kb-heading"><h2><img class="sprite" src="../assets/pixel/layers.svg" width="25" height="25" alt="">进阶使用与升级</h2></div><div class="kb-list"><a class="kb-item" href="../guide/upgrade/">
+    <span class="kb-number" aria-hidden="true">01</span>
+    <span><strong>更新、备份与自建更新源</strong><small>按安装方式更新，准备可用的回退副本，并检查桌面更新源。</small></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="kb-item" href="../guide/workflow/">
+    <span class="kb-number" aria-hidden="true">02</span>
+    <span><strong>用工作流整理电影和字幕</strong><small>先用两个副本练习，核对改名计划后再应用。</small></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="kb-item" href="../guide/metadata/">
+    <span class="kb-number" aria-hidden="true">03</span>
+    <span><strong>决定属性采用哪个来源</strong><small>让手写简介优先，空白时再使用网站资料。</small></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
+      <div class="kb-legacy">需要查找以前版本的设置？
+      <a href="../docs/#/cn/">查阅旧版使用手册 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div><dialog class="kb-find" aria-labelledby="kb-find-title" data-kb-find>
+    <form method="dialog"><label for="kb-query" id="kb-find-title">搜索使用指南与最佳实践</label>
+    <button aria-label="关闭"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+    <div class="kb-query"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg><input type="search" id="kb-query" maxlength="100" autocomplete="off" placeholder="例如  动画分季、NAS、缺字幕"></div>
+    <p role="status" data-kb-count></p><div data-kb-results></div>
+  </dialog></main>
+    <footer><div class="wrap footer"><a class="brand" href="../" aria-label="Bakabase">
+    <img class="wordmark night" src="../assets/wordmark.svg?v=6" width="180" height="30" alt="Bakabase">
+    <img class="wordmark day" src="../assets/wordmark-light.svg?v=6" width="180" height="30" alt="Bakabase">
+  </a>
+   <div>
+     <a href="../use-cases/acg/">ACG 方案</a>
+     <a href="../use-cases/creator-assets/">自媒体素材</a>
+     <a href="../use-cases/fan-archive/">粉丝圈归档</a>
+     <a href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer">GitHub (GPL v3)</a>
+     <a href="../guide/">使用指南</a>
+     <a href="../best-practices/">最佳实践</a>
+     <a href="../docs/#/cn/" target="_blank" rel="noopener noreferrer">旧版手册</a>
+     <a href="https://github.com/anobaka/Bakabase/issues" target="_blank" rel="noopener noreferrer">反馈问题</a>
+   </div><a class="top" href="#header" aria-label="回到顶部"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></div></footer>
+    <dialog id="site-dialog" aria-labelledby="dialog-title"></dialog>
+  </body>
+</html>

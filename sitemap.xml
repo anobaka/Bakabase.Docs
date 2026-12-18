@@ -18,6 +18,438 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://www.bakabase.com/guide/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/guide/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/guide/walkthrough/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/walkthrough/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/walkthrough/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/walkthrough/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/guide/walkthrough/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/walkthrough/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/walkthrough/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/walkthrough/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/best-practices/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/best-practices/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/guide/deployment/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/deployment/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/deployment/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/deployment/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/guide/deployment/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/deployment/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/deployment/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/deployment/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/guide/setup/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/setup/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/setup/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/setup/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/guide/setup/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/setup/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/setup/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/setup/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/guide/docker/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/docker/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/docker/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/docker/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/guide/docker/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/docker/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/docker/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/docker/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/guide/nas-playback/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/nas-playback/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/nas-playback/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/nas-playback/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/guide/nas-playback/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/nas-playback/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/nas-playback/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/nas-playback/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/guide/upgrade/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/upgrade/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/upgrade/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/upgrade/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/guide/upgrade/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/upgrade/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/upgrade/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/upgrade/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/guide/workflow/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/workflow/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/workflow/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/workflow/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/guide/workflow/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/workflow/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/workflow/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/workflow/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/guide/metadata/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/metadata/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/metadata/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/metadata/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/guide/metadata/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/metadata/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/metadata/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/metadata/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/best-practices/movies/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/movies/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/movies/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/movies/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/best-practices/movies/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/movies/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/movies/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/movies/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/best-practices/cuts/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/cuts/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/cuts/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/cuts/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/best-practices/cuts/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/cuts/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/cuts/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/cuts/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/best-practices/tonight/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/tonight/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/tonight/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/tonight/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/best-practices/tonight/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/tonight/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/tonight/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/tonight/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/best-practices/seasons/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/seasons/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/seasons/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/seasons/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/best-practices/seasons/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/seasons/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/seasons/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/seasons/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/best-practices/anime/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/anime/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/anime/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/anime/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/best-practices/anime/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/anime/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/anime/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/anime/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/best-practices/comics/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/comics/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/comics/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/comics/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/best-practices/comics/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/comics/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/comics/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/comics/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/best-practices/audio/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/audio/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/audio/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/audio/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/best-practices/audio/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/audio/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/audio/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/audio/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/best-practices/games/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/games/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/games/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/games/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/best-practices/games/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/games/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/games/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/games/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/best-practices/steam/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/steam/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/steam/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/steam/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/best-practices/steam/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/steam/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/steam/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/steam/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/best-practices/books/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/books/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/books/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/books/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/best-practices/books/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/books/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/books/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/books/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/best-practices/footage/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/footage/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/footage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/footage/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/best-practices/footage/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/footage/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/footage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/footage/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/best-practices/collection/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/collection/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/collection/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/collection/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/best-practices/collection/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/collection/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/collection/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/collection/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/best-practices/health/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/health/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/health/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/health/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/best-practices/health/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/health/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/health/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/health/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/best-practices/duplicates/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/duplicates/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/duplicates/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/duplicates/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/best-practices/duplicates/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/duplicates/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/duplicates/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/duplicates/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/best-practices/drives/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/drives/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/drives/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/drives/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/best-practices/drives/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/drives/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/drives/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/drives/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/best-practices/synopsis/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/synopsis/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/synopsis/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/synopsis/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/best-practices/synopsis/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/synopsis/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/synopsis/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/synopsis/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/best-practices/rename/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/rename/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/rename/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/rename/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.bakabase.com/en/best-practices/rename/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/rename/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/rename/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/rename/" />
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.bakabase.com/changelog/</loc>
     <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/changelog/" />

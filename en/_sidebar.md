@@ -1,3 +1,6 @@
+- [Guides](https://www.bakabase.com/en/guide/)
+- [Collection best practices](https://www.bakabase.com/en/best-practices/)
+
 - [Home](/en/)
 
 - Features

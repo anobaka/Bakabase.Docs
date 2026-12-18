@@ -17,7 +17,8 @@ const {
   pages,
 } = require("./content.cjs");
 
-const CSS_VERSION = "6";
+const handbook = require("./handbook/index.cjs");
+const CSS_VERSION = "7";
 const ASSET_VERSION = "6";
 
 const paths = {
@@ -115,7 +116,7 @@ function renderHeader({ lang, root, pageType, switchHref }) {
   const tr = (cn, english) => (en ? english : cn);
   const homeHref = en ? root + "en/" : root;
   const changelogHref = en ? root + "en/changelog/" : root + "changelog/";
-  const manualHref = root + "docs/#/" + lang + "/";
+  const manualHref = homeHref + "guide/";
   const brand = renderBrand(root, homeHref);
   return `<header id="header"><div class="wrap bar">${brand}
     <nav id="nav" aria-label="${tr("网站导航", "Main navigation")}">
@@ -123,7 +124,7 @@ function renderHeader({ lang, root, pageType, switchHref }) {
       <a href="${homeHref}#features">${tr("功能一览", "Features")}</a>
       <a href="${homeHref}#audiences" ${pageType === "use-case" || pageType === "compare" ? 'aria-current="page"' : ""}>${tr("使用场景", "Use cases")}</a>
       <a href="${changelogHref}" ${pageType === "changelog" ? 'aria-current="page"' : ""}>${tr("更新日志", "Changelog")}</a>
-      <a href="${manualHref}" ${external}>${tr("使用文档", "Docs")}${icon("jump", 14)}</a>
+      <a href="${manualHref}" ${pageType === "handbook" ? 'aria-current="page"' : ""}>${tr("使用指南", "Guides")}</a>
     </nav>
     <div class="tools">
       <button data-theme-toggle aria-label="${tr("切换到白天", "Switch to day")}" hidden>${px("sun", 20)}</button>
@@ -138,7 +139,7 @@ function renderFooter({ lang, root }) {
   const en = lang === "en";
   const tr = (cn, english) => (en ? english : cn);
   const homeHref = en ? root + "en/" : root;
-  const manualHref = root + "docs/#/" + lang + "/";
+  const manualHref = homeHref + "guide/";
   const acgHref = (en ? root + "en/" : root) + "use-cases/acg/";
   const creatorHref = (en ? root + "en/" : root) + "use-cases/creator-assets/";
   const fanHref = (en ? root + "en/" : root) + "use-cases/fan-archive/";
@@ -149,7 +150,9 @@ function renderFooter({ lang, root }) {
      <a href="${creatorHref}">${tr("自媒体素材", "Creators")}</a>
      <a href="${fanHref}">${tr("粉丝圈归档", "Fans")}</a>
      <a href="${REPO}" ${external}>GitHub (GPL v3)</a>
-     <a href="${manualHref}" ${external}>${tr("使用文档", "Docs")}</a>
+     <a href="${manualHref}">${tr("使用指南", "Guides")}</a>
+     <a href="${homeHref}best-practices/">${tr("最佳实践", "Best practices")}</a>
+     <a href="${root}docs/#/${lang}/" ${external}>${tr("旧版手册", "Legacy manual")}</a>
      <a href="${REPO}/issues" ${external}>${tr("反馈问题", "Report an issue")}</a>
    </div><a class="top" href="#header" aria-label="${tr("回到顶部", "Back to top")}">${icon("down", 16)}</a></div></footer>`;
 }
@@ -204,12 +207,11 @@ function renderDocument({
         if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
       } catch {}
     </script>
-    ${headExtra}
     <link rel="icon" href="${root}assets/stack.svg?v=${ASSET_VERSION}" />
     <link rel="stylesheet" href="${root}assets/site.css?v=${CSS_VERSION}" />
     <link rel="stylesheet" href="${root}assets/${pageType === "changelog" ? "journal" : "guide"}.css?v=${CSS_VERSION}" />
     <link rel="stylesheet" href="${root}assets/analytics.css?v=${CSS_VERSION}" />
-    <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>
+    ${headExtra ? headExtra + "\n    " : ""}<script type="application/ld+json">${safeJsonLd(jsonLd)}</script>
     <script defer src="${root}assets/release-schema.js"></script>
     <script defer src="${root}assets/analytics.js?v=${CSS_VERSION}"></script>
     <script defer src="${root}assets/site.js?v=${CSS_VERSION}"></script>
@@ -218,7 +220,7 @@ function renderDocument({
     ${renderHeader({ lang, root, pageType, switchHref })}
     <main>${mainHtml}</main>
     ${renderFooter({ lang, root })}
-    <dialog aria-labelledby="dialog-title"></dialog>
+    <dialog id="site-dialog" aria-labelledby="dialog-title"></dialog>
   </body>
 </html>
 `;
@@ -427,6 +429,10 @@ function renderHomePage(lang, releases) {
      </div>
    </section>
 
+   <div class="wrap handbook-entry">
+     <a class="text-link" href="${pageBase}guide/walkthrough/#library">${tr("跟着实图收录第一个目录", "Walk through your first import")} ${icon("arrow", 16)}</a>
+     <a class="text-link" href="${pageBase}best-practices/">${tr("查看收藏管理最佳实践", "Explore best practices")} ${icon("arrow", 16)}</a>
+   </div>
    <section id="audiences" class="wrap audiences">
      <div class="section-head">
        <h2>${escapeText(copy.audiencesTitle)}</h2>
@@ -681,7 +687,7 @@ function renderTopicPage(key, lang) {
     </div>
     <div class="actions">
       <button class="primary" data-download>${px("down")}${tr("下载 Bakabase", "Download Bakabase")}</button>
-      <a class="secondary" data-download-option="best_practices" href="${REPO}/blob/main/docs/${en ? "best-practices.en.md" : "best-practices.md"}" ${external}>${tr("阅读最佳实践", "Best practices")}${icon("jump", 15)}</a>
+      <a class="secondary" data-download-option="best_practices" href="${homeHref}best-practices/">${tr("阅读最佳实践", "Best practices")}${icon("jump", 15)}</a>
     </div>
   </section>`;
 
@@ -751,6 +757,7 @@ function renderRobots() {
 function renderSitemap(lastMod) {
   const routes = [
     ["/", "/en/", "1.0"],
+    ...handbook.routes.map(({ path }) => ["/" + path, "/en/" + path, "0.85"]),
     ["/changelog/", "/en/changelog/", "0.8"],
     ["/use-cases/acg/", "/en/use-cases/acg/", "0.9"],
     ["/use-cases/creator-assets/", "/en/use-cases/creator-assets/", "0.85"],
@@ -795,6 +802,13 @@ function renderAll(outputDir, releases) {
     writeOut(outputDir, key + "/index.html", renderTopicPage(key, "cn"));
     writeOut(outputDir, "en/" + key + "/index.html", renderTopicPage(key, "en"));
   }
+  for (const lang of ["cn", "en"]) {
+    for (const route of handbook.routes) {
+      const page = handbook.render(route, lang, { escapeText, sprite, icon, version: CSS_VERSION, origin: SITE_ORIGIN });
+      writeOut(outputDir, (lang === "en" ? "en/" : "") + route.path + "index.html", renderDocument(page));
+    }
+    writeOut(outputDir, "assets/handbook-index." + lang + ".json", JSON.stringify(handbook.searchIndex(lang)) + "\n");
+  }
   writeOut(outputDir, "robots.txt", renderRobots());
   writeOut(outputDir, "sitemap.xml", renderSitemap(lastMod));
 }
@@ -803,7 +817,7 @@ if (require.main === module) {
   const root = path.resolve(__dirname, "..");
   const releases = JSON.parse(fs.readFileSync(path.join(root, "assets/releases.json"), "utf8"));
   renderAll(root, releases);
-  console.log("Rendered 14 bilingual static pages + robots.txt + sitemap.xml");
+  console.log("Rendered", 4 + 2 * (Object.keys(pages).length + handbook.routes.length), "static pages + robots.txt + sitemap.xml");
 }
 
 module.exports = { renderAll, renderHomePage, renderChangelogPage, renderTopicPage, renderSitemap };

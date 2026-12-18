@@ -1,3 +1,6 @@
+- [新版使用指南](https://www.bakabase.com/guide/)
+- [收藏管理最佳实践](https://www.bakabase.com/best-practices/)
+
 - [首页](/cn/)
 
 - 功能

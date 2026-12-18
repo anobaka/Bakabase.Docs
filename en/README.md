@@ -1,3 +1,5 @@
+> This manual covers earlier versions. See [Guides](https://www.bakabase.com/en/guide/) · [Collection best practices](https://www.bakabase.com/en/best-practices/)
+
 # Thanks for using
 
 Bakabase is an offline media management library for fast processing, search, preview, and playback of local media.

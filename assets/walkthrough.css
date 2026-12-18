@@ -1,0 +1,589 @@
+/* The article and the two native dialogs share the current site palette. */
+.wt-guide {
+  width: min(1440px, 92vw);
+  margin-inline: auto;
+  padding: 28px 0 38px;
+}
+.wt-guide :is(h1, h2, h3, p, ol),
+.wt-lightbox :is(p, strong) {
+  margin: 0;
+  padding: 0;
+}
+.wt-guide h1 {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 650;
+  color: var(--violet);
+}
+.wt-guide h1:before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  margin-right: 10px;
+  clip-path: polygon(
+    0 32%,
+    32% 32%,
+    32% 0,
+    68% 0,
+    68% 32%,
+    100% 32%,
+    100% 68%,
+    68% 68%,
+    68% 100%,
+    32% 100%,
+    32% 68%,
+    0 68%
+  );
+}
+.wt-guide h2 {
+  font-size: clamp(26px, 2.5vw, 38px);
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+.wt-guide h3 {
+  font-size: 16px;
+  line-height: 1.45;
+}
+.wt-guide a,
+.wt-guide button,
+.wt-lightbox button,
+.wt-help button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-decoration: none;
+  border-radius: 7px;
+  padding: 6px 11px;
+  min-height: 36px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 550;
+}
+:is(.wt-guide, .wt-lightbox, .wt-help) :is(button, a):hover:not(:disabled) {
+  color: var(--ink);
+  background-color: var(--surface2);
+}
+.wt-row,
+.wt-title,
+.wt-nav,
+.wt-head,
+.wt-toolbar,
+.wt-count,
+.wt-actions,
+.wt-foot,
+.wt-turn,
+.wt-keys {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wt-title,
+.wt-head,
+.wt-toolbar,
+.wt-count,
+.wt-actions,
+.wt-foot,
+.wt-turn {
+  justify-content: space-between;
+}
+.wt-head button span:first-child,
+.wt-toolbar button span:first-child[aria-hidden] {
+  font-size: 18px;
+  line-height: 1;
+}
+.wt-nav {
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.wt-nav a {
+  padding: 13px 8px 16px;
+  position: relative;
+  gap: 9px;
+  font-size: 15px;
+}
+.wt-nav a[aria-current] {
+  color: var(--accent);
+}
+.wt-nav a[aria-current]:after {
+  content: "";
+  height: 3px;
+  background: var(--accent);
+  position: absolute;
+  bottom: -1px;
+  left: 4px;
+  right: 4px;
+}
+.wt-nav img {
+  image-rendering: pixelated;
+}
+.wt-title {
+  margin: 22px 0 18px;
+  scroll-margin-top: 12px;
+}
+.wt-copy {
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.wt-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(305px, 26vw, 365px);
+  align-items: start;
+  gap: 20px;
+}
+.wt-stage,
+.wt-walk,
+.wt-practice {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  min-width: 0;
+}
+.wt-stage {
+  overflow: hidden;
+}
+.wt-toolbar {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.wt-toolbar .wt-row {
+  gap: 4px;
+}
+.wt-mode button[aria-pressed="true"],
+.wt-marks[aria-pressed="true"] {
+  background: var(--surface2);
+  color: var(--ink);
+}
+.wt-mode button:disabled {
+  opacity: 1;
+  background: none;
+  color: var(--muted);
+}
+.wt-toolbar .wt-zoom {
+  color: var(--accent);
+}
+.wt-canvas {
+  background:
+    radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 12px 12px,
+    var(--bg);
+  padding: 14px;
+  display: grid;
+  place-items: center;
+}
+.wt-ready .wt-canvas {
+  cursor: zoom-in;
+}
+.wt-frame {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.wt-canvas .wt-portrait {
+  max-width: 225px;
+}
+.wt-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.wt-guide .wt-spot,
+.wt-lightbox .wt-spot {
+  position: absolute;
+  padding: 0;
+  min-height: 0;
+  background: #baf6000d;
+  border: 2px solid var(--lime);
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 2px #080716bf,
+    0 0 16px #baf60040;
+}
+:is(.wt-guide, .wt-lightbox) .wt-spot:hover:not(:disabled) {
+  background-color: #baf60033;
+}
+.wt-spot span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  top: 50%;
+  left: calc(100% + 10px);
+  transform: translateY(-50%);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  color: #10131b;
+  font: 800 15px var(--mono);
+  background: var(--lime);
+  outline: 2px solid #0c091b;
+  box-shadow: 0 0 0 6px #baf60035;
+}
+.wt-spot.wt-flip span {
+  left: auto;
+  right: calc(100% + 10px);
+}
+.wt-spot span:before {
+  content: "";
+  position: absolute;
+  background: var(--lime);
+  height: 2px;
+  width: 12px;
+  left: -12px;
+}
+.wt-spot.wt-flip span:before {
+  left: auto;
+  right: -12px;
+}
+.wt-stage .wt-hint {
+  border-top: 1px solid var(--line);
+  padding: 12px 17px;
+  color: var(--text);
+  font-size: 13px;
+}
+.wt-walk {
+  padding: 19px;
+  display: grid;
+  align-self: stretch;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 12px;
+}
+.wt-index {
+  font: 600 13px var(--mono);
+  color: var(--violet);
+}
+.wt-track {
+  display: flex;
+  gap: 5px;
+}
+.wt-track i {
+  height: 4px;
+  background: var(--line);
+  flex: 1;
+  border-radius: 2px;
+}
+.wt-track .wt-done {
+  background: var(--accent);
+}
+.wt-walk ol {
+  list-style: none;
+}
+.wt-item {
+  padding: 3px 0;
+  scroll-margin-top: 18px;
+}
+.wt-ready .wt-item:has([aria-current]) {
+  background: var(--tint);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--violet) 26%, transparent);
+}
+.wt-item .wt-step {
+  display: flex;
+  justify-content: flex-start;
+  padding: 10px 12px;
+  text-align: left;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.wt-step[aria-current] {
+  color: var(--ink);
+}
+.wt-number {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  font: 650 12px var(--mono);
+  background: var(--surface2);
+  border-radius: 6px;
+  color: var(--muted);
+}
+.wt-step[aria-current] .wt-number {
+  color: var(--ink-on);
+  background: var(--lime);
+}
+.wt-item p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+  padding: 0 14px 10px 46px;
+}
+.wt-actions button {
+  min-height: 43px;
+  border: 1px solid var(--line);
+  font-weight: 650;
+}
+.wt-actions .wt-next {
+  clip-path: var(--cut);
+  background: var(--lime);
+  color: var(--ink-on);
+  flex: 1;
+  border: 0;
+}
+.wt-actions .wt-next:hover:not(:disabled) {
+  background: #ceff53;
+  color: var(--ink-on);
+}
+.wt-actions .wt-next:focus-visible {
+  outline-offset: -4px;
+  outline-color: #451392;
+}
+.wt-practice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(265px, 32%);
+  gap: 20px;
+  margin-top: 20px;
+  padding: 21px;
+}
+.wt-practice .wt-row,
+.wt-foot {
+  flex-wrap: wrap;
+}
+.wt-practice h3 {
+  font-size: 19px;
+}
+.wt-tag {
+  background: var(--tint);
+  color: var(--violet);
+  font-size: 13px;
+  font-weight: 650;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+.wt-practice p {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 8px 0 13px;
+}
+.wt-choice {
+  border: 1px solid var(--line);
+}
+.wt-practice .wt-choice[aria-pressed="true"] {
+  background: var(--lime);
+  color: var(--ink-on);
+}
+.wt-answer {
+  border-left: 1px solid var(--line);
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.wt-answer strong {
+  color: var(--accent);
+  font-size: 18px;
+}
+.wt-answer p {
+  margin: 5px 0;
+}
+.wt-answer a {
+  padding-inline: 0;
+  font-size: 14px;
+  color: var(--violet);
+}
+.wt-foot {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.wt-keys {
+  gap: 5px;
+}
+.wt-keys kbd,
+.wt-help kbd {
+  font: 500 13px var(--mono);
+  padding: 3px 7px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
+.wt-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+dialog.wt-lightbox,
+dialog.wt-help {
+  padding: 0;
+}
+dialog.wt-lightbox {
+  width: 96vw;
+  height: 94dvh;
+  max-height: 94dvh;
+}
+dialog.wt-lightbox[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.wt-magnify {
+  display: grid;
+  overflow: auto;
+  place-items: center;
+  background: #070613;
+}
+.wt-magnify .wt-frame {
+  max-width: none;
+}
+.wt-turn {
+  padding: 14px;
+  gap: 12px;
+  font-size: 14px;
+  max-height: 25dvh;
+  overflow: auto;
+}
+.wt-help p {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 20px;
+}
+.wt-help p:last-child {
+  padding-bottom: 20px;
+}
+.wt-toolbar button {
+  white-space: nowrap;
+}
+.wt-guide:not(.wt-ready) .wt-enhanced,
+.wt-ready .wt-print,
+.wt-guide [hidden] {
+  display: none;
+}
+.wt-guide:not(.wt-ready) .wt-lesson {
+  margin-block: 28px;
+}
+@media (max-width: 1000px) {
+  .wt-grid {
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 14px;
+  }
+  .wt-walk {
+    padding: 14px;
+  }
+  .wt-nav {
+    gap: 8px;
+  }
+}
+@media (max-width: 850px) {
+  .wt-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wt-guide {
+    padding-top: 14px;
+  }
+  .wt-keys {
+    display: none;
+  }
+  .wt-title {
+    margin: 18px 0 14px;
+  }
+  .wt-nav a {
+    font-size: 14px;
+    padding: 12px 5px;
+    gap: 5px;
+  }
+  .wt-canvas {
+    padding: 10px;
+  }
+  .wt-canvas .wt-portrait {
+    max-width: 190px;
+  }
+  .wt-practice {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+  .wt-answer {
+    padding: 12px 0 0;
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 620px) {
+  .wt-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+  }
+  .wt-nav a {
+    font-size: 12px;
+    flex-direction: column;
+    gap: 5px;
+    white-space: nowrap;
+    padding-inline: 0;
+  }
+  .wt-title h2 {
+    font-size: 23px;
+  }
+  .wt-copy span:last-child,
+  .wt-lightbox .wt-close span:last-child,
+  .wt-turn button span:last-child {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .wt-toolbar {
+    padding: 6px 8px;
+    gap: 3px;
+  }
+  .wt-toolbar button,
+  .wt-choice {
+    font-size: 13px;
+    padding-inline: 7px;
+    gap: 4px;
+  }
+  .wt-mode {
+    gap: 0;
+  }
+  .wt-stage .wt-hint {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+  .wt-spot span {
+    width: 23px;
+    height: 23px;
+    font-size: 12px;
+  }
+  .wt-walk {
+    gap: 8px;
+    padding: 13px;
+  }
+  .wt-item .wt-step {
+    padding-block: 7px;
+  }
+  .wt-practice .wt-row {
+    gap: 6px;
+  }
+  .wt-lightbox .wt-toolbar strong {
+    font-size: 14px;
+  }
+  .wt-turn {
+    padding: 9px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .wt-nav a {
+    font-size: 11px;
+  }
+  .wt-toolbar .wt-marks span[aria-hidden] {
+    display: none;
+  }
+}
+.wt-spot.wt-inset span {
+  left: 10px;
+  right: auto;
+  top: 0;
+}
+.wt-spot.wt-inset span::before {display:none}
+.wt-lightbox .wt-spot[hidden] {display:none}

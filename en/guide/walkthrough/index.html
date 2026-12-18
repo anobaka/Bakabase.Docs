@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Follow the markers to find, play and add media, configure data cards and link devices." />
+    <title>Interactive guides · Bakabase</title>
+    <link rel="canonical" href="https://www.bakabase.com/en/guide/walkthrough/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/walkthrough/" />
+    <link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/walkthrough/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/walkthrough/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bakabase" />
+    <meta property="og:title" content="Interactive guides · Bakabase" />
+    <meta property="og:description" content="Follow the markers to find, play and add media, configure data cards and link devices." />
+    <meta property="og:url" content="https://www.bakabase.com/en/guide/walkthrough/" />
+    <meta property="og:image" content="https://www.bakabase.com/assets/night.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Interactive guides · Bakabase" />
+    <meta name="twitter:description" content="Follow the markers to find, play and add media, configure data cards and link devices." />
+    <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
+    <script>
+      try {
+        const theme = new URLSearchParams(location.search).get("theme");
+        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
+        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
+    <link rel="icon" href="../../../assets/stack.svg?v=6" />
+    <link rel="stylesheet" href="../../../assets/site.css?v=7" />
+    <link rel="stylesheet" href="../../../assets/guide.css?v=7" />
+    <link rel="stylesheet" href="../../../assets/analytics.css?v=7" />
+    <link rel="stylesheet" href="../../../assets/handbook.css?v=7" />
+    <script defer src="../../../assets/handbook.js?v=7"></script>
+<link rel="stylesheet" href="../../../assets/walkthrough.css?v=7" />
+    <script defer src="../../../assets/walkthrough.js?v=7"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Interactive guides","description":"Follow the markers to find, play and add media, configure data cards and link devices.","inLanguage":"en","url":"https://www.bakabase.com/en/guide/walkthrough/"}</script>
+    <script defer src="../../../assets/release-schema.js"></script>
+    <script defer src="../../../assets/analytics.js?v=7"></script>
+    <script defer src="../../../assets/site.js?v=7"></script>
+  </head>
+  <body data-page="handbook" data-root="../../../" data-prerendered="true">
+    <header id="header"><div class="wrap bar"><a class="brand" href="../../../en/" aria-label="Bakabase">
+    <img class="wordmark night" src="../../../assets/wordmark.svg?v=6" width="180" height="30" alt="Bakabase">
+    <img class="wordmark day" src="../../../assets/wordmark-light.svg?v=6" width="180" height="30" alt="Bakabase">
+  </a>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="../../../en/" >Home</a>
+      <a href="../../../en/#features">Features</a>
+      <a href="../../../en/#audiences" >Use cases</a>
+      <a href="../../../en/changelog/" >Changelog</a>
+      <a href="../../../en/guide/" aria-current="page">Guides</a>
+    </nav>
+    <div class="tools">
+      <button data-theme-toggle aria-label="Switch to day" hidden><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" fill-rule="evenodd"><path d="M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM2 2h2v1h1v2H3V4H2zM16 2h2v2h-1v1h-2V3h1zM2 16h1v-1h2v2H4v1H2zM15 15h2v1h1v2h-2v-1h-1zM7 5h6v2h2v6h-2v2H7v-2H5V7h2zm1 2v1H7v4h1v1h4v-1h1V8h-1V7z"/></svg></button>
+      <a data-locale aria-label="切换到中文" href="../../../guide/walkthrough/"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z"/></svg>中文</a>
+      <a class="gh" aria-label="GitHub" href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.56v-2c-3.25.7-3.94-1.35-3.94-1.35-.54-1.36-1.31-1.72-1.31-1.72-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.05 1.8 2.74 1.28 3.42.98.11-.76.41-1.28.74-1.57-2.6-.3-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.2-3.15-.11-.29-.51-1.48.12-3.11 0 0 .99-.32 3.22 1.2a11 11 0 0 1 5.85 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.63.24 2.82.12 3.11.75.82 1.2 1.87 1.2 3.15 0 4.5-2.74 5.49-5.35 5.78.42.36.8 1.08.8 2.17v3.02c0 .31.22.68.81.56A11.7 11.7 0 0 0 12 .6Z"/></svg></a>
+      <button data-download class="nav-download" aria-label="Get the app"><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="15" height="15" fill="currentColor" fill-rule="evenodd"><path d="M9 1h2v10h2V9h2V7h2v4h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3V7h2v2h2v2h2zM1 15h2v3h14v-3h2v5H1z"/></svg><span>Get the app</span></button>
+      <button class="mobile" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div></div></header>
+    <main><div class="kb-bar"><div class="kb-width">
+    <nav aria-label="Guide sections"><a href="../../../en/guide/" >Guides</a><a href="../../../en/guide/walkthrough/" aria-current="page">Interactive guides</a><a href="../../../en/best-practices/" >Best practices</a></nav>
+    <button class="kb-search" data-kb-open hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg><span>Search guides</span><kbd>/</kbd></button>
+  </div></div><div class="wt-guide" data-lang="en">
+    <div class="wt-head">
+      <h1>Interactive guides</h1>
+      <div class="wt-row wt-enhanced"><button type="button" class="wt-shortcuts" ><span aria-hidden="true">⌨</span><span>Shortcuts</span></button></div>
+    </div>
+    <nav class="wt-nav" aria-label="Choose a guide"><a class="wt-topic" href="#browse"><img alt="" width="22" height="22" src="../../../assets/pixel/search.svg">Browse</a><a class="wt-topic" href="#details"><img alt="" width="22" height="22" src="../../../assets/pixel/video.svg">Details</a><a class="wt-topic" href="#library"><img alt="" width="22" height="22" src="../../../assets/pixel/organize.svg">Import</a><a class="wt-topic" href="#cards"><img alt="" width="22" height="22" src="../../../assets/pixel/layers.svg">Data cards</a><a class="wt-topic" href="#devices"><img alt="" width="22" height="22" src="../../../assets/pixel/devices.svg">Devices</a></nav>
+    <section id="browse" class="wt-lesson" aria-labelledby="wt-browse-heading">
+      <div class="wt-title"><h2 id="wt-browse-heading">Find a 4K animated film</h2>
+        <div class="wt-enhanced"><button type="button" class="wt-copy" ><span aria-hidden="true">↗</span><span>Copy step link</span></button></div></div>
+      <div class="wt-grid">
+        <div class="wt-stage">
+          <div class="wt-toolbar wt-enhanced">
+            <div class="wt-row wt-mode">
+              <button type="button" class="wt-desktop" ><span>Desktop</span></button><button type="button" class="wt-mobile" ><span>Phone</span></button>
+            </div>
+            <div class="wt-row">
+              <button type="button" class="wt-marks" aria-pressed="true"><span aria-hidden="true">◎</span><span>Marker</span></button>
+              <button type="button" class="wt-zoom" ><span aria-hidden="true">⤢</span><span>Enlarge</span></button>
+            </div>
+          </div>
+          <div class="wt-canvas"><div class="wt-frame">
+            <img class="wt-image" src="../../../imgs/guide/browser-en.png" alt="Find a 4K animated film" fetchpriority="high">
+            <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
+          </div></div>
+          <p class="wt-hint"><span class="wt-enhanced">Select the green marker to continue, or click the image to enlarge it.</span></p>
+        </div>
+        <div class="wt-walk">
+          <div class="wt-count"><h3>Walkthrough</h3><span class="wt-index wt-enhanced"></span></div>
+          <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i></div>
+          <ol><li class="wt-item"  data-box="13.4,60.8,3.5,5.2" data-src="../../../imgs/guide/browser-en.png" >
+        <a href="#browse" class="wt-step"><span class="wt-number">1</span><strong>Choose 4K</strong></a>
+        <p>Open Resource. This library has ten animated films. Choose 4K under Resolution. The number in parentheses shows six matches.</p>
+      </li><li class="wt-item" id="browse/2" data-box="19.7,86.3,9,11.8" data-src="../../../imgs/guide/walkthrough/result-en.png" >
+        <a href="#browse/2" class="wt-step"><span class="wt-number">2</span><strong>Check the matches</strong></a>
+        <p>The 6 / 6 counter means all results have loaded. To keep this list while you try another filter, use View in new tab.</p>
+      </li><li class="wt-item" id="browse/3" data-box="29.3,8,14,44.5" data-src="../../../imgs/guide/walkthrough/result-en.png" >
+        <a href="#browse/3" class="wt-step"><span class="wt-number">3</span><strong>Open Whale Station</strong></a>
+        <p>The tags on each cover show the year, genre and resolution. Select the first cover to open the film’s details.</p>
+      </li></ol>
+          <div class="wt-actions wt-enhanced">
+            <button type="button" class="wt-prev" ><span aria-hidden="true">←</span><span>Previous</span></button>
+            <button type="button" class="wt-next" ><span>Next</span></button>
+          </div>
+        </div>
+      </div>
+      <section class="wt-practice" aria-labelledby="wt-browse-try">
+    <div><div class="wt-row"><span class="wt-tag">Try it</span>
+      <h3 id="wt-browse-try">How much time do you have tonight?</h3></div>
+      <p>Both sci-fi cuts include Chinese subtitles. Choose a runtime limit to see which versions match.</p>
+      <div class="wt-row wt-enhanced" role="group" aria-labelledby="wt-browse-try"><button type="button" class="wt-choice" aria-pressed="false">90 min</button><button type="button" class="wt-choice" aria-pressed="true">120 min</button><button type="button" class="wt-choice" aria-pressed="false">150 min</button></div>
+    </div>
+    <div class="wt-answer"><div role="status"><div class="wt-result"><span class="wt-print">90 min · </span><strong>0 films</strong><p>The shorter cut still runs 118 minutes.</p></div><div class="wt-result"><span class="wt-print">120 min · </span><strong>1 film</strong><p>Whale Station · Theatrical cut · 118 min</p></div><div class="wt-result"><span class="wt-print">150 min · </span><strong>2 films</strong><p>Theatrical cut, 118 min. Extended cut, 145 min.</p></div></div>
+      <a href="../../../en/best-practices/tonight/">Combining filters →</a>
+    </div>
+  </section>
+    </section><section id="details" class="wt-lesson" aria-labelledby="wt-details-heading">
+      <div class="wt-title"><h2 id="wt-details-heading">Explore Whale Station</h2>
+        <div class="wt-enhanced"><button type="button" class="wt-copy" ><span aria-hidden="true">↗</span><span>Copy step link</span></button></div></div>
+      <div class="wt-grid">
+        <div class="wt-stage">
+          <div class="wt-toolbar wt-enhanced">
+            <div class="wt-row wt-mode">
+              <button type="button" class="wt-desktop" ><span>Desktop</span></button><button type="button" class="wt-mobile" ><span>Phone</span></button>
+            </div>
+            <div class="wt-row">
+              <button type="button" class="wt-marks" aria-pressed="true"><span aria-hidden="true">◎</span><span>Marker</span></button>
+              <button type="button" class="wt-zoom" ><span aria-hidden="true">⤢</span><span>Enlarge</span></button>
+            </div>
+          </div>
+          <div class="wt-canvas"><div class="wt-frame">
+            <img class="wt-image" src="../../../imgs/guide/details-en.png" alt="Explore Whale Station" loading="lazy">
+            <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
+          </div></div>
+          <p class="wt-hint"><span class="wt-enhanced">Select the green marker to continue, or click the image to enlarge it.</span></p>
+        </div>
+        <div class="wt-walk">
+          <div class="wt-count"><h3>Walkthrough</h3><span class="wt-index wt-enhanced"></span></div>
+          <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i></div>
+          <ol><li class="wt-item"  data-box="29.3,22.8,27.5,6.3" data-src="../../../imgs/guide/details-en.png" data-mobile="../../../imgs/guide/walkthrough/phone-details-en.png" data-small="3.4,44.9,93.1,11.8">
+        <a href="#details" class="wt-step"><span class="wt-number">1</span><strong>Check ratings and likes</strong></a>
+        <p>The stars and like count sit below the title. Read the introduction to find out why a weather observer follows a whale into the clouds.</p>
+      </li><li class="wt-item" id="details/2" data-box="8.4,64.2,31.2,11.4" data-src="../../../imgs/guide/details-en.png" data-mobile="../../../imgs/guide/walkthrough/phone-details-en.png" data-small="3.5,80,93,10.8">
+        <a href="#details/2" class="wt-step"><span class="wt-number">2</span><strong>Verify the resolution</strong></a>
+        <p>Look under Custom properties. Resolution is set to 4K, which is why this film matched the filter.</p>
+      </li><li class="wt-item" id="details/3" data-box="29.2,29.2,27.4,5.9" data-src="../../../imgs/guide/details-en.png" data-mobile="../../../imgs/guide/walkthrough/phone-details-en.png" data-small="3.5,56.8,61,4.8">
+        <a href="#details/3" class="wt-step"><span class="wt-number">3</span><strong>Play or locate the file</strong></a>
+        <p>Select Play in browser to start watching. Use the folder button beside it to locate subtitles or artwork stored with the film.</p>
+      </li></ol>
+          <div class="wt-actions wt-enhanced">
+            <button type="button" class="wt-prev" ><span aria-hidden="true">←</span><span>Previous</span></button>
+            <button type="button" class="wt-next" ><span>Next</span></button>
+          </div>
+        </div>
+      </div>
+      <section class="wt-practice" aria-labelledby="wt-details-try">
+    <div><div class="wt-row"><span class="wt-tag">Try it</span>
+      <h3 id="wt-details-try">Prefer your own synopsis?</h3></div>
+      <p>This film has two descriptions. Reorder sources for this property on this resource to see the effect.</p>
+      <div class="wt-row wt-enhanced" role="group" aria-labelledby="wt-details-try"><button type="button" class="wt-choice" aria-pressed="true">Manual first</button><button type="button" class="wt-choice" aria-pressed="false">TMDB first</button></div>
+    </div>
+    <div class="wt-answer"><div role="status"><div class="wt-result"><span class="wt-print">Manual first · </span><strong>Manual</strong><p>“My favorite moment is the long take on the seaside tram.”</p></div><div class="wt-result"><span class="wt-print">TMDB first · </span><strong>TMDB</strong><p>“A weather observer investigates unusual rainfall in a seaside town.”</p></div></div>
+      <a href="../../../en/best-practices/synopsis/">How fallback works →</a>
+    </div>
+  </section>
+    </section><section id="library" class="wt-lesson" aria-labelledby="wt-library-heading">
+      <div class="wt-title"><h2 id="wt-library-heading">Add local films to your library</h2>
+        <div class="wt-enhanced"><button type="button" class="wt-copy" ><span aria-hidden="true">↗</span><span>Copy step link</span></button></div></div>
+      <div class="wt-grid">
+        <div class="wt-stage">
+          <div class="wt-toolbar wt-enhanced">
+            <div class="wt-row wt-mode">
+              <button type="button" class="wt-desktop" ><span>Desktop</span></button><button type="button" class="wt-mobile" ><span>Phone</span></button>
+            </div>
+            <div class="wt-row">
+              <button type="button" class="wt-marks" aria-pressed="true"><span aria-hidden="true">◎</span><span>Marker</span></button>
+              <button type="button" class="wt-zoom" ><span aria-hidden="true">⤢</span><span>Enlarge</span></button>
+            </div>
+          </div>
+          <div class="wt-canvas"><div class="wt-frame">
+            <img class="wt-image" src="../../../imgs/guide/library-en.png" alt="Add local films to your library" loading="lazy">
+            <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
+          </div></div>
+          <p class="wt-hint"><span class="wt-enhanced">Select the green marker to continue, or click the image to enlarge it.</span></p>
+        </div>
+        <div class="wt-walk">
+          <div class="wt-count"><h3>Walkthrough</h3><span class="wt-index wt-enhanced"></span></div>
+          <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <ol><li class="wt-item"  data-box="21,15.6,15,5" data-src="../../../imgs/guide/library-en.png" data-mobile="../../../imgs/guide/walkthrough/phone-library-en.png" data-small="27,26.3,51,5.8">
+        <a href="#library" class="wt-step"><span class="wt-number">1</span><strong>Choose a folder to scan</strong></a>
+        <p>Go to Media Library → Add &amp; organize → Quick import. Choose the folder containing all your films. Here it’s Animated Films.</p>
+      </li><li class="wt-item" id="library/2" data-box="23,51.6,34.3,4.7" data-src="../../../imgs/guide/library-en.png" data-mobile="../../../imgs/guide/walkthrough/phone-library-en.png" data-small="34.2,74.7,56.1,5.2">
+        <a href="#library/2" class="wt-step"><span class="wt-number">2</span><strong>Choose one example</strong></a>
+        <p>Expand 2025 and select Whale Station. This tells Bakabase to treat each film folder inside a year folder as a separate resource.</p>
+      </li><li class="wt-item" id="library/3" data-box="21,78.7,36.4,6" data-src="../../../imgs/guide/library-en.png" data-mobile="../../../imgs/guide/walkthrough/phone-preview-en.png" data-small="27.3,27.4,63.3,7">
+        <a href="#library/3" class="wt-step"><span class="wt-number">3</span><strong>Pick a destination library</strong></a>
+        <p>To organize these items automatically, choose Animated Films under Add to a media library. This applies to resources at the same level under this folder. Your files stay in place.</p>
+      </li><li class="wt-item" id="library/4" data-box="59.8,84.5,10.5,5.2" data-src="../../../imgs/guide/library-en.png" data-mobile="../../../imgs/guide/walkthrough/phone-preview-en.png" data-small="27.3,91.9,35.6,5.5">
+        <a href="#library/4" class="wt-step"><span class="wt-number">4</span><strong>Review and sync</strong></a>
+        <p>The preview shows ten matching paths. Check that the examples are film folders before selecting Save and sync. If you see year folders instead, choose a film folder as your example.</p>
+      </li></ol>
+          <div class="wt-actions wt-enhanced">
+            <button type="button" class="wt-prev" ><span aria-hidden="true">←</span><span>Previous</span></button>
+            <button type="button" class="wt-next" ><span>Next</span></button>
+          </div>
+        </div>
+      </div>
+      <section class="wt-practice" aria-labelledby="wt-library-try">
+    <div><div class="wt-row"><span class="wt-tag">Try it</span>
+      <h3 id="wt-library-try">One entry per series, season or episode?</h3></div>
+      <p>Fog Harbor has two seasons with two episodes each. Start in Shows and choose a sample to see what gets added.</p>
+      <div class="wt-row wt-enhanced" role="group" aria-labelledby="wt-library-try"><button type="button" class="wt-choice" aria-pressed="false">Fog Harbor/</button><button type="button" class="wt-choice" aria-pressed="true">S01/</button><button type="button" class="wt-choice" aria-pressed="false">S01E01.mkv</button></div>
+    </div>
+    <div class="wt-answer"><div role="status"><div class="wt-result"><span class="wt-print">Fog Harbor/ · </span><strong>1 resource</strong><p>The whole series shares a cover, synopsis and rating.</p></div><div class="wt-result"><span class="wt-print">S01/ · </span><strong>2 resources</strong><p>Track each season’s watch status separately.</p></div><div class="wt-result"><span class="wt-print">S01E01.mkv · </span><strong>4 resources</strong><p>Each episode gets its own entry, rating and playlist controls.</p></div></div>
+      <a href="../../../en/best-practices/seasons/">Organizing seasons →</a>
+    </div>
+  </section>
+    </section><section id="cards" class="wt-lesson" aria-labelledby="wt-cards-heading">
+      <div class="wt-title"><h2 id="wt-cards-heading">Plan screenings by year and genre</h2>
+        <div class="wt-enhanced"><button type="button" class="wt-copy" ><span aria-hidden="true">↗</span><span>Copy step link</span></button></div></div>
+      <div class="wt-grid">
+        <div class="wt-stage">
+          <div class="wt-toolbar wt-enhanced">
+            <div class="wt-row wt-mode">
+              <button type="button" class="wt-desktop" ><span>Desktop</span></button><button type="button" class="wt-mobile" ><span>Phone</span></button>
+            </div>
+            <div class="wt-row">
+              <button type="button" class="wt-marks" aria-pressed="true"><span aria-hidden="true">◎</span><span>Marker</span></button>
+              <button type="button" class="wt-zoom" ><span aria-hidden="true">⤢</span><span>Enlarge</span></button>
+            </div>
+          </div>
+          <div class="wt-canvas"><div class="wt-frame">
+            <img class="wt-image" src="../../../imgs/v25/data-card-settings-1779-cn.png" alt="Plan screenings by year and genre" loading="lazy">
+            <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
+          </div></div>
+          <p class="wt-hint"><span class="wt-tag">Chinese screenshot</span> <span class="wt-enhanced">Select the green marker to continue, or click the image to enlarge it.</span></p>
+        </div>
+        <div class="wt-walk">
+          <div class="wt-count"><h3>Walkthrough</h3><span class="wt-index wt-enhanced"></span></div>
+          <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i></div>
+          <ol><li class="wt-item"  data-box="25.4,49,17.4,7" data-src="../../../imgs/v25/data-card-settings-1779-cn.png" >
+        <a href="#cards" class="wt-step"><span class="wt-number">1</span><strong>Choose identity fields</strong></a>
+        <p>In Data Management → Data Cards, edit a card type. Choose genre and release year as its identity fields. Each year gets a separate card for the same genre.</p>
+      </li><li class="wt-item" id="cards/2" data-box="25.4,61.6,23.7,14.5" data-src="../../../imgs/v25/data-card-settings-1779-cn.png" >
+        <a href="#cards/2" class="wt-step"><span class="wt-number">2</span><strong>Preview the card name</strong></a>
+        <p>Insert genre and year into the display name template and separate them with a dot. The preview below shows the order of the two fields.</p>
+      </li><li class="wt-item" id="cards/3" data-box="51.3,26,23,21.5" data-src="../../../imgs/v25/data-card-settings-1779-cn.png" >
+        <a href="#cards/3" class="wt-step"><span class="wt-number">3</span><strong>Choose the matching rule</strong></a>
+        <p>Choose the fields for automatic linking. Match any includes films that share either field. Choose Match all when both the year and genre must match.</p>
+      </li></ol>
+          <div class="wt-actions wt-enhanced">
+            <button type="button" class="wt-prev" ><span aria-hidden="true">←</span><span>Previous</span></button>
+            <button type="button" class="wt-next" ><span>Next</span></button>
+          </div>
+        </div>
+      </div>
+
+    </section><section id="devices" class="wt-lesson" aria-labelledby="wt-devices-heading">
+      <div class="wt-title"><h2 id="wt-devices-heading">Sync settings with another device</h2>
+        <div class="wt-enhanced"><button type="button" class="wt-copy" ><span aria-hidden="true">↗</span><span>Copy step link</span></button></div></div>
+      <div class="wt-grid">
+        <div class="wt-stage">
+          <div class="wt-toolbar wt-enhanced">
+            <div class="wt-row wt-mode">
+              <button type="button" class="wt-desktop" ><span>Desktop</span></button><button type="button" class="wt-mobile" ><span>Phone</span></button>
+            </div>
+            <div class="wt-row">
+              <button type="button" class="wt-marks" aria-pressed="true"><span aria-hidden="true">◎</span><span>Marker</span></button>
+              <button type="button" class="wt-zoom" ><span aria-hidden="true">⤢</span><span>Enlarge</span></button>
+            </div>
+          </div>
+          <div class="wt-canvas"><div class="wt-frame">
+            <img class="wt-image" src="../../../imgs/v25/device-map-1781-cn.png" alt="Sync settings with another device" loading="lazy">
+            <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
+          </div></div>
+          <p class="wt-hint"><span class="wt-tag">Chinese screenshot</span> <span class="wt-enhanced">Select the green marker to continue, or click the image to enlarge it.</span></p>
+        </div>
+        <div class="wt-walk">
+          <div class="wt-count"><h3>Walkthrough</h3><span class="wt-index wt-enhanced"></span></div>
+          <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i></div>
+          <ol><li class="wt-item"  data-box="51.3,47.3,9.3,5.7" data-src="../../../imgs/v25/device-map-1781-cn.png" >
+        <a href="#devices" class="wt-step"><span class="wt-number">1</span><strong>Find nearby devices</strong></a>
+        <p>Go to Multi-device → Device map and select Find nearby devices. Check that the other device is running Bakabase on the same network.</p>
+      </li><li class="wt-item" id="devices/2" data-box="78.2,15,12.8,6.2" data-src="../../../imgs/v25/device-map-1781-cn.png" >
+        <a href="#devices/2" class="wt-step"><span class="wt-number">2</span><strong>Check sharing permissions</strong></a>
+        <p>On the device sharing its settings, open Data sync → This device. Check that approved devices can read its definitions. Enabling sharing also enables remote access. Approve only devices you trust.</p>
+      </li><li class="wt-item" id="devices/3" data-box="3.1,32,93.7,35.5" data-src="../../../imgs/v25/add-sync-1781-cn.png" >
+        <a href="#devices/3" class="wt-step"><span class="wt-number">3</span><strong>Choose a device or enter its address</strong></a>
+        <p>On the receiving device, choose Sync with another device. Select the device or enter its actual address, then follow the prompts to send the request.</p>
+      </li></ol>
+          <div class="wt-actions wt-enhanced">
+            <button type="button" class="wt-prev" ><span aria-hidden="true">←</span><span>Previous</span></button>
+            <button type="button" class="wt-next" ><span>Next</span></button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+    <div class="wt-foot"><span>These examples use sample data. Your library stays unchanged.</span>
+      <span class="wt-keys wt-enhanced"><kbd>←</kbd><kbd>→</kbd> Steps　<kbd>F</kbd> Enlarge</span>
+    </div>
+    <span class="wt-status" aria-live="polite"></span>
+  </div>
+  <dialog class="wt-lightbox" aria-labelledby="wt-caption">
+    <div class="wt-toolbar"><strong id="wt-caption"></strong>
+      <div class="wt-row"><button type="button" class="wt-scale" ><span>Zoom in</span></button><button type="button" class="wt-close" ><span aria-hidden="true">×</span><span>Close</span></button></div>
+    </div>
+    <div class="wt-magnify" tabindex="0"></div>
+    <div class="wt-turn"><button type="button" class="wt-back" ><span aria-hidden="true">←</span><span>Previous</span></button><p></p><button type="button" class="wt-forward" ><span aria-hidden="true">→</span><span>Next</span></button></div>
+  </dialog>
+  <dialog class="wt-help" aria-labelledby="wt-key-title">
+    <div class="wt-toolbar"><strong id="wt-key-title">Shortcuts</strong><button type="button" class="wt-close" ><span aria-hidden="true">×</span><span>Close</span></button></div>
+    <p>Change step<kbd>← →</kbd></p><p>Choose a guide<kbd>1 – 5</kbd></p><p>Enlarge or restore<kbd>F</kbd></p><p>Toggle marker<kbd>H</kbd></p><p>Close dialog<kbd>Esc</kbd></p>
+  </dialog><dialog class="kb-find" aria-labelledby="kb-find-title" data-kb-find>
+    <form method="dialog"><label for="kb-query" id="kb-find-title">Search guides and best practices</label>
+    <button aria-label="Close"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+    <div class="kb-query"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg><input type="search" id="kb-query" maxlength="100" autocomplete="off" placeholder="Try seasons, NAS or subtitles"></div>
+    <p role="status" data-kb-count></p><div data-kb-results></div>
+  </dialog></main>
+    <footer><div class="wrap footer"><a class="brand" href="../../../en/" aria-label="Bakabase">
+    <img class="wordmark night" src="../../../assets/wordmark.svg?v=6" width="180" height="30" alt="Bakabase">
+    <img class="wordmark day" src="../../../assets/wordmark-light.svg?v=6" width="180" height="30" alt="Bakabase">
+  </a>
+   <div>
+     <a href="../../../en/use-cases/acg/">ACG</a>
+     <a href="../../../en/use-cases/creator-assets/">Creators</a>
+     <a href="../../../en/use-cases/fan-archive/">Fans</a>
+     <a href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer">GitHub (GPL v3)</a>
+     <a href="../../../en/guide/">Guides</a>
+     <a href="../../../en/best-practices/">Best practices</a>
+     <a href="../../../docs/#/en/" target="_blank" rel="noopener noreferrer">Legacy manual</a>
+     <a href="https://github.com/anobaka/Bakabase/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
+   </div><a class="top" href="#header" aria-label="Back to top"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></div></footer>
+    <dialog id="site-dialog" aria-labelledby="dialog-title"></dialog>
+  </body>
+</html>

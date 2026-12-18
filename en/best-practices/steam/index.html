@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Check ownership and installation, browse by developer and launch on the right device." />
+    <title>Manage your Steam library · Bakabase</title>
+    <link rel="canonical" href="https://www.bakabase.com/en/best-practices/steam/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/best-practices/steam/" />
+    <link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/best-practices/steam/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/best-practices/steam/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bakabase" />
+    <meta property="og:title" content="Manage your Steam library · Bakabase" />
+    <meta property="og:description" content="Check ownership and installation, browse by developer and launch on the right device." />
+    <meta property="og:url" content="https://www.bakabase.com/en/best-practices/steam/" />
+    <meta property="og:image" content="https://www.bakabase.com/assets/night.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Manage your Steam library · Bakabase" />
+    <meta name="twitter:description" content="Check ownership and installation, browse by developer and launch on the right device." />
+    <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
+    <script>
+      try {
+        const theme = new URLSearchParams(location.search).get("theme");
+        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
+        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
+    <link rel="icon" href="../../../assets/stack.svg?v=6" />
+    <link rel="stylesheet" href="../../../assets/site.css?v=7" />
+    <link rel="stylesheet" href="../../../assets/guide.css?v=7" />
+    <link rel="stylesheet" href="../../../assets/analytics.css?v=7" />
+    <link rel="stylesheet" href="../../../assets/handbook.css?v=7" />
+    <script defer src="../../../assets/handbook.js?v=7"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Manage your Steam library","description":"Check ownership and installation, browse by developer and launch on the right device.","inLanguage":"en","url":"https://www.bakabase.com/en/best-practices/steam/"}</script>
+    <script defer src="../../../assets/release-schema.js"></script>
+    <script defer src="../../../assets/analytics.js?v=7"></script>
+    <script defer src="../../../assets/site.js?v=7"></script>
+  </head>
+  <body data-page="handbook" data-root="../../../" data-prerendered="true">
+    <header id="header"><div class="wrap bar"><a class="brand" href="../../../en/" aria-label="Bakabase">
+    <img class="wordmark night" src="../../../assets/wordmark.svg?v=6" width="180" height="30" alt="Bakabase">
+    <img class="wordmark day" src="../../../assets/wordmark-light.svg?v=6" width="180" height="30" alt="Bakabase">
+  </a>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="../../../en/" >Home</a>
+      <a href="../../../en/#features">Features</a>
+      <a href="../../../en/#audiences" >Use cases</a>
+      <a href="../../../en/changelog/" >Changelog</a>
+      <a href="../../../en/guide/" aria-current="page">Guides</a>
+    </nav>
+    <div class="tools">
+      <button data-theme-toggle aria-label="Switch to day" hidden><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" fill-rule="evenodd"><path d="M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM2 2h2v1h1v2H3V4H2zM16 2h2v2h-1v1h-2V3h1zM2 16h1v-1h2v2H4v1H2zM15 15h2v1h1v2h-2v-1h-1zM7 5h6v2h2v6h-2v2H7v-2H5V7h2zm1 2v1H7v4h1v1h4v-1h1V8h-1V7z"/></svg></button>
+      <a data-locale aria-label="切换到中文" href="../../../best-practices/steam/"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z"/></svg>中文</a>
+      <a class="gh" aria-label="GitHub" href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.56v-2c-3.25.7-3.94-1.35-3.94-1.35-.54-1.36-1.31-1.72-1.31-1.72-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.05 1.8 2.74 1.28 3.42.98.11-.76.41-1.28.74-1.57-2.6-.3-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.2-3.15-.11-.29-.51-1.48.12-3.11 0 0 .99-.32 3.22 1.2a11 11 0 0 1 5.85 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.63.24 2.82.12 3.11.75.82 1.2 1.87 1.2 3.15 0 4.5-2.74 5.49-5.35 5.78.42.36.8 1.08.8 2.17v3.02c0 .31.22.68.81.56A11.7 11.7 0 0 0 12 .6Z"/></svg></a>
+      <button data-download class="nav-download" aria-label="Get the app"><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="15" height="15" fill="currentColor" fill-rule="evenodd"><path d="M9 1h2v10h2V9h2V7h2v4h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3V7h2v2h2v2h2zM1 15h2v3h14v-3h2v5H1z"/></svg><span>Get the app</span></button>
+      <button class="mobile" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div></div></header>
+    <main><div class="kb-bar"><div class="kb-width">
+    <nav aria-label="Guide sections"><a href="../../../en/guide/" >Guides</a><a href="../../../en/guide/walkthrough/" >Interactive guides</a><a href="../../../en/best-practices/" aria-current="page">Best practices</a></nav>
+    <button class="kb-search" data-kb-open hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg><span>Search guides</span><kbd>/</kbd></button>
+  </div></div><div class="kb-width kb-reading">
+      <aside class="kb-sidebar" id="topics">
+      <details open data-kb-contents><summary>Collection best practices</summary>
+      <nav aria-label="Topics"><details ><summary>Movies &amp; series</summary><a href="../../../en/best-practices/movies/" >Start with two movies</a><a href="../../../en/best-practices/cuts/" >Movies and alternate cuts</a><a href="../../../en/best-practices/tonight/" >What to watch tonight</a><a href="../../../en/best-practices/seasons/" >One card per show, season or episode?</a><a href="../../../en/best-practices/anime/" >Anime seasons and sequels</a></details><details open><summary>Books, audio, games &amp; more</summary><a href="../../../en/best-practices/comics/" >Comics and art books</a><a href="../../../en/best-practices/audio/" >Music and audio</a><a href="../../../en/best-practices/games/" >Local games and editions</a><a href="../../../en/best-practices/steam/" aria-current="page">Manage your Steam library</a><a href="../../../en/best-practices/books/" >Novels and ebooks</a><a href="../../../en/best-practices/footage/" >Footage, audio and project files</a></details><details ><summary>Organize &amp; maintain</summary><a href="../../../en/best-practices/collection/" >Track missing items</a><a href="../../../en/best-practices/health/" >Find missing covers and subtitles</a><a href="../../../en/best-practices/duplicates/" >Review possible duplicates</a><a href="../../../en/best-practices/drives/" >Multiple drives and network storage</a><a href="../../../en/best-practices/synopsis/" >Keep your own synopsis</a><a href="../../../en/best-practices/rename/" >Clean up a download folder</a></details></nav></details></aside>
+      <article class="kb-article">
+        <div class="kb-crumb"><a href="../../../en/best-practices/">Collection best practices</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>Books, audio, games &amp; more</div>
+        <h1>Manage your Steam library</h1>
+        <p class="kb-deck">Check ownership and installation, browse by developer and launch on the right device.</p>
+        <nav class="kb-onpage" aria-label="On this page"><a href="#part-1">What’s in your account, what’s installed here and what do you want to play?</a><a href="#part-2">Sync and pick a game</a><a href="#part-3">Launching, installing and keeping up with new games</a><a href="#part-4">Why can I play on my PC while Docker shows the game as uninstalled?</a></nav>
+        <div class="kb-prose"><h2 id="part-1">What’s in your account, what’s installed here and what do you want to play?</h2>
+<p>A game can already be in your Steam library and on your <a href="../../../en/best-practices/games/">weekend backlog</a> before you install it. The synced list can also include free games you’ve played, so use your purchase history to verify purchases.</p>
+<figure>
+<img src="../../../imgs/guide/practices/steam.en.svg" alt="Sync lists games in your Steam account. The server detects installed games, and Steam on the current device handles launch requests." width="880" height="305" loading="lazy" decoding="async">
+<figcaption>Sync, installation detection and launching</figcaption></figure>
+<h2 id="part-2">Sync and pick a game</h2>
+<ol>
+<li>To check installations on your gaming PC, use the desktop app on that PC and switch to its own server. Open <strong>Other Platforms → Steam → Configure → Accounts → Add Account</strong>. Enter a label, your API key and your personal numeric 64-bit Steam ID, then save. The form includes a <strong>Get Steam API Key</strong> link. The Steam ID identifies your account. An App ID identifies a game.</li>
+<li>On the Steam page, select <strong>Sync now</strong> and confirm. When it finishes, search by game name or App ID. Check <strong>Account</strong>, <strong>Playtime</strong>, <strong>Last played</strong> and <strong>Installed</strong>. <strong>Refresh</strong> only reloads the current list. Leave <strong>Re-fetch metadata</strong> unchecked for routine syncs. It clears cached metadata and covers for this source.</li>
+<li>Let the background resource sync finish, then filter the <strong>Resource</strong> page by <code>Source contains Steam</code>. You can set Play status even for uninstalled games. To find another game by a favorite studio, open Steam’s <strong>Configure → Metadata Sync</strong> and map <strong>Developers</strong> to a multiple-choice property of the same name. Once store details arrive, combine <code>Developers contains your studio</code> with <code>Play status = Want to play</code>. <strong>Re-apply Mappings</strong> updates all linked resources from that source with cached details.</li>
+</ol>
+<h2 id="part-3">Launching, installing and keeping up with new games</h2>
+<div class="kb-table" role="region" aria-label="Reference table" tabindex="0"><table>
+<thead>
+<tr>
+<th>What you want</th>
+<th>Where to go</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Play now</td>
+<td>Select <strong>Launch in Steam</strong> on the Steam page or <strong>Open in Steam on this device</strong> in a resource’s playback menu.</td>
+<td>The request goes to Steam on the device you’re using. Install the client, sign in to the right account and allow Steam links to open.</td>
+</tr>
+<tr>
+<td>Attach an installation to a synced game</td>
+<td>On the server that owns the resource, open <strong>Get resource files</strong> on a game with no local files. Choose Steam and <strong>Obtain or link platform files</strong>, then <strong>Acquire with workflow</strong>.</td>
+<td>Bakabase links an existing installation in place. If installation is needed, confirm the Steam dialog on the computer running the server. Use Steam to move the game to another drive later.</td>
+</tr>
+<tr>
+<td>Follow the whole library</td>
+<td>Set an interval in minutes under <strong>Auto Sync</strong> in Steam settings. Create a separate <em>Steam library</em> collection. Under <strong>Settings</strong>, turn off <strong>Get missing resources automatically</strong> and save. Under <strong>Subscriptions → Add subscription</strong>, choose Steam and <strong>Library</strong>, select the destination collection, save and select <strong>Check now</strong>.</td>
+<td>The subscription reads the list already synced to Bakabase. If a new game is missing, sync Steam first, then check the subscription. Collection progress counts local files, so games you own but haven’t installed may appear as missing.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-4">Why can I play on my PC while Docker shows the game as uninstalled?</h2>
+<p>The <strong>Installed</strong> column reflects what the Bakabase server can detect in its own environment. Opening Docker’s web interface on your gaming PC doesn’t expose its Steam folders to the container. A headless server can link an existing installation folder it can access. It can’t open an installation dialog on another computer.</p></div>
+
+        <nav class="kb-siblings" aria-label="More articles"><a href="../../../en/best-practices/games/"><small>Previous</small><b>Local games and editions</b></a><a href="../../../en/best-practices/books/"><small>Next</small><b>Novels and ebooks</b></a></nav>
+      </article>
+    </div><dialog class="kb-find" aria-labelledby="kb-find-title" data-kb-find>
+    <form method="dialog"><label for="kb-query" id="kb-find-title">Search guides and best practices</label>
+    <button aria-label="Close"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+    <div class="kb-query"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg><input type="search" id="kb-query" maxlength="100" autocomplete="off" placeholder="Try seasons, NAS or subtitles"></div>
+    <p role="status" data-kb-count></p><div data-kb-results></div>
+  </dialog></main>
+    <footer><div class="wrap footer"><a class="brand" href="../../../en/" aria-label="Bakabase">
+    <img class="wordmark night" src="../../../assets/wordmark.svg?v=6" width="180" height="30" alt="Bakabase">
+    <img class="wordmark day" src="../../../assets/wordmark-light.svg?v=6" width="180" height="30" alt="Bakabase">
+  </a>
+   <div>
+     <a href="../../../en/use-cases/acg/">ACG</a>
+     <a href="../../../en/use-cases/creator-assets/">Creators</a>
+     <a href="../../../en/use-cases/fan-archive/">Fans</a>
+     <a href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer">GitHub (GPL v3)</a>
+     <a href="../../../en/guide/">Guides</a>
+     <a href="../../../en/best-practices/">Best practices</a>
+     <a href="../../../docs/#/en/" target="_blank" rel="noopener noreferrer">Legacy manual</a>
+     <a href="https://github.com/anobaka/Bakabase/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
+   </div><a class="top" href="#header" aria-label="Back to top"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></div></footer>
+    <dialog id="site-dialog" aria-labelledby="dialog-title"></dialog>
+  </body>
+</html>

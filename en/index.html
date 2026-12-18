@@ -26,15 +26,14 @@
         if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
       } catch {}
     </script>
-    
     <link rel="icon" href="../assets/stack.svg?v=6" />
-    <link rel="stylesheet" href="../assets/site.css?v=6" />
-    <link rel="stylesheet" href="../assets/guide.css?v=6" />
-    <link rel="stylesheet" href="../assets/analytics.css?v=6" />
+    <link rel="stylesheet" href="../assets/site.css?v=7" />
+    <link rel="stylesheet" href="../assets/guide.css?v=7" />
+    <link rel="stylesheet" href="../assets/analytics.css?v=7" />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Bakabase","url":"https://www.bakabase.com/en/","applicationCategory":"MultimediaApplication","operatingSystem":"Windows x64, macOS (Apple Silicon, Intel), Linux (Docker)","softwareVersion":"2.4.0","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"inLanguage":"en","description":"Open-source (GNU GPL v3) local media manager built for ACG collectors. Organize anime, manga, artwork, audio works, ebooks, and local or Steam games across PCs, drives, and NAS while keeping files in place—also adaptable for fan archives and creator asset libraries.","downloadUrl":"https://github.com/anobaka/Bakabase/releases/latest","codeRepository":"https://github.com/anobaka/Bakabase","featureList":["Index anime, manga, artwork, audio works, ebooks, and games by title, season, volume, or file while keeping originals in place","Custom properties, creator Data Cards, and nested AND/OR filters","Metadata enrichment from Bangumi, TMDB, and DLsite","Health score checks, collection gap memos, and anime season folder previews","Local multi-version game management and synced Steam library backlog","Footage, photo, SFX, BPM/mood music, and previewable project pack organization","Multi-drive and NAS Docker unified search with local path-mapped playback"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Bakabase and who is it built for?","acceptedAnswer":{"@type":"Answer","text":"Bakabase is an open-source (GNU GPL v3) local media manager built primarily for ACG collectors to organize anime, manga, artwork, audio works, ebooks, and local or Steam games across PCs, drives, and NAS. Fan communities can also organize fancams, stages, and photo sets with custom properties, while creators can manage footage, photos, SFX, music, and project template packs."}},{"@type":"Question","name":"Can Bakabase manage anime, manga, audio works, ebooks, and games together?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can choose a different indexing granularity per folder—by season for anime, by volume for manga, by album for audio, by book or chapter for ebooks, or by title folder for games—and search across all of them using shared properties."}},{"@type":"Question","name":"Does Bakabase support local games and Steam library sync?","acceptedAnswer":{"@type":"Answer","text":"Yes. Local games can be indexed per title or version with regex rules to target the game launcher instead of uninstallers. With your Steam API Key and 64-bit Steam ID, Bakabase syncs your Steam library, playtime, install status, and developers so local and Steam games share one backlog. Note: synced entries may include free games you played (not a purchase receipt), headless Docker cannot inspect another PC’s Steam folder, and mod management is not included."}},{"@type":"Question","name":"Will Bakabase copy or move my original media files?","acceptedAnswer":{"@type":"Answer","text":"No. Indexing, assigning items to multiple libraries or collections, and cross-device search all keep original files in place. Files are only renamed or moved when you explicitly preview and confirm an organization, rename, or acquisition delivery task."}},{"@type":"Question","name":"Do I need a NAS to use Bakabase?","acceptedAnswer":{"@type":"Answer","text":"No. The Windows and macOS all-in-one desktop app runs its own local server and can also index mounted NAS shares directly. Docker on a NAS or always-on server is only needed when you want access while your desktop PC is turned off."}},{"@type":"Question","name":"How do fan archives and content creators use Bakabase?","acceptedAnswer":{"@type":"Answer","text":"Fans organize fancams, stages, and photo sets in place using custom member, event, type, and version fields. Creators index video clips, photos, SFX, music (BPM/mood), and project template packs—setting rules so clicking a template folder plays Preview.mp4—and reuse assets via collections. Note: automatic facial/visual recognition and NLE timeline sync are not built in, and rating JPEGs does not modify RAW/XMP files."}},{"@type":"Question","name":"Is Bakabase completely offline, and what data does the website collect?","acceptedAnswer":{"@type":"Answer","text":"Bakabase runs locally or self-hosted without forcing cloud uploads of your media, though metadata enhancers, downloads, Steam sync, and component installs use the network, and AI data flow depends on your configured model. Website analytics use PostHog (EU), stay off by default (opt-in only), and never record sessions or full URLs."}},{"@type":"Question","name":"What is the difference between 2.4 Stable and 2.5 Beta?","acceptedAnswer":{"@type":"Answer","text":"2.4.0 Stable includes flexible indexing, metadata enhancers, nested filters, health checks, duplicate comparison, download/acquisition flows, anime season organization, local & Steam game management, and multi-device NAS playback. 2.5.0-beta adds detail layout presets and responsive mobile view, colored search tabs, redesigned playlists, 4-scope source priorities, batch rule copy, a bilingual MCP Server, and optional instance password lock."}}]}]}</script>
     <script defer src="../assets/release-schema.js"></script>
-    <script defer src="../assets/analytics.js?v=6"></script>
-    <script defer src="../assets/site.js?v=6"></script>
+    <script defer src="../assets/analytics.js?v=7"></script>
+    <script defer src="../assets/site.js?v=7"></script>
   </head>
   <body data-page="home" data-root="../" data-prerendered="true">
     <header id="header"><div class="wrap bar"><a class="brand" href="../en/" aria-label="Bakabase">
@@ -46,7 +45,7 @@
       <a href="../en/#features">Features</a>
       <a href="../en/#audiences" >Use cases</a>
       <a href="../en/changelog/" >Changelog</a>
-      <a href="../docs/#/en/" target="_blank" rel="noopener noreferrer">Docs<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <a href="../en/guide/" >Guides</a>
     </nav>
     <div class="tools">
       <button data-theme-toggle aria-label="Switch to day" hidden><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" fill-rule="evenodd"><path d="M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM2 2h2v1h1v2H3V4H2zM16 2h2v2h-1v1h-2V3h1zM2 16h1v-1h2v2H4v1H2zM15 15h2v1h1v2h-2v-1h-1zM7 5h6v2h2v6h-2v2H7v-2H5V7h2zm1 2v1H7v4h1v1h4v-1h1V8h-1V7z"/></svg></button>
@@ -162,6 +161,10 @@
      </div>
    </section>
 
+   <div class="wrap handbook-entry">
+     <a class="text-link" href="../en/guide/walkthrough/#library">Walk through your first import <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+     <a class="text-link" href="../en/best-practices/">Explore best practices <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+   </div>
    <section id="audiences" class="wrap audiences">
      <div class="section-head">
        <h2>Who uses Bakabase</h2>
@@ -277,9 +280,11 @@
      <a href="../en/use-cases/creator-assets/">Creators</a>
      <a href="../en/use-cases/fan-archive/">Fans</a>
      <a href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer">GitHub (GPL v3)</a>
-     <a href="../docs/#/en/" target="_blank" rel="noopener noreferrer">Docs</a>
+     <a href="../en/guide/">Guides</a>
+     <a href="../en/best-practices/">Best practices</a>
+     <a href="../docs/#/en/" target="_blank" rel="noopener noreferrer">Legacy manual</a>
      <a href="https://github.com/anobaka/Bakabase/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
    </div><a class="top" href="#header" aria-label="Back to top"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></div></footer>
-    <dialog aria-labelledby="dialog-title"></dialog>
+    <dialog id="site-dialog" aria-labelledby="dialog-title"></dialog>
   </body>
 </html>

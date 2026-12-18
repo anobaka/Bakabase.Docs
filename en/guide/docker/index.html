@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Mount your folders, complete setup and choose who can connect." />
+    <title>Install on Docker or a NAS · Bakabase</title>
+    <link rel="canonical" href="https://www.bakabase.com/en/guide/docker/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/docker/" />
+    <link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/docker/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/docker/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bakabase" />
+    <meta property="og:title" content="Install on Docker or a NAS · Bakabase" />
+    <meta property="og:description" content="Mount your folders, complete setup and choose who can connect." />
+    <meta property="og:url" content="https://www.bakabase.com/en/guide/docker/" />
+    <meta property="og:image" content="https://www.bakabase.com/assets/night.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Install on Docker or a NAS · Bakabase" />
+    <meta name="twitter:description" content="Mount your folders, complete setup and choose who can connect." />
+    <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
+    <script>
+      try {
+        const theme = new URLSearchParams(location.search).get("theme");
+        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
+        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
+    <link rel="icon" href="../../../assets/stack.svg?v=6" />
+    <link rel="stylesheet" href="../../../assets/site.css?v=7" />
+    <link rel="stylesheet" href="../../../assets/guide.css?v=7" />
+    <link rel="stylesheet" href="../../../assets/analytics.css?v=7" />
+    <link rel="stylesheet" href="../../../assets/handbook.css?v=7" />
+    <script defer src="../../../assets/handbook.js?v=7"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Install on Docker or a NAS","description":"Mount your folders, complete setup and choose who can connect.","inLanguage":"en","url":"https://www.bakabase.com/en/guide/docker/"}</script>
+    <script defer src="../../../assets/release-schema.js"></script>
+    <script defer src="../../../assets/analytics.js?v=7"></script>
+    <script defer src="../../../assets/site.js?v=7"></script>
+  </head>
+  <body data-page="handbook" data-root="../../../" data-prerendered="true">
+    <header id="header"><div class="wrap bar"><a class="brand" href="../../../en/" aria-label="Bakabase">
+    <img class="wordmark night" src="../../../assets/wordmark.svg?v=6" width="180" height="30" alt="Bakabase">
+    <img class="wordmark day" src="../../../assets/wordmark-light.svg?v=6" width="180" height="30" alt="Bakabase">
+  </a>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="../../../en/" >Home</a>
+      <a href="../../../en/#features">Features</a>
+      <a href="../../../en/#audiences" >Use cases</a>
+      <a href="../../../en/changelog/" >Changelog</a>
+      <a href="../../../en/guide/" aria-current="page">Guides</a>
+    </nav>
+    <div class="tools">
+      <button data-theme-toggle aria-label="Switch to day" hidden><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" fill-rule="evenodd"><path d="M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM2 2h2v1h1v2H3V4H2zM16 2h2v2h-1v1h-2V3h1zM2 16h1v-1h2v2H4v1H2zM15 15h2v1h1v2h-2v-1h-1zM7 5h6v2h2v6h-2v2H7v-2H5V7h2zm1 2v1H7v4h1v1h4v-1h1V8h-1V7z"/></svg></button>
+      <a data-locale aria-label="切换到中文" href="../../../guide/docker/"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z"/></svg>中文</a>
+      <a class="gh" aria-label="GitHub" href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.56v-2c-3.25.7-3.94-1.35-3.94-1.35-.54-1.36-1.31-1.72-1.31-1.72-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.05 1.8 2.74 1.28 3.42.98.11-.76.41-1.28.74-1.57-2.6-.3-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.2-3.15-.11-.29-.51-1.48.12-3.11 0 0 .99-.32 3.22 1.2a11 11 0 0 1 5.85 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.63.24 2.82.12 3.11.75.82 1.2 1.87 1.2 3.15 0 4.5-2.74 5.49-5.35 5.78.42.36.8 1.08.8 2.17v3.02c0 .31.22.68.81.56A11.7 11.7 0 0 0 12 .6Z"/></svg></a>
+      <button data-download class="nav-download" aria-label="Get the app"><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="15" height="15" fill="currentColor" fill-rule="evenodd"><path d="M9 1h2v10h2V9h2V7h2v4h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3V7h2v2h2v2h2zM1 15h2v3h14v-3h2v5H1z"/></svg><span>Get the app</span></button>
+      <button class="mobile" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div></div></header>
+    <main><div class="kb-bar"><div class="kb-width">
+    <nav aria-label="Guide sections"><a href="../../../en/guide/" aria-current="page">Guides</a><a href="../../../en/guide/walkthrough/" >Interactive guides</a><a href="../../../en/best-practices/" >Best practices</a></nav>
+    <button class="kb-search" data-kb-open hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg><span>Search guides</span><kbd>/</kbd></button>
+  </div></div><div class="kb-width kb-reading">
+      <aside class="kb-sidebar" id="topics">
+      <details open data-kb-contents><summary>Guides</summary>
+      <nav aria-label="Topics"><a href="../../../en/guide/deployment/" >Desktop app or server?</a><a href="../../../en/guide/setup/" >First-time setup and data import</a><a href="../../../en/guide/docker/" aria-current="page">Install on Docker or a NAS</a><a href="../../../en/guide/nas-playback/" >Play original NAS files on your computer</a><a href="../../../en/guide/upgrade/" >Updates, backups and custom feeds</a><a href="../../../en/guide/workflow/" >Rename movies and subtitles together</a><a href="../../../en/guide/metadata/" >Choose which metadata to display</a></nav></details></aside>
+      <article class="kb-article">
+        <div class="kb-crumb"><a href="../../../en/guide/">Guides</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>How-to</div>
+        <h1>Install on Docker or a NAS</h1>
+        <p class="kb-deck">Mount your folders, complete setup and choose who can connect.</p>
+        <nav class="kb-onpage" aria-label="On this page"><a href="#folders">Prepare two directories</a><a href="#compose">Start the container</a><a href="#access">Finish setup locally</a><a href="#lan">Connect other devices</a></nav>
+        <div class="kb-prose"><p>This Docker Compose example installs the server and web interface using the explicit <code>2.4.0</code> tag. For another release, choose a published tag that supports your host architecture on <a href="https://hub.docker.com/r/anobaka/bakabase/tags">Docker Hub</a>.</p>
+      <h2 id="folders">Prepare two directories</h2>
+      <ul><li>Create a dedicated host folder for application data, shown as <code>/srv/bakabase/data</code>. The container needs read and write access.</li><li>Open a known movie on the Docker host. The example uses <code>/volume1/Media</code> on a NAS. For a separate Docker server, mount the share there using SMB or NFS and use its mount point, such as <code>/mnt/nas/media</code>.</li></ul>
+      <h2 id="compose">Start the container</h2>
+      <p>Save this as <code>compose.yaml</code> in a new project directory. Replace both <code>source</code> entries with absolute paths on the host. Read-only media access is sufficient for scanning and playback.</p>
+      <pre><code>name: bakabase
+services:
+  server:
+    image: anobaka/bakabase:2.4.0
+    restart: unless-stopped
+    stop_grace_period: 60s
+    ports:
+      - "127.0.0.1:34567:34567"
+    environment:
+      API_LISTENING_PORTS: "34567"
+      BAKABASE_DATA_DIR: /data
+    volumes:
+      - type: bind
+        source: /srv/bakabase/data
+        target: /data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /volume1/Media
+        target: /media
+        read_only: true
+        bind:
+          create_host_path: false</code></pre>
+      <p>Run these commands in the same directory. For an existing deployment, follow the <a href="../../../en/guide/upgrade/">upgrade steps</a> to retain your mounts.</p>
+      <pre><code>docker compose pull
+docker compose up -d
+docker compose logs -f server</code></pre>
+      <h2 id="access">Finish setup locally</h2>
+      <ol><li>Only the host can connect initially. On a headless NAS with SSH enabled, run <code>ssh -L 34567:127.0.0.1:34567 user@nas</code> on your computer. Substitute your username and host. Keep the terminal open.</li>
+      <li>Open the full link after <code>Server setup:</code> in the logs. If necessary, replace the host and port with <code>127.0.0.1:34567</code>. Keep the credential after <code>#</code> intact and private. Follow <a href="../../../en/guide/setup/">first-time setup</a>.</li>
+      <li>Open <code>http://127.0.0.1:34567</code> and choose <code>/media/Movies</code> in the library. On the host, run <code>docker compose exec server ls /media/Movies</code> and check the same movie appears in both places.</li></ol>
+      <h2 id="lan">Connect other devices</h2>
+      <p>With unrestricted access, anyone who can reach the port can manage the library. First select <strong>Allow paired devices only</strong> under <strong>Multi-device → Devices → Management → Who may manage this device</strong>. Then replace <code>127.0.0.1</code> on the port line with the host’s LAN IP, restrict firewall access and recreate the container. Avoid forwarding the default port to the public internet.</p>
+      <pre><code>docker compose up -d --force-recreate</code></pre>
+      <p>Find the first pairing code in the startup logs. Then <a href="../../../en/guide/nas-playback/">add the server on your playback PC</a>.</p>
+      <details><summary>Why is a folder missing or read-only?</summary><p>Check the host share, container mount and filesystem permissions. Moving files requires write access to the relevant folders. Consider a separate writable <code>/downloads</code> mount. Recreate the container after mount changes. <a href="https://github.com/anobaka/Bakabase/blob/main/docs/docker-installation.en.md">More mount and source-build examples</a></p></details></div>
+
+        <nav class="kb-siblings" aria-label="More articles"><a href="../../../en/guide/setup/"><small>Previous</small><b>First-time setup and data import</b></a><a href="../../../en/guide/nas-playback/"><small>Next</small><b>Play original NAS files on your computer</b></a></nav>
+      </article>
+    </div><dialog class="kb-find" aria-labelledby="kb-find-title" data-kb-find>
+    <form method="dialog"><label for="kb-query" id="kb-find-title">Search guides and best practices</label>
+    <button aria-label="Close"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+    <div class="kb-query"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg><input type="search" id="kb-query" maxlength="100" autocomplete="off" placeholder="Try seasons, NAS or subtitles"></div>
+    <p role="status" data-kb-count></p><div data-kb-results></div>
+  </dialog></main>
+    <footer><div class="wrap footer"><a class="brand" href="../../../en/" aria-label="Bakabase">
+    <img class="wordmark night" src="../../../assets/wordmark.svg?v=6" width="180" height="30" alt="Bakabase">
+    <img class="wordmark day" src="../../../assets/wordmark-light.svg?v=6" width="180" height="30" alt="Bakabase">
+  </a>
+   <div>
+     <a href="../../../en/use-cases/acg/">ACG</a>
+     <a href="../../../en/use-cases/creator-assets/">Creators</a>
+     <a href="../../../en/use-cases/fan-archive/">Fans</a>
+     <a href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer">GitHub (GPL v3)</a>
+     <a href="../../../en/guide/">Guides</a>
+     <a href="../../../en/best-practices/">Best practices</a>
+     <a href="../../../docs/#/en/" target="_blank" rel="noopener noreferrer">Legacy manual</a>
+     <a href="https://github.com/anobaka/Bakabase/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
+   </div><a class="top" href="#header" aria-label="Back to top"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></div></footer>
+    <dialog id="site-dialog" aria-labelledby="dialog-title"></dialog>
+  </body>
+</html>

@@ -26,15 +26,14 @@
         if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
       } catch {}
     </script>
-    
     <link rel="icon" href="../../assets/stack.svg?v=6" />
-    <link rel="stylesheet" href="../../assets/site.css?v=6" />
-    <link rel="stylesheet" href="../../assets/guide.css?v=6" />
-    <link rel="stylesheet" href="../../assets/analytics.css?v=6" />
+    <link rel="stylesheet" href="../../assets/site.css?v=7" />
+    <link rel="stylesheet" href="../../assets/guide.css?v=7" />
+    <link rel="stylesheet" href="../../assets/analytics.css?v=7" />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"ACG 本地媒体库整理方案 · 动画、漫画、图集、音声、轻小说与游戏 · Bakabase","description":"用开源本地媒体管理工具 Bakabase 统一管理电脑与 NAS 上的动画、漫画、图集、音声、轻小说与本地/Steam 游戏：支持 Bangumi/TMDB/DLsite 补全、作者与声优跨库检索、健康度排查与动画分季预览。","url":"https://www.bakabase.com/use-cases/acg/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Bakabase","url":"https://www.bakabase.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"如何跨漫画、画集和广播剧找同一位作者或声优？","acceptedAnswer":{"@type":"Answer","text":"在不同媒体库复用同一个自定义属性（如「作者」或「声优」），通过目录层级或正则（如 `^\\[([^\\]]+)\\]`）提取属性值，再在「数据管理 → 数据卡片」中以该属性创建卡片类型，点击卡片搜索按钮即可跨库找出全部作品。"}},{"@type":"Question","name":"动画文件夹整理会不会乱改我的原文件名？","acceptedAnswer":{"@type":"Answer","text":"不会。动画资源文件夹命名工具只调整按季或剧场版归组的目录位置，组内视频、字幕和特典文件保留原文件名，且默认不勾选任何分组，需人工核对预览后再应用。"}}]}]}</script>
     <script defer src="../../assets/release-schema.js"></script>
-    <script defer src="../../assets/analytics.js?v=6"></script>
-    <script defer src="../../assets/site.js?v=6"></script>
+    <script defer src="../../assets/analytics.js?v=7"></script>
+    <script defer src="../../assets/site.js?v=7"></script>
   </head>
   <body data-page="use-case" data-root="../../" data-prerendered="true" data-slug="acg">
     <header id="header"><div class="wrap bar"><a class="brand" href="../../" aria-label="Bakabase">
@@ -46,7 +45,7 @@
       <a href="../../#features">功能一览</a>
       <a href="../../#audiences" aria-current="page">使用场景</a>
       <a href="../../changelog/" >更新日志</a>
-      <a href="../../docs/#/cn/" target="_blank" rel="noopener noreferrer">使用文档<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <a href="../../guide/" >使用指南</a>
     </nav>
     <div class="tools">
       <button data-theme-toggle aria-label="切换到白天" hidden><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" fill-rule="evenodd"><path d="M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM2 2h2v1h1v2H3V4H2zM16 2h2v2h-1v1h-2V3h1zM2 16h1v-1h2v2H4v1H2zM15 15h2v1h1v2h-2v-1h-1zM7 5h6v2h2v6h-2v2H7v-2H5V7h2zm1 2v1H7v4h1v1h4v-1h1V8h-1V7z"/></svg></button>
@@ -87,7 +86,7 @@
     </div>
     <div class="actions">
       <button class="primary" data-download><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor" fill-rule="evenodd"><path d="M9 1h2v10h2V9h2V7h2v4h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3V7h2v2h2v2h2zM1 15h2v3h14v-3h2v5H1z"/></svg>下载 Bakabase</button>
-      <a class="secondary" data-download-option="best_practices" href="https://github.com/anobaka/Bakabase/blob/main/docs/best-practices.md" target="_blank" rel="noopener noreferrer">阅读最佳实践<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <a class="secondary" data-download-option="best_practices" href="../../best-practices/">阅读最佳实践<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
     </div>
   </section>
   </article></main>
@@ -100,9 +99,11 @@
      <a href="../../use-cases/creator-assets/">自媒体素材</a>
      <a href="../../use-cases/fan-archive/">粉丝圈归档</a>
      <a href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer">GitHub (GPL v3)</a>
-     <a href="../../docs/#/cn/" target="_blank" rel="noopener noreferrer">使用文档</a>
+     <a href="../../guide/">使用指南</a>
+     <a href="../../best-practices/">最佳实践</a>
+     <a href="../../docs/#/cn/" target="_blank" rel="noopener noreferrer">旧版手册</a>
      <a href="https://github.com/anobaka/Bakabase/issues" target="_blank" rel="noopener noreferrer">反馈问题</a>
    </div><a class="top" href="#header" aria-label="回到顶部"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></div></footer>
-    <dialog aria-labelledby="dialog-title"></dialog>
+    <dialog id="site-dialog" aria-labelledby="dialog-title"></dialog>
   </body>
 </html>

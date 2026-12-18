@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="先决定哪台设备负责建库，再决定从哪里播放。" />
+    <title>选桌面版还是服务器？ · Bakabase</title>
+    <link rel="canonical" href="https://www.bakabase.com/guide/deployment/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/deployment/" />
+    <link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/deployment/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/deployment/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bakabase" />
+    <meta property="og:title" content="选桌面版还是服务器？ · Bakabase" />
+    <meta property="og:description" content="先决定哪台设备负责建库，再决定从哪里播放。" />
+    <meta property="og:url" content="https://www.bakabase.com/guide/deployment/" />
+    <meta property="og:image" content="https://www.bakabase.com/assets/night.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="选桌面版还是服务器？ · Bakabase" />
+    <meta name="twitter:description" content="先决定哪台设备负责建库，再决定从哪里播放。" />
+    <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
+    <script>
+      try {
+        const theme = new URLSearchParams(location.search).get("theme");
+        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
+        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
+    <link rel="icon" href="../../assets/stack.svg?v=6" />
+    <link rel="stylesheet" href="../../assets/site.css?v=7" />
+    <link rel="stylesheet" href="../../assets/guide.css?v=7" />
+    <link rel="stylesheet" href="../../assets/analytics.css?v=7" />
+    <link rel="stylesheet" href="../../assets/handbook.css?v=7" />
+    <script defer src="../../assets/handbook.js?v=7"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"选桌面版还是服务器？","description":"先决定哪台设备负责建库，再决定从哪里播放。","inLanguage":"zh-CN","url":"https://www.bakabase.com/guide/deployment/"}</script>
+    <script defer src="../../assets/release-schema.js"></script>
+    <script defer src="../../assets/analytics.js?v=7"></script>
+    <script defer src="../../assets/site.js?v=7"></script>
+  </head>
+  <body data-page="handbook" data-root="../../" data-prerendered="true">
+    <header id="header"><div class="wrap bar"><a class="brand" href="../../" aria-label="Bakabase">
+    <img class="wordmark night" src="../../assets/wordmark.svg?v=6" width="180" height="30" alt="Bakabase">
+    <img class="wordmark day" src="../../assets/wordmark-light.svg?v=6" width="180" height="30" alt="Bakabase">
+  </a>
+    <nav id="nav" aria-label="网站导航">
+      <a href="../../" >首页</a>
+      <a href="../../#features">功能一览</a>
+      <a href="../../#audiences" >使用场景</a>
+      <a href="../../changelog/" >更新日志</a>
+      <a href="../../guide/" aria-current="page">使用指南</a>
+    </nav>
+    <div class="tools">
+      <button data-theme-toggle aria-label="切换到白天" hidden><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" fill-rule="evenodd"><path d="M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM2 2h2v1h1v2H3V4H2zM16 2h2v2h-1v1h-2V3h1zM2 16h1v-1h2v2H4v1H2zM15 15h2v1h1v2h-2v-1h-1zM7 5h6v2h2v6h-2v2H7v-2H5V7h2zm1 2v1H7v4h1v1h4v-1h1V8h-1V7z"/></svg></button>
+      <a data-locale aria-label="Switch to English" href="../../en/guide/deployment/"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z"/></svg>EN</a>
+      <a class="gh" aria-label="GitHub" href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.56v-2c-3.25.7-3.94-1.35-3.94-1.35-.54-1.36-1.31-1.72-1.31-1.72-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.05 1.8 2.74 1.28 3.42.98.11-.76.41-1.28.74-1.57-2.6-.3-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.2-3.15-.11-.29-.51-1.48.12-3.11 0 0 .99-.32 3.22 1.2a11 11 0 0 1 5.85 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.63.24 2.82.12 3.11.75.82 1.2 1.87 1.2 3.15 0 4.5-2.74 5.49-5.35 5.78.42.36.8 1.08.8 2.17v3.02c0 .31.22.68.81.56A11.7 11.7 0 0 0 12 .6Z"/></svg></a>
+      <button data-download class="nav-download" aria-label="下载"><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="15" height="15" fill="currentColor" fill-rule="evenodd"><path d="M9 1h2v10h2V9h2V7h2v4h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3V7h2v2h2v2h2zM1 15h2v3h14v-3h2v5H1z"/></svg><span>下载</span></button>
+      <button class="mobile" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div></div></header>
+    <main><div class="kb-bar"><div class="kb-width">
+    <nav aria-label="指南栏目"><a href="../../guide/" aria-current="page">使用指南</a><a href="../../guide/walkthrough/" >互动图解</a><a href="../../best-practices/" >最佳实践</a></nav>
+    <button class="kb-search" data-kb-open hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg><span>搜索指南</span><kbd>/</kbd></button>
+  </div></div><div class="kb-width kb-reading">
+      <aside class="kb-sidebar" id="topics">
+      <details open data-kb-contents><summary>使用指南</summary>
+      <nav aria-label="文章目录"><a href="../../guide/deployment/" aria-current="page">选桌面版还是服务器？</a><a href="../../guide/setup/" >首次设置与导入已有数据</a><a href="../../guide/docker/" >在 Docker 或 NAS 上安装</a><a href="../../guide/nas-playback/" >在电脑上播放 NAS 原文件</a><a href="../../guide/upgrade/" >更新、备份与自建更新源</a><a href="../../guide/workflow/" >用工作流整理电影和字幕</a><a href="../../guide/metadata/" >决定属性采用哪个来源</a></nav></details></aside>
+      <article class="kb-article">
+        <div class="kb-crumb"><a href="../../guide/">使用指南</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>操作说明</div>
+        <h1>选桌面版还是服务器？</h1>
+        <p class="kb-deck">先决定哪台设备负责建库，再决定从哪里播放。</p>
+        <nav class="kb-onpage" aria-label="本文内容"><a href="#choose">按使用方式选择</a><a href="#desktop">在电脑上开始</a><a href="#server">在多台设备使用</a></nav>
+        <div class="kb-prose"><p>影片存在 NAS 上，也可以只装桌面版。先问自己一个问题：电脑关机后，其他设备还需要打开这个库吗？</p>
+      <h2 id="choose">按使用方式选择</h2>
+      <div class="kb-table" role="region" aria-label="对照表" tabindex="0"><table><thead><tr><th>使用方式</th><th>在哪里运行</th><th>收录哪个目录</th></tr></thead><tbody>
+      <tr><td>主要在同一台电脑整理和观看</td><td>电脑上的桌面一体版，自带服务端</td><td>本机磁盘或已经连上的共享目录</td></tr>
+      <tr><td>电脑关机后，家里仍要访问</td><td>支持 Docker 的 NAS</td><td>容器中的 <code>/media/Movies</code></td></tr>
+      <tr><td>NAS 只存文件，另有常开服务器</td><td>服务器上的 Docker</td><td>服务器先挂载 NAS，再将挂载点交给容器</td></tr>
+      </tbody></table></div>
+      <h2 id="desktop">在电脑上开始</h2>
+      <ol><li>从<a href="https://github.com/anobaka/Bakabase/releases/latest">正式版发布页</a>展开 Assets。Windows x64 选 Setup.exe，免安装 ZIP 需要手动更新。Mac 在「关于本机」查看芯片，Apple 芯片选 <code>osx-arm64</code>，Intel 选 <code>osx-x64</code> 的安装包。</li>
+      <li>在文件管理器里打开一部影片。如果需要登录共享，先完成登录。然后启动 Bakabase，按<a href="../../guide/setup/">首次设置</a>创建或导入库。</li>
+      <li>在「媒体库 → 概览」添加本地资源，先用<a href="../../best-practices/movies/">两部电影试收录</a>。能找到影片并播放后，再添加其他目录。</li></ol>
+      <figure><img src="../../imgs/v25/library-overview-1778-cn.png" alt="媒体库概览列出各库的资源数，并可继续添加本地资源。" loading="lazy"><figcaption>媒体库概览列出各库的资源数，并可继续添加本地资源。</figcaption></figure>
+      <h2 id="server">在多台设备使用</h2>
+      <p>按<a href="../../guide/docker/">Docker 安装步骤</a>部署常开的服务。浏览器访问运行服务的主机即可。如果需要本机播放器直接打开原文件，再看<a href="../../guide/nas-playback/">共享目录和播放设置</a>。</p>
+      <details><summary>每台电脑都需要重新扫描吗？</summary><p>想看同一个库时，访问同一个服务，或在桌面端管理该服务。每台电脑各自收录同一个共享目录，会得到各自的库。多台实例不要共用一个可写的应用数据目录。</p></details></div>
+
+        <nav class="kb-siblings" aria-label="相邻文章"><span></span><a href="../../guide/setup/"><small>下一篇</small><b>首次设置与导入已有数据</b></a></nav>
+      </article>
+    </div><dialog class="kb-find" aria-labelledby="kb-find-title" data-kb-find>
+    <form method="dialog"><label for="kb-query" id="kb-find-title">搜索使用指南与最佳实践</label>
+    <button aria-label="关闭"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+    <div class="kb-query"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg><input type="search" id="kb-query" maxlength="100" autocomplete="off" placeholder="例如  动画分季、NAS、缺字幕"></div>
+    <p role="status" data-kb-count></p><div data-kb-results></div>
+  </dialog></main>
+    <footer><div class="wrap footer"><a class="brand" href="../../" aria-label="Bakabase">
+    <img class="wordmark night" src="../../assets/wordmark.svg?v=6" width="180" height="30" alt="Bakabase">
+    <img class="wordmark day" src="../../assets/wordmark-light.svg?v=6" width="180" height="30" alt="Bakabase">
+  </a>
+   <div>
+     <a href="../../use-cases/acg/">ACG 方案</a>
+     <a href="../../use-cases/creator-assets/">自媒体素材</a>
+     <a href="../../use-cases/fan-archive/">粉丝圈归档</a>
+     <a href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer">GitHub (GPL v3)</a>
+     <a href="../../guide/">使用指南</a>
+     <a href="../../best-practices/">最佳实践</a>
+     <a href="../../docs/#/cn/" target="_blank" rel="noopener noreferrer">旧版手册</a>
+     <a href="https://github.com/anobaka/Bakabase/issues" target="_blank" rel="noopener noreferrer">反馈问题</a>
+   </div><a class="top" href="#header" aria-label="回到顶部"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></div></footer>
+    <dialog id="site-dialog" aria-labelledby="dialog-title"></dialog>
+  </body>
+</html>

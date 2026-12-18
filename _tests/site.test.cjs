@@ -131,7 +131,7 @@ test("all static entry points load site assets cleanly with valid canonicals and
     checkFile(lang + "/_sidebar.md");
   }
 
-  // robots.txt & sitemap.xml cover all 14 canonical URLs
+  // robots.txt & sitemap.xml cover every canonical URL
   const robots = read("robots.txt");
   assert.match(robots, /Sitemap: https:\/\/www\.bakabase\.com\/sitemap\.xml/);
   const sitemap = read("sitemap.xml");
@@ -341,16 +341,13 @@ test("desktop downloads use the stable version and platform in the CDN archive p
 });
 
 test("download dialog links locale-appropriate Docker guide and first-library guide", async () => {
-  for (const [lang, dockerFile] of [
-    ["cn", "docker-installation.md"],
-    ["en", "docker-installation.en.md"],
-  ]) {
+  for (const lang of ["cn","en"]) {
     const { context, get } = await render("home", lang);
     const dialog = get("dialog");
     dialog.showModal = () => {};
     context.downloads();
-    assert.ok(dialog.innerHTML.includes("/docs/" + dockerFile), lang);
-    assert.ok(dialog.innerHTML.includes("best-practices"), lang);
+    assert.ok(dialog.innerHTML.includes((lang === "en" ? "/en" : "") + "/guide/docker/"), lang);
+    assert.ok(dialog.innerHTML.includes("/best-practices/movies/"), lang);
   }
 });
 

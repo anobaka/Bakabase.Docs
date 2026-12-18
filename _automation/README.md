@@ -96,3 +96,35 @@ when the public commit, version series, channel and illustrated issue set
 match. Rebuild after editorial corrections without replacing installation
 packages. Deploy updated tooling separately when the assembler or schema
 changes.
+
+## Maintaining the bilingual guides
+
+Edit the paired Chinese and English article data in `_automation/handbook/`.
+The shared renderer writes the directories, articles, search indexes, HTML
+metadata, alternate languages and sitemap. Keep each public slug stable.
+Generated HTML is checked in so a local static server can preview the site
+without fetching the release list. The Pages build renders the guides again
+with the current release snapshot.
+
+- `manual.cjs` contains installation and configuration guides.
+- `practices.cjs` contains the collection examples. Keep the chapter links in
+  both application `docs/best-practices*.md` indexes aligned with these URLs.
+- `walkthrough.cjs` defines the annotated screens. Pair each screenshot with
+  the corresponding controls and check the labels at mobile widths.
+- `exercises.cjs` holds the selectable examples. Check each outcome against
+  the paired article and illustration before changing it.
+- Body fragments are trusted editorial HTML. Use `{{root}}` for static assets
+  and `{{lang}}` for localized page links. Do not embed user-provided HTML,
+  inline scripts, credentials, local paths or third-party tracking code.
+  Use the same heading IDs in both languages to preserve fragment links.
+
+Run the renderer and tests from the root, then check dark and light themes,
+language switching, search, overlays and a narrow viewport over HTTP.
+
+```sh
+node _automation/render-site.cjs
+node --test _tests/*.test.cjs
+```
+
+Publish the site before merging README links to newly added website paths.
+The legacy Docsify routes are retained for existing bookmarks.

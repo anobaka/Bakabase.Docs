@@ -2,7 +2,7 @@
 (() => {
   const PROJECT_TOKEN = "phc_kEyQ3fY8XMYHWGH7EJwJhNiGAE6bzjreooRsk4VW3qDG";
   const page = document.body.dataset.page;
-  const allowedPages = ["home", "changelog", "docs", "use-case", "compare"];
+  const allowedPages = ["home", "changelog", "docs", "use-case", "compare", "handbook"];
   const allowedSlugs = ["acg", "creator-assets", "fan-archive", "jellyfin-emby", "eagle-billfish"];
   const pageSlug = allowedSlugs.includes(document.body.dataset.slug) ? document.body.dataset.slug : undefined;
   if (

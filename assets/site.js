@@ -1,10 +1,9 @@
 const $ = (selector) => document.querySelector(selector);
 const pageType = document.body.dataset.page || "home";
 const logPage = pageType === "changelog";
-const topicPage = pageType === "use-case" || pageType === "compare";
+const topicPage = ["use-case", "compare", "handbook"].includes(pageType);
 const prerendered = document.body.dataset.prerendered === "true";
 const home = document.body.dataset.root || (logPage ? "../" : "./");
-const docs = home + "docs/";
 const assets = home + "assets/";
 const images = home + "imgs/";
 const repo = "https://github.com/anobaka/Bakabase";
@@ -28,10 +27,11 @@ const archive = prerendered
   ? (en ? home + "en/changelog/" : home + "changelog/") + entry
   : home + "changelog/" + entry + language;
 const index = prerendered ? (en ? home + "en/" : home) + entry : home + entry + language;
+const guideRoot = home + (en ? "en/" : "");
 const manual =
   location.protocol === "file:"
     ? "https://github.com/anobaka/Bakabase.Docs/tree/main/" + locale
-    : docs + "#/" + locale + "/";
+    : guideRoot + "guide/";
 const dateOf = (release) =>
   new Date(release.date + "T12:00:00Z").toLocaleDateString(en ? "en-US" : "zh-CN", {
     month: "long",
@@ -577,7 +577,7 @@ function renderArticle() {
 }
 
 function openDialog(title, body, kind = "") {
-  const box = $("dialog");
+  const box = prerendered ? $("#site-dialog") : $("dialog");
   box.className = kind;
   box.innerHTML = `<div class="dialog-head"><h2 id="dialog-title"></h2>
     <button data-close aria-label="${tr("关闭", "Close")}">${icon("close", 22)}</button></div>${body}`;
@@ -599,7 +599,6 @@ function downloads() {
     return;
   }
   const { version } = stable;
-  const releaseURL = repo + "/releases/tag/v" + version;
   // The CDN routes these versioned archives to the matching GitHub asset outside mainland China.
   const archiveFile = (platform, file) =>
     `https://cdn-public.anobaka.com/app/bakabase/archives/${version}/${platform}/Bakabase-${version}-${platform}-${file}`;
@@ -624,17 +623,17 @@ function downloads() {
       "docker",
       "Docker / NAS",
       tr("安装指南", "Setup guide"),
-      repo + "/blob/main/docs/" + tr("docker-installation.md", "docker-installation.en.md"),
+      guideRoot + "guide/docker/",
       "docker_guide",
     ],
   ];
-  const firstGuide = repo + "/blob/main/docs/" + tr("best-practices.md#先试两部电影", "best-practices.en.md");
+  const firstGuide = guideRoot + "best-practices/movies/";
   openDialog(
     tr("下载 Bakabase", "Download Bakabase"),
     `<p>${channelOf(stable)} · ${stable.version} · ${tr("开源 GNU GPL v3 · 移动端入口见发行说明", "Open Source GPL v3 · Mobile links in release notes")}</p>
   <div class="downloads">${platforms.map(([key, name, type, url, option]) => `<a data-download-option="${option}" href="${url}" ${external}>${icon(key, 20)}<span>${name}</span><small>${type}</small>${icon(key === "docker" ? "jump" : "download", 17)}</a>`).join("")}</div>
   <div class="dialog-foot"><a data-download-option="first_library_guide" href="${firstGuide}" ${external}>${tr("首次建库指南", "First library guide")}${icon("jump", 15)}</a>
-  <a href="${releaseURL}" ${external}>${tr("升级说明", "Upgrade notes")}${icon("jump", 15)}</a>
+  <a href="${guideRoot}guide/upgrade/" ${external}>${tr("升级说明", "Upgrade notes")}${icon("jump", 15)}</a>
   ${beta ? `<a data-download-option="beta" href="${repo}/releases/tag/v${beta.version}" ${external}>${tr("获取测试版", "Get the beta")}${icon("jump", 15)}</a>` : ""}</div>`,
   );
 }
@@ -715,12 +714,30 @@ document.addEventListener("click", (e) => {
   if ($("header").classList.contains("open")) menu(false);
   if (!b) return;
   if (b.hasAttribute("data-download")) downloads();
-  if (b.dataset.zoom)
+  if (b.dataset.zoom) {
     openDialog(
       b.dataset.caption || b.textContent,
       `<div class="zoom-body"><img src="${b.dataset.zoom}" alt="" class="${b.dataset.zoom.includes("by-") ? "wide-example" : ""}"></div>`,
       "viewer",
     );
+    if (pageType === "handbook") {
+      const view = $("#site-dialog .zoom-body");
+      const toggle = document.createElement("button");
+      const fit = tr("适应窗口", "Fit");
+      const original = tr("原图大小", "Actual size");
+      view.tabIndex = 0;
+      view.querySelector("img").alt = b.querySelector("img")?.alt || "";
+      toggle.type = "button";
+      toggle.className = "kb-actual-size";
+      toggle.textContent = original;
+      toggle.onclick = () => {
+        const full = view.classList.toggle("kb-actual");
+        toggle.textContent = full ? fit : original;
+        view.scrollTo(0, 0);
+      };
+      $("#site-dialog [data-close]").before(toggle);
+    }
+  }
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && $("header").classList.contains("open")) {

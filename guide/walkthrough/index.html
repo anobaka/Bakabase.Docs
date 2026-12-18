@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="跟着界面标记练习筛选、播放、收录、数据卡片和设备同步。" />
+    <title>互动图解 · Bakabase</title>
+    <link rel="canonical" href="https://www.bakabase.com/guide/walkthrough/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/walkthrough/" />
+    <link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/walkthrough/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/walkthrough/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bakabase" />
+    <meta property="og:title" content="互动图解 · Bakabase" />
+    <meta property="og:description" content="跟着界面标记练习筛选、播放、收录、数据卡片和设备同步。" />
+    <meta property="og:url" content="https://www.bakabase.com/guide/walkthrough/" />
+    <meta property="og:image" content="https://www.bakabase.com/assets/night.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="互动图解 · Bakabase" />
+    <meta name="twitter:description" content="跟着界面标记练习筛选、播放、收录、数据卡片和设备同步。" />
+    <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
+    <script>
+      try {
+        const theme = new URLSearchParams(location.search).get("theme");
+        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
+        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
+    <link rel="icon" href="../../assets/stack.svg?v=6" />
+    <link rel="stylesheet" href="../../assets/site.css?v=7" />
+    <link rel="stylesheet" href="../../assets/guide.css?v=7" />
+    <link rel="stylesheet" href="../../assets/analytics.css?v=7" />
+    <link rel="stylesheet" href="../../assets/handbook.css?v=7" />
+    <script defer src="../../assets/handbook.js?v=7"></script>
+<link rel="stylesheet" href="../../assets/walkthrough.css?v=7" />
+    <script defer src="../../assets/walkthrough.js?v=7"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"互动图解","description":"跟着界面标记练习筛选、播放、收录、数据卡片和设备同步。","inLanguage":"zh-CN","url":"https://www.bakabase.com/guide/walkthrough/"}</script>
+    <script defer src="../../assets/release-schema.js"></script>
+    <script defer src="../../assets/analytics.js?v=7"></script>
+    <script defer src="../../assets/site.js?v=7"></script>
+  </head>
+  <body data-page="handbook" data-root="../../" data-prerendered="true">
+    <header id="header"><div class="wrap bar"><a class="brand" href="../../" aria-label="Bakabase">
+    <img class="wordmark night" src="../../assets/wordmark.svg?v=6" width="180" height="30" alt="Bakabase">
+    <img class="wordmark day" src="../../assets/wordmark-light.svg?v=6" width="180" height="30" alt="Bakabase">
+  </a>
+    <nav id="nav" aria-label="网站导航">
+      <a href="../../" >首页</a>
+      <a href="../../#features">功能一览</a>
+      <a href="../../#audiences" >使用场景</a>
+      <a href="../../changelog/" >更新日志</a>
+      <a href="../../guide/" aria-current="page">使用指南</a>
+    </nav>
+    <div class="tools">
+      <button data-theme-toggle aria-label="切换到白天" hidden><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" fill-rule="evenodd"><path d="M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM2 2h2v1h1v2H3V4H2zM16 2h2v2h-1v1h-2V3h1zM2 16h1v-1h2v2H4v1H2zM15 15h2v1h1v2h-2v-1h-1zM7 5h6v2h2v6h-2v2H7v-2H5V7h2zm1 2v1H7v4h1v1h4v-1h1V8h-1V7z"/></svg></button>
+      <a data-locale aria-label="Switch to English" href="../../en/guide/walkthrough/"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z"/></svg>EN</a>
+      <a class="gh" aria-label="GitHub" href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.56v-2c-3.25.7-3.94-1.35-3.94-1.35-.54-1.36-1.31-1.72-1.31-1.72-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.05 1.8 2.74 1.28 3.42.98.11-.76.41-1.28.74-1.57-2.6-.3-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.2-3.15-.11-.29-.51-1.48.12-3.11 0 0 .99-.32 3.22 1.2a11 11 0 0 1 5.85 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.63.24 2.82.12 3.11.75.82 1.2 1.87 1.2 3.15 0 4.5-2.74 5.49-5.35 5.78.42.36.8 1.08.8 2.17v3.02c0 .31.22.68.81.56A11.7 11.7 0 0 0 12 .6Z"/></svg></a>
+      <button data-download class="nav-download" aria-label="下载"><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="15" height="15" fill="currentColor" fill-rule="evenodd"><path d="M9 1h2v10h2V9h2V7h2v4h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3V7h2v2h2v2h2zM1 15h2v3h14v-3h2v5H1z"/></svg><span>下载</span></button>
+      <button class="mobile" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div></div></header>
+    <main><div class="kb-bar"><div class="kb-width">
+    <nav aria-label="指南栏目"><a href="../../guide/" >使用指南</a><a href="../../guide/walkthrough/" aria-current="page">互动图解</a><a href="../../best-practices/" >最佳实践</a></nav>
+    <button class="kb-search" data-kb-open hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg><span>搜索指南</span><kbd>/</kbd></button>
+  </div></div><div class="wt-guide" data-lang="cn">
+    <div class="wt-head">
+      <h1>互动图解</h1>
+      <div class="wt-row wt-enhanced"><button type="button" class="wt-shortcuts" ><span aria-hidden="true">⌨</span><span>快捷键</span></button></div>
+    </div>
+    <nav class="wt-nav" aria-label="操作场景"><a class="wt-topic" href="#browse"><img alt="" width="22" height="22" src="../../assets/pixel/search.svg">浏览资源</a><a class="wt-topic" href="#details"><img alt="" width="22" height="22" src="../../assets/pixel/video.svg">查看详情</a><a class="wt-topic" href="#library"><img alt="" width="22" height="22" src="../../assets/pixel/organize.svg">收录媒体库</a><a class="wt-topic" href="#cards"><img alt="" width="22" height="22" src="../../assets/pixel/layers.svg">数据卡片</a><a class="wt-topic" href="#devices"><img alt="" width="22" height="22" src="../../assets/pixel/devices.svg">多设备</a></nav>
+    <section id="browse" class="wt-lesson" aria-labelledby="wt-browse-heading">
+      <div class="wt-title"><h2 id="wt-browse-heading">找一部 4K 动画电影</h2>
+        <div class="wt-enhanced"><button type="button" class="wt-copy" ><span aria-hidden="true">↗</span><span>复制本步链接</span></button></div></div>
+      <div class="wt-grid">
+        <div class="wt-stage">
+          <div class="wt-toolbar wt-enhanced">
+            <div class="wt-row wt-mode">
+              <button type="button" class="wt-desktop" ><span>桌面</span></button><button type="button" class="wt-mobile" ><span>手机</span></button>
+            </div>
+            <div class="wt-row">
+              <button type="button" class="wt-marks" aria-pressed="true"><span aria-hidden="true">◎</span><span>标记</span></button>
+              <button type="button" class="wt-zoom" ><span aria-hidden="true">⤢</span><span>放大</span></button>
+            </div>
+          </div>
+          <div class="wt-canvas"><div class="wt-frame">
+            <img class="wt-image" src="../../imgs/guide/browser-cn.png" alt="找一部 4K 动画电影" fetchpriority="high">
+            <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
+          </div></div>
+          <p class="wt-hint"><span class="wt-enhanced">点绿色标记继续，点截图其他位置放大。</span></p>
+        </div>
+        <div class="wt-walk">
+          <div class="wt-count"><h3>操作步骤</h3><span class="wt-index wt-enhanced"></span></div>
+          <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i></div>
+          <ol><li class="wt-item"  data-box="13.4,56.4,3.5,5.2" data-src="../../imgs/guide/browser-cn.png" >
+        <a href="#browse" class="wt-step"><span class="wt-number">1</span><strong>选中 4K</strong></a>
+        <p>打开「资源」。示例库有 10 部动画电影，在左侧「画质规格」中点 4K。括号里的 6 表示有六部符合条件。</p>
+      </li><li class="wt-item" id="browse/2" data-box="19.7,86.3,9,11.8" data-src="../../imgs/guide/walkthrough/result-cn.png" >
+        <a href="#browse/2" class="wt-step"><span class="wt-number">2</span><strong>核对筛选结果</strong></a>
+        <p>底部的 6 / 6 表示结果已全部加载。想保留当前列表，可以把下一组筛选结果放到新标签页里比较。</p>
+      </li><li class="wt-item" id="browse/3" data-box="29.3,8,14,44.5" data-src="../../imgs/guide/walkthrough/result-cn.png" >
+        <a href="#browse/3" class="wt-step"><span class="wt-number">3</span><strong>打开《蓝鲸气象站》</strong></a>
+        <p>封面角上的标签显示了年份、题材和画质。点第一张封面，进入这部电影的详情页。</p>
+      </li></ol>
+          <div class="wt-actions wt-enhanced">
+            <button type="button" class="wt-prev" ><span aria-hidden="true">←</span><span>上一步</span></button>
+            <button type="button" class="wt-next" ><span>下一步</span></button>
+          </div>
+        </div>
+      </div>
+      <section class="wt-practice" aria-labelledby="wt-browse-try">
+    <div><div class="wt-row"><span class="wt-tag">试一试</span>
+      <h3 id="wt-browse-try">今晚有多长时间看电影？</h3></div>
+      <p>一部科幻电影有两个版本，都带中文字幕。选一个片长上限，看看哪一版会出现在列表里。</p>
+      <div class="wt-row wt-enhanced" role="group" aria-labelledby="wt-browse-try"><button type="button" class="wt-choice" aria-pressed="false">90 分钟</button><button type="button" class="wt-choice" aria-pressed="true">120 分钟</button><button type="button" class="wt-choice" aria-pressed="false">150 分钟</button></div>
+    </div>
+    <div class="wt-answer"><div role="status"><div class="wt-result"><span class="wt-print">90 分钟 · </span><strong>0 部</strong><p>最短的一版也要 118 分钟。</p></div><div class="wt-result"><span class="wt-print">120 分钟 · </span><strong>1 部</strong><p>《蓝鲸气象站》剧场版 · 118 分钟</p></div><div class="wt-result"><span class="wt-print">150 分钟 · </span><strong>2 部</strong><p>剧场版 118 分钟，加长版 145 分钟。</p></div></div>
+      <a href="../../best-practices/tonight/">组合筛选示例 →</a>
+    </div>
+  </section>
+    </section><section id="details" class="wt-lesson" aria-labelledby="wt-details-heading">
+      <div class="wt-title"><h2 id="wt-details-heading">看懂《蓝鲸气象站》的详情页</h2>
+        <div class="wt-enhanced"><button type="button" class="wt-copy" ><span aria-hidden="true">↗</span><span>复制本步链接</span></button></div></div>
+      <div class="wt-grid">
+        <div class="wt-stage">
+          <div class="wt-toolbar wt-enhanced">
+            <div class="wt-row wt-mode">
+              <button type="button" class="wt-desktop" ><span>桌面</span></button><button type="button" class="wt-mobile" ><span>手机</span></button>
+            </div>
+            <div class="wt-row">
+              <button type="button" class="wt-marks" aria-pressed="true"><span aria-hidden="true">◎</span><span>标记</span></button>
+              <button type="button" class="wt-zoom" ><span aria-hidden="true">⤢</span><span>放大</span></button>
+            </div>
+          </div>
+          <div class="wt-canvas"><div class="wt-frame">
+            <img class="wt-image" src="../../imgs/guide/details-cn.png" alt="看懂《蓝鲸气象站》的详情页" loading="lazy">
+            <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
+          </div></div>
+          <p class="wt-hint"><span class="wt-enhanced">点绿色标记继续，点截图其他位置放大。</span></p>
+        </div>
+        <div class="wt-walk">
+          <div class="wt-count"><h3>操作步骤</h3><span class="wt-index wt-enhanced"></span></div>
+          <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i></div>
+          <ol><li class="wt-item"  data-box="29.3,22.8,27.5,6.3" data-src="../../imgs/guide/details-cn.png" data-mobile="../../imgs/guide/walkthrough/phone-details-cn.png" data-small="3.4,44.9,93.1,11.8">
+        <a href="#details" class="wt-step"><span class="wt-number">1</span><strong>查看评分和点赞</strong></a>
+        <p>片名下面是评分和点赞次数。再读一读简介，看看这位气象观测员为什么会追着蓝鲸飞入云层。</p>
+      </li><li class="wt-item" id="details/2" data-box="8.4,64.2,31.2,11.4" data-src="../../imgs/guide/details-cn.png" data-mobile="../../imgs/guide/walkthrough/phone-details-cn.png" data-small="3.5,80,93,10.8">
+        <a href="#details/2" class="wt-step"><span class="wt-number">2</span><strong>核对画质</strong></a>
+        <p>在「自定义属性」中找到「画质规格」。这部电影的值为 4K，所以能在刚才的搜索中找到它。</p>
+      </li><li class="wt-item" id="details/3" data-box="29.2,29.2,27.4,5.9" data-src="../../imgs/guide/details-cn.png" data-mobile="../../imgs/guide/walkthrough/phone-details-cn.png" data-small="3.5,56.8,61,4.8">
+        <a href="#details/3" class="wt-step"><span class="wt-number">3</span><strong>播放或查看文件位置</strong></a>
+        <p>点击「在浏览器中播放」开始观看。想找同目录的字幕或封面，可以用旁边的文件夹按钮。</p>
+      </li></ol>
+          <div class="wt-actions wt-enhanced">
+            <button type="button" class="wt-prev" ><span aria-hidden="true">←</span><span>上一步</span></button>
+            <button type="button" class="wt-next" ><span>下一步</span></button>
+          </div>
+        </div>
+      </div>
+      <section class="wt-practice" aria-labelledby="wt-details-try">
+    <div><div class="wt-row"><span class="wt-tag">试一试</span>
+      <h3 id="wt-details-try">想让自己的短评排在前面？</h3></div>
+      <p>同一部电影有两条简介。在「本资源 · 单个属性」里调整来源顺序，试试展示值如何变化。</p>
+      <div class="wt-row wt-enhanced" role="group" aria-labelledby="wt-details-try"><button type="button" class="wt-choice" aria-pressed="true">手动优先</button><button type="button" class="wt-choice" aria-pressed="false">TMDB 优先</button></div>
+    </div>
+    <div class="wt-answer"><div role="status"><div class="wt-result"><span class="wt-print">手动优先 · </span><strong>手动</strong><p>“最喜欢那段海边电车的长镜头。”</p></div><div class="wt-result"><span class="wt-print">TMDB 优先 · </span><strong>TMDB</strong><p>“一名气象观察员在海边小镇追踪异常的降雨。”</p></div></div>
+      <a href="../../best-practices/synopsis/">了解空值回退 →</a>
+    </div>
+  </section>
+    </section><section id="library" class="wt-lesson" aria-labelledby="wt-library-heading">
+      <div class="wt-title"><h2 id="wt-library-heading">把本地电影收进媒体库</h2>
+        <div class="wt-enhanced"><button type="button" class="wt-copy" ><span aria-hidden="true">↗</span><span>复制本步链接</span></button></div></div>
+      <div class="wt-grid">
+        <div class="wt-stage">
+          <div class="wt-toolbar wt-enhanced">
+            <div class="wt-row wt-mode">
+              <button type="button" class="wt-desktop" ><span>桌面</span></button><button type="button" class="wt-mobile" ><span>手机</span></button>
+            </div>
+            <div class="wt-row">
+              <button type="button" class="wt-marks" aria-pressed="true"><span aria-hidden="true">◎</span><span>标记</span></button>
+              <button type="button" class="wt-zoom" ><span aria-hidden="true">⤢</span><span>放大</span></button>
+            </div>
+          </div>
+          <div class="wt-canvas"><div class="wt-frame">
+            <img class="wt-image" src="../../imgs/guide/library-cn.png" alt="把本地电影收进媒体库" loading="lazy">
+            <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
+          </div></div>
+          <p class="wt-hint"><span class="wt-enhanced">点绿色标记继续，点截图其他位置放大。</span></p>
+        </div>
+        <div class="wt-walk">
+          <div class="wt-count"><h3>操作步骤</h3><span class="wt-index wt-enhanced"></span></div>
+          <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <ol><li class="wt-item"  data-box="21,15.6,15,5" data-src="../../imgs/guide/library-cn.png" data-mobile="../../imgs/guide/walkthrough/phone-library-cn.png" data-small="27,26.3,51,5.8">
+        <a href="#library" class="wt-step"><span class="wt-number">1</span><strong>选择要扫描的目录</strong></a>
+        <p>从「媒体库 → 收录与归类」打开「快速收录」。选择存放所有电影的目录，示例中是「动画电影」。</p>
+      </li><li class="wt-item" id="library/2" data-box="23,51.6,34.3,4.7" data-src="../../imgs/guide/library-cn.png" data-mobile="../../imgs/guide/walkthrough/phone-library-cn.png" data-small="34.2,69,56.1,5.2">
+        <a href="#library/2" class="wt-step"><span class="wt-number">2</span><strong>用一部电影做示例</strong></a>
+        <p>展开年份目录 2025，选中「蓝鲸气象站」。这就告诉 Bakabase，每个年份目录下的每个电影文件夹算一条资源。</p>
+      </li><li class="wt-item" id="library/3" data-box="21,78.7,36.4,6" data-src="../../imgs/guide/library-cn.png" data-mobile="../../imgs/guide/walkthrough/phone-preview-cn.png" data-small="27.3,29.1,63.3,7">
+        <a href="#library/3" class="wt-step"><span class="wt-number">3</span><strong>选择归入的媒体库</strong></a>
+        <p>需要自动归类时，在「归入媒体库」选择「动画电影」。这项设置会应用到该目录下同层级的资源，原文件保持在原位。</p>
+      </li><li class="wt-item" id="library/4" data-box="59.8,84.5,10.5,5.2" data-src="../../imgs/guide/library-cn.png" data-mobile="../../imgs/guide/walkthrough/phone-preview-cn.png" data-small="27.3,91.9,35.6,5.5">
+        <a href="#library/4" class="wt-step"><span class="wt-number">4</span><strong>核对范围，再同步</strong></a>
+        <p>预览里有 10 个匹配路径。确认示例都是电影目录，再点「保存并同步」。如果看到的是年份目录，返回上一步重新选择示例。</p>
+      </li></ol>
+          <div class="wt-actions wt-enhanced">
+            <button type="button" class="wt-prev" ><span aria-hidden="true">←</span><span>上一步</span></button>
+            <button type="button" class="wt-next" ><span>下一步</span></button>
+          </div>
+        </div>
+      </div>
+      <section class="wt-practice" aria-labelledby="wt-library-try">
+    <div><div class="wt-row"><span class="wt-tag">试一试</span>
+      <h3 id="wt-library-try">一部剧，按整剧、按季还是按集收录？</h3></div>
+      <p>《雾港》有两季，每季两集。以「剧集」为起点，选择不同的示例，看看会收录几条资源。</p>
+      <div class="wt-row wt-enhanced" role="group" aria-labelledby="wt-library-try"><button type="button" class="wt-choice" aria-pressed="false">雾港/</button><button type="button" class="wt-choice" aria-pressed="true">S01/</button><button type="button" class="wt-choice" aria-pressed="false">S01E01.mkv</button></div>
+    </div>
+    <div class="wt-answer"><div role="status"><div class="wt-result"><span class="wt-print">雾港/ · </span><strong>1 条资源</strong><p>整部《雾港》共用封面、简介和评分。</p></div><div class="wt-result"><span class="wt-print">S01/ · </span><strong>2 条资源</strong><p>第一季和第二季分开记录观看状态。</p></div><div class="wt-result"><span class="wt-print">S01E01.mkv · </span><strong>4 条资源</strong><p>每集单独显示，可以分别评分或加入播放列表。</p></div></div>
+      <a href="../../best-practices/seasons/">查看分季示例 →</a>
+    </div>
+  </section>
+    </section><section id="cards" class="wt-lesson" aria-labelledby="wt-cards-heading">
+      <div class="wt-title"><h2 id="wt-cards-heading">用年份和题材整理放映计划</h2>
+        <div class="wt-enhanced"><button type="button" class="wt-copy" ><span aria-hidden="true">↗</span><span>复制本步链接</span></button></div></div>
+      <div class="wt-grid">
+        <div class="wt-stage">
+          <div class="wt-toolbar wt-enhanced">
+            <div class="wt-row wt-mode">
+              <button type="button" class="wt-desktop" ><span>桌面</span></button><button type="button" class="wt-mobile" ><span>手机</span></button>
+            </div>
+            <div class="wt-row">
+              <button type="button" class="wt-marks" aria-pressed="true"><span aria-hidden="true">◎</span><span>标记</span></button>
+              <button type="button" class="wt-zoom" ><span aria-hidden="true">⤢</span><span>放大</span></button>
+            </div>
+          </div>
+          <div class="wt-canvas"><div class="wt-frame">
+            <img class="wt-image" src="../../imgs/v25/data-card-settings-1779-cn.png" alt="用年份和题材整理放映计划" loading="lazy">
+            <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
+          </div></div>
+          <p class="wt-hint"><span class="wt-enhanced">点绿色标记继续，点截图其他位置放大。</span></p>
+        </div>
+        <div class="wt-walk">
+          <div class="wt-count"><h3>操作步骤</h3><span class="wt-index wt-enhanced"></span></div>
+          <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i></div>
+          <ol><li class="wt-item"  data-box="25.4,49,17.4,7" data-src="../../imgs/v25/data-card-settings-1779-cn.png" >
+        <a href="#cards" class="wt-step"><span class="wt-number">1</span><strong>确定卡片的标识</strong></a>
+        <p>在「数据管理 → 数据卡片」编辑卡片类型。示例用题材风格和发行年份共同标识一张卡片，同一题材在不同年份会有不同的卡片。</p>
+      </li><li class="wt-item" id="cards/2" data-box="25.4,61.6,23.7,14.5" data-src="../../imgs/v25/data-card-settings-1779-cn.png" >
+        <a href="#cards/2" class="wt-step"><span class="wt-number">2</span><strong>预览卡片名称</strong></a>
+        <p>在展示名称模板里依次插入题材风格和发行年份，中间加一个分隔符。下方的预览会显示两个属性的排列顺序。</p>
+      </li><li class="wt-item" id="cards/3" data-box="51.3,26,23,21.5" data-src="../../imgs/v25/data-card-settings-1779-cn.png" >
+        <a href="#cards/3" class="wt-step"><span class="wt-number">3</span><strong>选择匹配方式</strong></a>
+        <p>勾选用来自动关联资源的属性。选「任一匹配」会纳入符合任一条件的资源。只想收集指定年份的某一题材时，选「全部匹配」。</p>
+      </li></ol>
+          <div class="wt-actions wt-enhanced">
+            <button type="button" class="wt-prev" ><span aria-hidden="true">←</span><span>上一步</span></button>
+            <button type="button" class="wt-next" ><span>下一步</span></button>
+          </div>
+        </div>
+      </div>
+
+    </section><section id="devices" class="wt-lesson" aria-labelledby="wt-devices-heading">
+      <div class="wt-title"><h2 id="wt-devices-heading">与另一台设备同步配置</h2>
+        <div class="wt-enhanced"><button type="button" class="wt-copy" ><span aria-hidden="true">↗</span><span>复制本步链接</span></button></div></div>
+      <div class="wt-grid">
+        <div class="wt-stage">
+          <div class="wt-toolbar wt-enhanced">
+            <div class="wt-row wt-mode">
+              <button type="button" class="wt-desktop" ><span>桌面</span></button><button type="button" class="wt-mobile" ><span>手机</span></button>
+            </div>
+            <div class="wt-row">
+              <button type="button" class="wt-marks" aria-pressed="true"><span aria-hidden="true">◎</span><span>标记</span></button>
+              <button type="button" class="wt-zoom" ><span aria-hidden="true">⤢</span><span>放大</span></button>
+            </div>
+          </div>
+          <div class="wt-canvas"><div class="wt-frame">
+            <img class="wt-image" src="../../imgs/v25/device-map-1781-cn.png" alt="与另一台设备同步配置" loading="lazy">
+            <button type="button" class="wt-spot wt-enhanced"><span>1</span></button>
+          </div></div>
+          <p class="wt-hint"><span class="wt-enhanced">点绿色标记继续，点截图其他位置放大。</span></p>
+        </div>
+        <div class="wt-walk">
+          <div class="wt-count"><h3>操作步骤</h3><span class="wt-index wt-enhanced"></span></div>
+          <div class="wt-track wt-enhanced" aria-hidden="true"><i></i><i></i><i></i></div>
+          <ol><li class="wt-item"  data-box="51.3,47.3,9.3,5.7" data-src="../../imgs/v25/device-map-1781-cn.png" >
+        <a href="#devices" class="wt-step"><span class="wt-number">1</span><strong>查找附近设备</strong></a>
+        <p>在「多设备互联 → 设备关系图」中点击「查找附近设备」。确认另一台设备正在运行 Bakabase，并且和本机在同一个局域网内。</p>
+      </li><li class="wt-item" id="devices/2" data-box="78.2,15,12.8,6.2" data-src="../../imgs/v25/device-map-1781-cn.png" >
+        <a href="#devices/2" class="wt-step"><span class="wt-number">2</span><strong>确认共享权限</strong></a>
+        <p>在要分享配置的设备上打开「数据同步 → 本机」，检查是否允许已批准的设备读取定义。开启共享也会开启远程访问，只批准自己信任的设备。</p>
+      </li><li class="wt-item" id="devices/3" data-box="3.1,32,93.7,35.5" data-src="../../imgs/v25/add-sync-1781-cn.png" >
+        <a href="#devices/3" class="wt-step"><span class="wt-number">3</span><strong>选择设备或输入地址</strong></a>
+        <p>回到接收配置的设备，点击「与另一台设备同步」。选中目标设备，或勾选「输入设备地址」填写实际地址，再按提示发出请求。</p>
+      </li></ol>
+          <div class="wt-actions wt-enhanced">
+            <button type="button" class="wt-prev" ><span aria-hidden="true">←</span><span>上一步</span></button>
+            <button type="button" class="wt-next" ><span>下一步</span></button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+    <div class="wt-foot"><span>这里使用示例数据，练习不会影响你的媒体库。</span>
+      <span class="wt-keys wt-enhanced"><kbd>←</kbd><kbd>→</kbd> 切换步骤　<kbd>F</kbd> 放大</span>
+    </div>
+    <span class="wt-status" aria-live="polite"></span>
+  </div>
+  <dialog class="wt-lightbox" aria-labelledby="wt-caption">
+    <div class="wt-toolbar"><strong id="wt-caption"></strong>
+      <div class="wt-row"><button type="button" class="wt-scale" ><span>放大</span></button><button type="button" class="wt-close" ><span aria-hidden="true">×</span><span>关闭</span></button></div>
+    </div>
+    <div class="wt-magnify" tabindex="0"></div>
+    <div class="wt-turn"><button type="button" class="wt-back" ><span aria-hidden="true">←</span><span>上一步</span></button><p></p><button type="button" class="wt-forward" ><span aria-hidden="true">→</span><span>下一步</span></button></div>
+  </dialog>
+  <dialog class="wt-help" aria-labelledby="wt-key-title">
+    <div class="wt-toolbar"><strong id="wt-key-title">快捷键</strong><button type="button" class="wt-close" ><span aria-hidden="true">×</span><span>关闭</span></button></div>
+    <p>切换步骤<kbd>← →</kbd></p><p>切换场景<kbd>1 – 5</kbd></p><p>放大或还原<kbd>F</kbd></p><p>显示或隐藏标记<kbd>H</kbd></p><p>关闭弹窗<kbd>Esc</kbd></p>
+  </dialog><dialog class="kb-find" aria-labelledby="kb-find-title" data-kb-find>
+    <form method="dialog"><label for="kb-query" id="kb-find-title">搜索使用指南与最佳实践</label>
+    <button aria-label="关闭"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+    <div class="kb-query"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg><input type="search" id="kb-query" maxlength="100" autocomplete="off" placeholder="例如  动画分季、NAS、缺字幕"></div>
+    <p role="status" data-kb-count></p><div data-kb-results></div>
+  </dialog></main>
+    <footer><div class="wrap footer"><a class="brand" href="../../" aria-label="Bakabase">
+    <img class="wordmark night" src="../../assets/wordmark.svg?v=6" width="180" height="30" alt="Bakabase">
+    <img class="wordmark day" src="../../assets/wordmark-light.svg?v=6" width="180" height="30" alt="Bakabase">
+  </a>
+   <div>
+     <a href="../../use-cases/acg/">ACG 方案</a>
+     <a href="../../use-cases/creator-assets/">自媒体素材</a>
+     <a href="../../use-cases/fan-archive/">粉丝圈归档</a>
+     <a href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer">GitHub (GPL v3)</a>
+     <a href="../../guide/">使用指南</a>
+     <a href="../../best-practices/">最佳实践</a>
+     <a href="../../docs/#/cn/" target="_blank" rel="noopener noreferrer">旧版手册</a>
+     <a href="https://github.com/anobaka/Bakabase/issues" target="_blank" rel="noopener noreferrer">反馈问题</a>
+   </div><a class="top" href="#header" aria-label="回到顶部"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></div></footer>
+    <dialog id="site-dialog" aria-labelledby="dialog-title"></dialog>
+  </body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Try two copies first and review the rename plan before applying it." />
+    <title>Rename movies and subtitles together · Bakabase</title>
+    <link rel="canonical" href="https://www.bakabase.com/en/guide/workflow/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.bakabase.com/guide/workflow/" />
+    <link rel="alternate" hreflang="en" href="https://www.bakabase.com/en/guide/workflow/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.bakabase.com/guide/workflow/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bakabase" />
+    <meta property="og:title" content="Rename movies and subtitles together · Bakabase" />
+    <meta property="og:description" content="Try two copies first and review the rename plan before applying it." />
+    <meta property="og:url" content="https://www.bakabase.com/en/guide/workflow/" />
+    <meta property="og:image" content="https://www.bakabase.com/assets/night.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rename movies and subtitles together · Bakabase" />
+    <meta name="twitter:description" content="Try two copies first and review the rename plan before applying it." />
+    <meta name="twitter:image" content="https://www.bakabase.com/assets/night.png" />
+    <script>
+      try {
+        const theme = new URLSearchParams(location.search).get("theme");
+        if (theme === "dark" || theme === "light") localStorage.setItem("bb.021a.theme", theme);
+        if (localStorage.getItem("bb.021a.theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
+    <link rel="icon" href="../../../assets/stack.svg?v=6" />
+    <link rel="stylesheet" href="../../../assets/site.css?v=7" />
+    <link rel="stylesheet" href="../../../assets/guide.css?v=7" />
+    <link rel="stylesheet" href="../../../assets/analytics.css?v=7" />
+    <link rel="stylesheet" href="../../../assets/handbook.css?v=7" />
+    <script defer src="../../../assets/handbook.js?v=7"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Rename movies and subtitles together","description":"Try two copies first and review the rename plan before applying it.","inLanguage":"en","url":"https://www.bakabase.com/en/guide/workflow/"}</script>
+    <script defer src="../../../assets/release-schema.js"></script>
+    <script defer src="../../../assets/analytics.js?v=7"></script>
+    <script defer src="../../../assets/site.js?v=7"></script>
+  </head>
+  <body data-page="handbook" data-root="../../../" data-prerendered="true">
+    <header id="header"><div class="wrap bar"><a class="brand" href="../../../en/" aria-label="Bakabase">
+    <img class="wordmark night" src="../../../assets/wordmark.svg?v=6" width="180" height="30" alt="Bakabase">
+    <img class="wordmark day" src="../../../assets/wordmark-light.svg?v=6" width="180" height="30" alt="Bakabase">
+  </a>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="../../../en/" >Home</a>
+      <a href="../../../en/#features">Features</a>
+      <a href="../../../en/#audiences" >Use cases</a>
+      <a href="../../../en/changelog/" >Changelog</a>
+      <a href="../../../en/guide/" aria-current="page">Guides</a>
+    </nav>
+    <div class="tools">
+      <button data-theme-toggle aria-label="Switch to day" hidden><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" fill-rule="evenodd"><path d="M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM2 2h2v1h1v2H3V4H2zM16 2h2v2h-1v1h-2V3h1zM2 16h1v-1h2v2H4v1H2zM15 15h2v1h1v2h-2v-1h-1zM7 5h6v2h2v6h-2v2H7v-2H5V7h2zm1 2v1H7v4h1v1h4v-1h1V8h-1V7z"/></svg></button>
+      <a data-locale aria-label="切换到中文" href="../../../guide/workflow/"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z"/></svg>中文</a>
+      <a class="gh" aria-label="GitHub" href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.56v-2c-3.25.7-3.94-1.35-3.94-1.35-.54-1.36-1.31-1.72-1.31-1.72-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.05 1.8 2.74 1.28 3.42.98.11-.76.41-1.28.74-1.57-2.6-.3-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.2-3.15-.11-.29-.51-1.48.12-3.11 0 0 .99-.32 3.22 1.2a11 11 0 0 1 5.85 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.63.24 2.82.12 3.11.75.82 1.2 1.87 1.2 3.15 0 4.5-2.74 5.49-5.35 5.78.42.36.8 1.08.8 2.17v3.02c0 .31.22.68.81.56A11.7 11.7 0 0 0 12 .6Z"/></svg></a>
+      <button data-download class="nav-download" aria-label="Get the app"><svg class="px" aria-hidden="true" viewBox="0 0 20 20" width="15" height="15" fill="currentColor" fill-rule="evenodd"><path d="M9 1h2v10h2V9h2V7h2v4h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3V7h2v2h2v2h2zM1 15h2v3h14v-3h2v5H1z"/></svg><span>Get the app</span></button>
+      <button class="mobile" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div></div></header>
+    <main><div class="kb-bar"><div class="kb-width">
+    <nav aria-label="Guide sections"><a href="../../../en/guide/" aria-current="page">Guides</a><a href="../../../en/guide/walkthrough/" >Interactive guides</a><a href="../../../en/best-practices/" >Best practices</a></nav>
+    <button class="kb-search" data-kb-open hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg><span>Search guides</span><kbd>/</kbd></button>
+  </div></div><div class="kb-width kb-reading">
+      <aside class="kb-sidebar" id="topics">
+      <details open data-kb-contents><summary>Guides</summary>
+      <nav aria-label="Topics"><a href="../../../en/guide/deployment/" >Desktop app or server?</a><a href="../../../en/guide/setup/" >First-time setup and data import</a><a href="../../../en/guide/docker/" >Install on Docker or a NAS</a><a href="../../../en/guide/nas-playback/" >Play original NAS files on your computer</a><a href="../../../en/guide/upgrade/" >Updates, backups and custom feeds</a><a href="../../../en/guide/workflow/" aria-current="page">Rename movies and subtitles together</a><a href="../../../en/guide/metadata/" >Choose which metadata to display</a></nav></details></aside>
+      <article class="kb-article">
+        <div class="kb-crumb"><a href="../../../en/guide/">Guides</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>How-to</div>
+        <h1>Rename movies and subtitles together</h1>
+        <p class="kb-deck">Try two copies first and review the rename plan before applying it.</p>
+        <nav class="kb-onpage" aria-label="On this page"><a href="#configure">Start from File cleaning</a><a href="#review">Check both proposed names</a></nav>
+        <div class="kb-prose"><p>Put copies of <code>[Group] Mistport S02E03.mkv</code> and <code>[Group] Mistport S02E03.ass</code> in one test folder. Remove the group prefix while keeping the video and subtitle names in sync.</p>
+      <h2 id="configure">Start from File cleaning</h2>
+      <ol><li>Open <strong>Tools → Workflows → New from template</strong>. Choose File cleaning and open its configuration.</li><li>In the scan node, select the test folder visible to the server. Set depth to 1, output to files only and the extension filter to <code>mkv,ass</code>.</li><li>Select the filename node and add a Replace operation. Apply it to the name without the extension. Enter <code>[Group] </code> with a trailing space as the target. Leave regular expressions and whole-name replacement off. Leave the replacement text empty.</li></ol>
+      <figure><img src="../../../imgs/v25/workflow-editor-1782-cn.png" alt="Select a node on the canvas and edit its parameters on the right. Chinese interface shown." loading="lazy"><figcaption>Select a node on the canvas and edit its parameters on the right. Chinese interface shown.</figcaption></figure>
+      <h2 id="review">Check both proposed names</h2>
+      <p>Save, run the workflow and open its run history. Look for <code>Mistport S02E03.mkv</code> and <code>Mistport S02E03.ass</code>. If only one appears, check the scan depth and extensions. Check target paths and name collisions before applying the plan.</p>
+      <details><summary>What if the spacing varies?</summary><p>Enable regular expressions and set the target to <code>^\[Group\]\s*</code>. This matches the leading group prefix and any following whitespace. Run again and check the plan.</p></details>
+      <details><summary>Does every workflow wait for approval?</summary><p>File cleaning generates a plan. Other workflows may extract or move files immediately. Start the external download template from an acquisition task and deliver the complete download to its inbox.</p></details></div>
+
+        <nav class="kb-siblings" aria-label="More articles"><a href="../../../en/guide/upgrade/"><small>Previous</small><b>Updates, backups and custom feeds</b></a><a href="../../../en/guide/metadata/"><small>Next</small><b>Choose which metadata to display</b></a></nav>
+      </article>
+    </div><dialog class="kb-find" aria-labelledby="kb-find-title" data-kb-find>
+    <form method="dialog"><label for="kb-query" id="kb-find-title">Search guides and best practices</label>
+    <button aria-label="Close"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+    <div class="kb-query"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 6 6"/></svg><input type="search" id="kb-query" maxlength="100" autocomplete="off" placeholder="Try seasons, NAS or subtitles"></div>
+    <p role="status" data-kb-count></p><div data-kb-results></div>
+  </dialog></main>
+    <footer><div class="wrap footer"><a class="brand" href="../../../en/" aria-label="Bakabase">
+    <img class="wordmark night" src="../../../assets/wordmark.svg?v=6" width="180" height="30" alt="Bakabase">
+    <img class="wordmark day" src="../../../assets/wordmark-light.svg?v=6" width="180" height="30" alt="Bakabase">
+  </a>
+   <div>
+     <a href="../../../en/use-cases/acg/">ACG</a>
+     <a href="../../../en/use-cases/creator-assets/">Creators</a>
+     <a href="../../../en/use-cases/fan-archive/">Fans</a>
+     <a href="https://github.com/anobaka/Bakabase" target="_blank" rel="noopener noreferrer">GitHub (GPL v3)</a>
+     <a href="../../../en/guide/">Guides</a>
+     <a href="../../../en/best-practices/">Best practices</a>
+     <a href="../../../docs/#/en/" target="_blank" rel="noopener noreferrer">Legacy manual</a>
+     <a href="https://github.com/anobaka/Bakabase/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
+   </div><a class="top" href="#header" aria-label="Back to top"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></div></footer>
+    <dialog id="site-dialog" aria-labelledby="dialog-title"></dialog>
+  </body>
+</html>
