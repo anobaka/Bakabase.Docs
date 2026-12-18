@@ -4,11 +4,11 @@ const { execFileSync } = require("node:child_process");
 const { createHash } = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { paths, releaseEntries } = require("./build.cjs");
+const { paths, siteCatalog } = require("./build.cjs");
 
 const hosts = {
   github: "https://www.bakabase.com",
-  cloudflare: "https://bakabase-compare.pages.dev",
+  cloudflare: "https://bakabase-mirror.pages.dev",
 };
 
 function digest(...parts) {
@@ -39,9 +39,13 @@ function inputs(file) {
     "_automation/render-site.cjs",
     "_automation/content.cjs",
     "_automation/build.cjs",
+    "_automation/catalog.cjs",
     "_automation/images.cjs",
   ]);
-  return versions(tree, releaseEntries(file), fs.readFileSync(path.join(__dirname, "compare.cjs")));
+  // Use the raw notes digest so Markdown-only releases and edits can
+  // trigger both sites without installing the renderer on a quiet poll.
+  const { entries, highlights } = siteCatalog(file, { render: false });
+  return versions(tree, { entries, highlights }, fs.readFileSync(path.join(__dirname, "compare.cjs")));
 }
 
 async function plan(

@@ -5,6 +5,7 @@ const topicPage = ["use-case", "compare", "handbook"].includes(pageType);
 const prerendered = document.body.dataset.prerendered === "true";
 const home = document.body.dataset.root || (logPage ? "../" : "./");
 const assets = home + "assets/";
+const releaseAssets = location.protocol === "file:" ? "https://www.bakabase.com/assets/" : assets;
 const images = home + "imgs/";
 const repo = "https://github.com/anobaka/Bakabase";
 let releaseList = [];
@@ -414,23 +415,47 @@ function recentReleases() {
 // A release link can be opened directly or selected from the archive.
 let filter = "all";
 let selected;
+let initialNote;
 function visibleVersions() {
   return releaseList.filter((r) => filter === "all" || filter === r.channel);
 }
+function matchingVersions(query) {
+  const q = query.trim().toLowerCase();
+  const list = visibleVersions().filter((r) => ("v" + r.version).includes(q));
+  const exact = list.findIndex((r) => r.version === q.replace(/^v/, ""));
+  if (exact > 0) list.unshift(...list.splice(exact, 1));
+  return list;
+}
 function changelog() {
+  // Retain the latest article that shipped with the page, even when the URL
+  // points to a different release. No second fetch on opening the latest note.
+  initialNote = $(".publication[data-note]");
   $("main").innerHTML = `<div class="wrap journal">
    <aside><h1>${tr("更新日志", "Changelog")}</h1>
     <div class="switch" aria-label="${tr("版本筛选", "Release channel")}" role="group">
      ${["all", "stable", "beta"].map((c, i) => `<button data-filter="${c}" ${c === "beta" && !beta ? "disabled" : ""}>${tr(["全部", "正式版", "测试版"][i], ["All", "Stable", "Beta"][i])}</button>`).join("")}
-    </div><div class="versions"></div>
-    <a class="archive-link" href="${repo}/releases" ${external}>${tr("所有历史版本", "All releases")}${icon("jump", 15)}</a>
+    </div>
+    <input class="version-search" type="search" aria-label="${tr("搜索版本号", "Search versions")}" placeholder="${tr("搜索版本号", "Search versions")}" aria-controls="versions">
+    <div class="versions" id="versions"></div>
+    <a class="archive-link" href="${repo}/releases" ${external}>${tr("在 GitHub 查看", "View on GitHub")}${icon("jump", 15)}</a>
    </aside>
    <article></article>
   </div>`;
+  const search = $(".version-search");
+  search.oninput = () => renderList(search.value);
+  search.onkeydown = (event) => {
+    if (event.key !== "Enter" || event.isComposing) return;
+    const [first] = matchingVersions(search.value);
+    if (first) {
+      search.blur();
+      location.hash = first.version;
+    }
+  };
   document.querySelectorAll("[data-filter]").forEach(
     (b) =>
       (b.onclick = () => {
         if (filter === b.dataset.filter) return;
+        search.value = "";
         filter = b.dataset.filter;
         if (!visibleVersions().includes(selected)) location.hash = visibleVersions()[0].version;
         else {
@@ -442,26 +467,32 @@ function changelog() {
   selectRelease();
 }
 function selectRelease() {
-  selected = releaseList.find((r) => r.version === location.hash.slice(1)) || current;
+  $(".version-search").value = "";
+  selected = releaseList.find((r) => r.version === location.hash.slice(1).replace(/^v/, "")) || current;
   if (!visibleVersions().includes(selected)) filter = "all";
   renderList();
   renderArticle();
   window.bakabaseStats?.release(selected.version);
   window.scrollTo(0, 0);
 }
-function renderList() {
+function renderList(query = "") {
   document
     .querySelectorAll("[data-filter]")
     .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
-  $(".versions").innerHTML = visibleVersions()
+  const rows = matchingVersions(query);
+  $(".versions").innerHTML = rows
     .map(
       (r) => `<a href="#${r.version}" ${r === selected ? 'aria-current="page"' : ""}>
    <div><span class="dot ${r.channel}"></span>${r.version}</div><small>${text(r.short)}</small></a>`,
     )
-    .join("");
+    .join("") || `<p role="status">${tr("没有匹配的版本", "No matching version")}</p>`;
   const active = $(".versions [aria-current]");
   const rail = $(".versions");
-  if (active && rail.scrollWidth > rail.clientWidth) rail.scrollLeft = active.offsetLeft - rail.offsetLeft;
+  if (query.trim()) {
+    rail.scrollLeft = rail.scrollTop = 0;
+    return;
+  }
+  if (active && rail.scrollWidth > rail.clientWidth) rail.scrollLeft = active.offsetLeft;
   if (active && rail.scrollHeight > rail.clientHeight)
     rail.scrollTop = Math.max(0, active.offsetTop - (rail.clientHeight - active.offsetHeight) / 2);
 }
@@ -528,6 +559,79 @@ function pageTurn() {
     pos = list.indexOf(selected);
   return `<div class="page-turn">${[pos - 1, pos + 1].map((n, i) => (list[n] ? `<a href="#${list[n].version}">${icon(i ? "right" : "left", 15)}${list[n].version}</a>` : "<span></span>")).join("")}</div>`;
 }
+// The publisher sanitizes GitHub Markdown. Check the resulting fragment in
+// an inert template before allowing network content into the live document.
+function noteFragment(html) {
+  const template = document.createElement("template");
+  template.innerHTML = html;
+  const tags = new Set("p h3 h4 h5 h6 ul ol li table tr th td thead tbody em strong s pre code blockquote a br hr details summary".split(" "));
+  for (const node of template.content.querySelectorAll("*")) {
+    const tag = node.localName;
+    if (node.namespaceURI !== "http://www.w3.org/1999/xhtml" || !tags.has(tag))
+      throw new Error("Unexpected release markup");
+    const href = node.getAttribute("href");
+    const start = node.getAttribute("start");
+    for (const attribute of node.getAttributeNames()) node.removeAttribute(attribute);
+    if (tag === "a") {
+      if (!validNoteLink(href)) throw new Error("Unexpected release link");
+      node.href = href;
+      node.target = "_blank";
+      node.rel = "noopener noreferrer";
+    }
+    if (tag === "ol" && /^\d+$/.test(start)) node.start = Number(start);
+  }
+  return template.content;
+}
+
+async function loadNote(container, hash) {
+  if (initialNote?.dataset.note === hash) {
+    container.replaceWith(initialNote);
+    return;
+  }
+  container.innerHTML = `<p role="status">${tr("正在加载更新说明…", "Loading release notes…")}</p>`;
+  try {
+    const response = await fetch(releaseAssets + "notes/" + hash + ".json", {
+      signal: AbortSignal.timeout(10000),
+      redirect: "error",
+    });
+    if (!response.ok) throw new Error("Note unavailable");
+    const bytes = await response.arrayBuffer();
+    if (window.crypto?.subtle) {
+      const digest = new Uint8Array(await window.crypto.subtle.digest("SHA-256", bytes));
+      if (Array.from(digest, (byte) => byte.toString(16).padStart(2, "0")).join("") !== hash)
+        throw new Error("Unexpected note revision");
+    }
+    const { html, markdown } = JSON.parse(new TextDecoder().decode(bytes));
+    if (typeof html !== "string" || typeof markdown !== "string") throw new Error("Invalid note");
+    // Switching versions replaces the article. A slow response can only
+    // update the original mount, never the one that replaced it.
+    if (!container.isConnected) return;
+    const fragment = noteFragment(html);
+    container.innerHTML = `<div class="release-markdown"></div>
+      <details class="release-source"><summary>${tr("查看 Markdown 原文", "View Markdown source")}</summary><pre></pre></details>`;
+    container.querySelector(".release-markdown").append(fragment);
+    container.querySelector(".release-source pre").textContent = markdown;
+  } catch {
+    if (!container.isConnected) return;
+    container.innerHTML = `<p role="alert">${tr("更新说明加载失败。你也可以在 GitHub 查看完整说明。", "The notes could not load. You can also read them on GitHub.")}</p>
+      <button type="button" class="text-link">${tr("重新加载", "Retry")}</button>`;
+    container.querySelector("button").onclick = () => loadNote(container, hash);
+  }
+}
+
+function releaseBody(r) {
+  if (r.markdown) return '<div class="publication"></div>';
+  if (r.markdown === null) return "";
+  return `<h3 class="notes-title">${tr("本版改动", "Changes in this release")}</h3>
+    <ul class="changes">${r.changes
+      .map(
+        ([issue, title, titleEn, body, bodyEn]) => `<li>
+      <h4>${escapeText(tr(title, titleEn))}<a href="${repo}/issues/${issue}" ${external}>#${issue}</a></h4>
+      <p>${escapeText(tr(body, bodyEn))}</p></li>`,
+      )
+      .join("")}</ul>`;
+}
+
 function renderArticle() {
   const r = selected;
   document.title = tr(...r.title) + " · " + r.version + " · Bakabase";
@@ -537,14 +641,7 @@ function renderArticle() {
     <h2>${text(r.title)}</h2>
     <p class="lead">${text(r.intro)}</p>
     ${r.gallery ? '<div class="gallery"></div>' : Object.hasOwn(demos, r.demo) ? demos[r.demo]() : ""}
-    <h3 class="notes-title">${tr("本版改动", "Changes in this release")}</h3>
-    <ul class="changes">${r.changes
-      .map(
-        ([issue, title, titleEn, body, bodyEn]) => `<li>
-      <h4>${escapeText(tr(title, titleEn))}<a href="${repo}/issues/${issue}" ${external}>#${issue}</a></h4>
-      <p>${escapeText(tr(body, bodyEn))}</p></li>`,
-      )
-      .join("")}</ul>
+    ${releaseBody(r)}
     <details class="backup"><summary>${icon("shield", 17)}${tr("升级前，请先备份应用数据", "Back up your app data before upgrading")}${icon("down", 16)}</summary>
      <p>${tr("在设置中找到应用数据目录，退出 Bakabase 或停止容器，把整个目录备份到另一处。保存在目录外的媒体原件请单独备份。Docker 升级时沿用原来的数据卷和媒体挂载路径。", "Locate the app data folder in Settings. Quit Bakabase or stop the container, then back up that entire folder. Back up media stored elsewhere separately. Keep your data volume and media mounts when updating Docker.")}</p>
     </details>
@@ -553,7 +650,8 @@ function renderArticle() {
      <button data-copy class="secondary">${icon("link", 16)}${tr("复制链接", "Copy link")}</button>
     </div>
     ${pageTurn()}`;
-  if (r.gallery) renderGallery(r.gallery, "v25");
+  if (r.markdown) loadNote($("article .publication"), r.markdown);
+  else if (r.gallery) renderGallery(r.gallery, "v25");
   else if (r.demo === "collection") {
     collectionResult(false);
     document
@@ -648,15 +746,14 @@ function releaseLinks() {
 }
 
 async function loadReleases() {
-  // file: pages cannot fetch local files. Use the published manifest for a direct preview.
-  const url =
-    location.protocol === "file:"
-      ? "https://www.bakabase.com/assets/releases.json"
-      : assets + "releases.json";
   try {
-    const response = await fetch(url, { cache: "no-cache", signal: AbortSignal.timeout(10000) });
+    // Only the changelog needs the full timeline. A static checkout without
+    // generated catalogs still has a small, reviewed archive to preview.
+    const options = { cache: "no-cache", signal: AbortSignal.timeout(10000) };
+    let response = await fetch(releaseAssets + (logPage ? "catalog.json" : "latest.json"), options);
+    if (response.status === 404) response = await fetch(releaseAssets + "releases.json", options);
     if (!response.ok) throw new Error("Release notes unavailable");
-    releaseList = (await response.json()).filter(validRelease);
+    releaseList = (await response.json()).filter(validCatalogEntry);
     current = releaseList[0];
     beta = releaseList.find((r) => r.channel === "beta");
     stable = releaseList.find((r) => r.channel === "stable");

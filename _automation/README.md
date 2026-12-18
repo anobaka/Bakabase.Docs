@@ -1,8 +1,8 @@
 # Publishing illustrated releases
 
 Both publishers select reviewed, bilingual stories by Bakabase issue number.
-They keep their own version numbers, dates and original Markdown. The website
-and the application read the same static JSON format.
+They keep their own version numbers, dates and original Markdown. The app and the LAN publisher share a bounded feed of illustrated notes.
+The website also lists releases that have no illustrated story.
 
 ## Preparing a change
 
@@ -59,16 +59,26 @@ and images become visible to everyone who can read the feed.
 The application release workflow computes the previous eligible release
 through the current commit, including merged branches and linked PRs.
 `build.cjs` reads the resulting issue links in the published release body.
-Only the reviewed local copy is displayed. Repeated labels are deduplicated
-within a version. A stable release can cover issues previously seen in betas.
-The checked-in `assets/releases.json` preserves the original static preview
-and historical fallback. Matching verified releases are recomposed on each
-build. An unrecognized release keeps its Markdown in the app.
+Matching issues receive the reviewed bilingual story and screenshots. Repeated
+labels are deduplicated within a version. A stable release can cover issues
+previously seen in betas.
 
-The Publish website workflow runs on relevant pushes to `main` and checks
-the GitHub release list at minutes 17 and 47 of each hour. Each host exposes
-an `assets/site-build.json` fingerprint derived from the website inputs and
-reviewed release entries. Changing only the Cloudflare staging rules affects
+The published `assets/releases.json` keeps the app's illustrated format and
+1 MiB limit. The website's `assets/catalog.json` indexes all supported public
+GitHub releases by publication date. Entries without illustrations point to
+per-release `assets/notes/<digest>.json` files with the original Markdown and
+its safe HTML rendering. An empty release still links to its GitHub assets.
+The home page and download dialog read `assets/latest.json` so the current
+beta and stable releases never depend on illustration coverage.
+
+After a public release, the application sends a workflow dispatch to
+`publish.yml` on `main` with `target=changed`. The `docs-dispatch` GitHub
+environment in the application repo limits `DOCS_DISPATCH_TOKEN` to the
+release branches and main. It needs Actions write permission on Bakabase.Docs.
+The workflow also runs on relevant pushes and checks for missed releases at
+minutes 17 and 47 of each hour. Each host exposes an `assets/site-build.json`
+fingerprint of the website inputs, complete timeline and illustrated entries.
+Changing only the Cloudflare staging rules affects
 only the backup fingerprint. When both are current, scheduled checks skip
 package installation, tests, image generation and publication. A later
 check can repair a stale destination independently. Unreachable hosts are
@@ -169,8 +179,8 @@ The legacy Docsify routes are retained for existing bookmarks.
 
 ## Cloudflare Pages backup
 
-The [backup](https://bakabase-compare.pages.dev/) uses the existing Direct
-Upload project `bakabase-compare`. It shares the GitHub Pages artifact,
+The [mirror](https://mirror.bakabase.com/) and [independent fallback](https://bakabase-mirror.pages.dev/) share the Direct
+Upload project `bakabase-mirror`. It shares the GitHub Pages artifact,
 including its exact release manifest and images. The two deployment jobs run
 independently. A failed backup check stays visible in Actions and cannot
 cancel the primary deployment. Pull requests stage and test the site without

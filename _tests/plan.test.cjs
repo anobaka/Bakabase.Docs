@@ -9,7 +9,7 @@ const live =
     assert.equal(options.redirect, "error");
     const key = {
       "https://www.bakabase.com/assets/site-build.json": "github",
-      "https://bakabase-compare.pages.dev/assets/site-build.json": "cloudflare",
+      "https://bakabase-mirror.pages.dev/assets/site-build.json": "cloudflare",
     }[url];
     assert(key);
     return overrides[key] ?? Response.json({ revision: current[key] });
@@ -101,4 +101,26 @@ test("a paused backup skips even its network check and cannot start a build", as
   assert.deepEqual(await plan(current, options), { github: false, cloudflare: false, build: false });
   assert.deepEqual(calls, ["https://www.bakabase.com/assets/site-build.json"]);
   await assert.rejects(plan(current, { ...options, target: "cloudflare" }), /PAGES_MIRROR_ENABLED/);
+});
+
+test("new plain releases and edits to their Markdown update both hosts without a story", () => {
+  const { catalog } = require("../_automation/catalog.cjs");
+  const version = (body) => {
+    const item = {
+      tag_name: "v2.4.0",
+      published_at: "2026-12-18T00:00:00Z",
+      draft: false,
+      prerelease: false,
+      body,
+    };
+    const { entries } = catalog(body ? [item] : [], [], { render: false });
+    return versions("source", entries, "staging");
+  };
+  const initial = version(null);
+  const release = version("Published");
+  const edited = version("Corrected");
+  for (const host of ["github", "cloudflare"]) {
+    assert.notEqual(release[host], initial[host]);
+    assert.notEqual(edited[host], release[host]);
+  }
 });

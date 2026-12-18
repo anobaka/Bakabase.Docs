@@ -10,6 +10,7 @@
     "node": ">=22.12"
   },
   "devDependencies": {
+    "markdown-it": "15.1.0",
     "sharp": "0.35.6"
   }
 }

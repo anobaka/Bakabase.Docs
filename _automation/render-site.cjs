@@ -18,7 +18,7 @@ const {
 } = require("./content.cjs");
 
 const handbook = require("./handbook/index.cjs");
-const CSS_VERSION = "8";
+const CSS_VERSION = "9";
 const ASSET_VERSION = "6";
 
 const paths = {
@@ -219,7 +219,7 @@ function renderDocument({
     <link rel="stylesheet" href="${root}assets/${pageType === "changelog" ? "journal" : "guide"}.css?v=${CSS_VERSION}" />
     <link rel="stylesheet" href="${root}assets/analytics.css?v=${CSS_VERSION}" />
     ${headExtra ? headExtra + "\n    " : ""}<script type="application/ld+json">${safeJsonLd(jsonLd)}</script>
-    <script defer src="${root}assets/release-schema.js"></script>
+    <script defer src="${root}assets/release-schema.js?v=${CSS_VERSION}"></script>
     <script defer src="${root}assets/analytics.js?v=${CSS_VERSION}"></script>
     <script defer src="${root}assets/site.js?v=${CSS_VERSION}"></script>
   </head>
@@ -542,7 +542,7 @@ function renderHomePage(lang, releases) {
   });
 }
 
-function renderChangelogPage(lang, releases) {
+function renderChangelogPage(lang, releases, latestNote) {
   const en = lang === "en";
   const idx = en ? 1 : 0;
   const root = en ? "../../" : "../";
@@ -551,8 +551,8 @@ function renderChangelogPage(lang, releases) {
   const beta = releases.find((r) => r.channel === "beta");
   const title = tr("更新日志 · Bakabase", "Changelog · Bakabase");
   const description = tr(
-    "查看 Bakabase 正式版（2.4.0）和测试版（2.5.0-beta）的功能亮点、操作示例与完整改动记录。",
-    "Explore Bakabase stable (2.4.0) and beta (2.5.0-beta) release highlights, interactive demos, and full change notes.",
+    "查看 Bakabase 每个正式版和测试版的更新说明、功能图解与下载链接。",
+    "Find release notes, illustrated highlights and downloads for every stable and beta release of Bakabase.",
   );
 
   const versionLinks = releases
@@ -569,6 +569,18 @@ function renderChangelogPage(lang, releases) {
     )
     .join("");
 
+  // latestNote.html is a sanitized fragment generated from the release body.
+  // The source remains literal, including HTML and Markdown examples.
+  const notes = latestNote
+    ? `<div class="publication" data-note="${latest.markdown}">
+       <div class="release-markdown">${latestNote.html}</div>
+       <details class="release-source"><summary>${tr("查看 Markdown 原文", "View Markdown source")}</summary><pre>${escapeText(latestNote.markdown)}</pre></details>
+     </div>`
+    : changeItems
+      ? `<h3 class="notes-title">${tr("本版改动", "Changes in this release")}</h3>
+         <ul class="changes">${changeItems}</ul>`
+      : "";
+
   const mainHtml = `<div class="wrap journal">
    <aside><h1>${tr("更新日志", "Changelog")}</h1>
     <div class="switch" aria-label="${tr("版本筛选", "Release channel")}" role="group">
@@ -583,8 +595,7 @@ function renderChangelogPage(lang, releases) {
      <div class="meta"><span class="pill ${latest.channel}">${channelOf(latest, en)}</span><strong>${latest.version}</strong><time datetime="${latest.date}">${dateOf(latest, en)}</time></div>
      <h2>${escapeText(latest.title[idx])}</h2>
      <p class="lead">${escapeText(latest.intro[idx])}</p>
-     <h3 class="notes-title">${tr("本版改动", "Changes in this release")}</h3>
-     <ul class="changes">${changeItems}</ul>
+     ${notes}
      <div class="article-actions">
       <a class="primary" data-download-option="release_page" href="${REPO}/releases/tag/v${latest.version}" ${external}>${icon("github")}${tr("完整说明与下载", "Full notes and downloads")}${icon("jump", 15)}</a>
      </div>
@@ -797,12 +808,12 @@ function writeOut(baseDir, relPath, content) {
   fs.writeFileSync(full, content, "utf8");
 }
 
-function renderAll(outputDir, releases) {
+function renderAll(outputDir, releases, latestNote) {
   const lastMod = releases[0]?.date || "2026-12-17";
   writeOut(outputDir, "index.html", renderHomePage("cn", releases));
   writeOut(outputDir, "en/index.html", renderHomePage("en", releases));
-  writeOut(outputDir, "changelog/index.html", renderChangelogPage("cn", releases));
-  writeOut(outputDir, "en/changelog/index.html", renderChangelogPage("en", releases));
+  writeOut(outputDir, "changelog/index.html", renderChangelogPage("cn", releases, latestNote));
+  writeOut(outputDir, "en/changelog/index.html", renderChangelogPage("en", releases, latestNote));
   for (const key of Object.keys(pages)) {
     writeOut(outputDir, key + "/index.html", renderTopicPage(key, "cn"));
     writeOut(outputDir, "en/" + key + "/index.html", renderTopicPage(key, "en"));

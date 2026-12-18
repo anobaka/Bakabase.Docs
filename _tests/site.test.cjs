@@ -142,7 +142,7 @@ test("all static entry points load site assets cleanly with valid canonicals and
 });
 
 // Capture rendered markup without a browser. Use a subpath to catch broken project Pages URLs.
-async function render(page, lang, data = records, hash = "") {
+async function render(page, lang, data = records, hash = "", fallback = false) {
   const base = new URL("https://example.com/project/");
   const location = new URL((page === "home" ? "" : "changelog/") + "?lang=" + lang + hash, base);
   const nodes = new Map();
@@ -150,6 +150,7 @@ async function render(page, lang, data = records, hash = "") {
     if (!nodes.has(key))
       nodes.set(key, {
         dataset: {},
+        blur() {},
         setAttribute(k, v) {
           this[k] = v;
         },
@@ -166,6 +167,7 @@ async function render(page, lang, data = records, hash = "") {
   const requested = [];
   const fetch = async (ref) => {
     requested.push(new URL(ref, location).href);
+    if (fallback && requested.length === 1) return { ok: false, status: 404 };
     return { ok: true, json: async () => JSON.parse(data) };
   };
   const context = vm.createContext({
@@ -179,9 +181,85 @@ async function render(page, lang, data = records, hash = "") {
   });
   vm.runInContext(read("assets/release-schema.js"), context);
   await vm.runInContext(read("assets/site.js"), context);
-  assert.deepEqual(requested, [base.href + "assets/releases.json"]);
+  const expected = [base.href + "assets/" + (page === "changelog" ? "catalog.json" : "latest.json")];
+  if (fallback) expected.push(base.href + "assets/releases.json");
+  assert.deepEqual(requested, expected);
   return { base, location, context, nodes, get };
 }
+
+test("a checkout without generated indexes retains the original release archive", async () => {
+  const { get } = await render("changelog", "cn", records, "", true);
+  assert.match(get("article").innerHTML, new RegExp(releases[0].version));
+});
+
+const plainRelease = {
+  version: "2.5.0-beta.112",
+  channel: "beta",
+  date: "2026-12-18",
+  title: ["新版发布", "New release"],
+  short: ["发布", "New"],
+  intro: ["更新说明", "Release notes"],
+  changes: [],
+  markdown: null,
+};
+
+test("latest news, stable downloads and the beta link follow releases without illustrated stories", async () => {
+  const stable = { ...plainRelease, version: "3.0.0", channel: "stable" };
+  const data = JSON.stringify([plainRelease, stable, ...releases]);
+  for (const lang of ["cn", "en"]) {
+    const { context, get } = await render("home", lang, data);
+    assert.ok(get(".news").href.endsWith("#" + plainRelease.version));
+    assert.ok(get("#recent").innerHTML.includes("#3.0.0"));
+    const dialog = get("dialog");
+    dialog.showModal = () => {};
+    context.downloads();
+    assert.ok(dialog.innerHTML.includes("archives/3.0.0/win-x64/Bakabase-3.0.0-win-x64-Setup.exe"));
+    assert.ok(dialog.innerHTML.includes("/releases/tag/v" + plainRelease.version));
+  }
+});
+
+test("a historical prerelease can be selected, found and navigated without a note body", async () => {
+  const legacy = { ...plainRelease, version: "1.9.0-beta10" };
+  const { context, get } = await render("changelog", "en", JSON.stringify([...releases, legacy]), "#v" + legacy.version);
+  assert.ok(get("article").innerHTML.includes("/tag/v" + legacy.version));
+  assert.doesNotMatch(get("article").innerHTML, /class="changes"/);
+  const search = get(".version-search");
+  search.value = "V1.9.0-beta10";
+  search.oninput();
+  assert.equal(get(".versions").innerHTML.match(/<a href=/g).length, 1);
+  search.onkeydown({ key: "Enter" });
+  assert.equal(context.location.hash, "#" + legacy.version);
+  search.value = "no-match";
+  search.oninput();
+  assert.match(get(".versions").innerHTML, /No matching version/);
+});
+
+test("a complete version match takes precedence over a longer version with the same prefix", async () => {
+  const exact = { ...plainRelease, version: "2.5.0-beta.1" };
+  const data = JSON.stringify([plainRelease, ...releases, exact]);
+  const { context, get } = await render("changelog", "cn", data);
+  const search = get(".version-search");
+  search.value = exact.version;
+  search.oninput();
+  search.onkeydown({ key: "Enter", isComposing: true });
+  assert.equal(context.location.hash, "");
+  search.onkeydown({ key: "Enter" });
+  assert.equal(context.location.hash, "#" + exact.version);
+});
+
+test("the static changelog includes formatted release notes and safely escaped Markdown source", () => {
+  const { renderChangelogPage } = require("../_automation/render-site.cjs");
+  const latest = { ...plainRelease, markdown: "b".repeat(64) };
+  const note = { html: "<h3>Features</h3>", markdown: "### Features\n</pre><script>malicious()</script>" };
+  for (const lang of ["cn", "en"]) {
+    const html = renderChangelogPage(lang, [latest, ...releases], note);
+    assert.ok(html.includes('data-note="' + latest.markdown + '"'));
+    assert.match(html, /<h3>Features<\/h3>/);
+    assert.ok(html.includes("&lt;script&gt;malicious()&lt;/script&gt;"));
+    assert.doesNotMatch(html, /<script>malicious/);
+    assert.ok(html.includes("/releases/tag/v" + latest.version));
+  }
+});
 
 for (const lang of ["cn", "en"]) {
   test(lang + " home, feature images and release demos resolve within the site", async () => {

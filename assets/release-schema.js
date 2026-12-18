@@ -54,4 +54,55 @@ function validRelease(r) {
   );
 }
 
-if (typeof module !== "undefined") module.exports = { validRelease, validGallery };
+// Older public tags use e.g. -beta10 or -rc3, and GitHub marked some
+// numeric-only tags as prereleases. The website follows that channel flag.
+function validCatalogVersion(version) {
+  return typeof version === "string" && /^\d+\.\d+\.\d+(?:-(?:beta|rc|alpha)(?:\.?\d+)?)?$/.test(version);
+}
+
+function validCatalogEntry(r) {
+  if (r?.markdown === undefined) return validRelease(r);
+  return (
+    validCatalogVersion(r.version) &&
+    ["stable", "beta"].includes(r.channel) &&
+    typeof r.date === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(r.date) &&
+    Number.isFinite(Date.parse(r.date)) &&
+    new Date(r.date).toISOString().slice(0, 10) === r.date &&
+    translationPair(r.title) &&
+    translationPair(r.short) &&
+    translationPair(r.intro) &&
+    Array.isArray(r.changes) &&
+    r.changes.length === 0 &&
+    (r.markdown === null || (typeof r.markdown === "string" && /^[a-f0-9]{64}$/.test(r.markdown))) &&
+    Object.keys(r).every((k) =>
+      ["version", "channel", "date", "title", "short", "intro", "changes", "markdown"].includes(k),
+    )
+  );
+}
+
+// Only HTTPS links to the project's docs, source and download hosts may
+// become clickable. The original Markdown remains intact in the source view.
+function validNoteLink(href) {
+  if (typeof href !== "string" || !href.startsWith("https://")) return false;
+  try {
+    const url = new URL(href);
+    return (
+      !url.username &&
+      !url.password &&
+      !url.port &&
+      [
+        "github.com",
+        "www.bakabase.com",
+        "cdn-public.anobaka.com",
+        "inside-world.anobaka.com",
+        "bakabase.oss-cn-shanghai.aliyuncs.com",
+      ].includes(url.hostname)
+    );
+  } catch {
+    return false;
+  }
+}
+
+if (typeof module !== "undefined")
+  module.exports = { validRelease, validGallery, validCatalogEntry, validCatalogVersion, validNoteLink };

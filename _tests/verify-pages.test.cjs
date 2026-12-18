@@ -13,6 +13,19 @@ function fixture(t) {
     "/en/": ["en/index.html", "text/html", "English"],
     "/guide/": ["guide/index.html", "text/html", "指南"],
     "/en/guide/": ["en/guide/index.html", "text/html", "Guide"],
+    "/changelog/": ["changelog/index.html", "text/html", "更新日志"],
+    "/en/changelog/": ["en/changelog/index.html", "text/html", "Updates"],
+    "/assets/catalog.json": [
+      "assets/catalog.json",
+      "application/json",
+      JSON.stringify([{ version: "1.2.3", markdown: "a".repeat(64) }]),
+    ],
+    "/assets/latest.json": ["assets/latest.json", "application/json", '[{"version":"1.2.3"}]'],
+    ["/assets/notes/" + "a".repeat(64) + ".json"]: [
+      "assets/notes/" + "a".repeat(64) + ".json",
+      "application/json",
+      '{"markdown":"notes"}',
+    ],
     "/assets/site-build.json": ["assets/site-build.json", "application/json", '{"revision":"current"}'],
     "/assets/releases.json": ["assets/releases.json", "application/json", '[{},{"gallery":[["new.jpg"]]}]'],
     "/imgs/v25/new.jpg": ["imgs/v25/new.jpg", "image/jpeg", Buffer.from([255, 216, 255, 4])],
@@ -31,7 +44,7 @@ function fixture(t) {
       pause: (ms) => delays.push(ms),
       request: async (url, options) => {
         const { origin, pathname } = new URL(url);
-        assert.equal(origin, "https://bakabase-compare.pages.dev");
+        assert.equal(origin, "https://bakabase-mirror.pages.dev");
         assert.equal(options.redirect, "manual");
         assert(options.signal instanceof AbortSignal);
         calls.push(pathname);
@@ -46,7 +59,7 @@ function fixture(t) {
 
 test("both languages, current gallery, WebP, manifest and 404 match the deployed bundle", async (t) => {
   const { files, calls, delays, verifyWith } = fixture(t);
-  assert.equal(await verifyWith(), 9);
+  assert.equal(await verifyWith(), 14);
   assert.deepEqual(calls.sort(), Object.keys(files).sort());
   assert.deepEqual(delays, []);
 });
@@ -63,7 +76,7 @@ test("retries stale responses and transport errors without rechecking successful
     }
   });
   assert.deepEqual(delays, [15_000]);
-  assert.deepEqual(calls.slice(9).sort(), ["/", "/assets/releases.json"]);
+  assert.deepEqual(calls.slice(14).sort(), ["/", "/assets/releases.json"]);
 });
 
 test("reports persistent redirects, missing noindex, incorrect MIME, stale images and SPA fallback", async (t) => {

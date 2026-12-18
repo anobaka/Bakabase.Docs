@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { setTimeout: sleep } = require("node:timers/promises");
 
-const origin = "https://bakabase-compare.pages.dev";
+const origin = "https://bakabase-mirror.pages.dev";
 const attempts = 6;
 
 // Read the expected bytes from the deployment itself. The main site's DNS,
@@ -13,6 +13,12 @@ const attempts = 6;
 function samples(dir) {
   assert(dir, "Usage: node _automation/verify-pages.cjs <comparison-directory>");
   const read = (name) => fs.readFileSync(path.join(dir, name));
+  const catalog = read("assets/catalog.json");
+  const latest = read("assets/latest.json");
+  const rows = JSON.parse(catalog);
+  assert(rows.length && rows[0].version === JSON.parse(latest)[0].version, "Catalog and downloads disagree");
+  const hash = rows.find((r) => r.markdown)?.markdown;
+  if (hash) assert(/^[0-9a-f]{64}$/.test(hash), "Invalid Markdown reference");
   const manifest = read("assets/releases.json");
   const releases = JSON.parse(manifest);
   const shot = releases.find((r) => r.gallery?.length)?.gallery[0][0];
@@ -26,12 +32,17 @@ function samples(dir) {
   assert(preview, "No optimized WebP preview in the Pages artifact");
   const image = shot ? "imgs/v25/" + shot : "assets/library.png";
   return [
-    ...["/", "/en/", "/guide/", "/en/guide/"].map((route) => ({
+    ...["/", "/en/", "/guide/", "/en/guide/", "/changelog/", "/en/changelog/"].map((route) => ({
       route,
       bytes: read(route.slice(1) + "index.html"),
     })),
     { route: "/assets/site-build.json", bytes: read("assets/site-build.json") },
     { route: "/assets/releases.json", bytes: manifest },
+    { route: "/assets/catalog.json", bytes: catalog },
+    { route: "/assets/latest.json", bytes: latest },
+    ...(hash
+      ? [{ route: "/assets/notes/" + hash + ".json", bytes: read("assets/notes/" + hash + ".json") }]
+      : []),
     { route: "/" + image, bytes: read(image) },
     { route: "/assets/optimized/" + preview, bytes: read("assets/optimized/" + preview) },
     { route: "/imgs/missing-image.png", status: 404, bytes: read("404.html") },

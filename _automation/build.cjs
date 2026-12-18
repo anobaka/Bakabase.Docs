@@ -1,9 +1,11 @@
 // Build a static site from repository files and a complete, paginated public
-// release snapshot. No unreviewed release text or URL enters the site.
+// release snapshot. The app manifest contains only reviewed stories.
+// Separate website JSON files provide the complete Markdown archive.
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { compose, validate } = require("./compose.cjs");
+const { catalog } = require("./catalog.cjs");
 const { renderAll } = require("./render-site.cjs");
 const { validGallery, validRelease } = require("../assets/release-schema.js");
 
@@ -142,19 +144,36 @@ function assemble(base, stories, releases, editions = {}) {
   return entries;
 }
 
-function releaseEntries(releaseFile) {
-  const base = require("../assets/releases.json");
+function snapshot(releaseFile) {
   const releases = JSON.parse(fs.readFileSync(releaseFile, "utf8")).flat();
   assert(
     releases.some((r) => source(r)?.version === "2.5.0-beta.74"),
     "Incomplete release snapshot",
   );
-  return assemble(base, require("./stories.json"), releases, require("./editions.json"));
+  return releases;
+}
+
+function highlightsFor(releases) {
+  return assemble(
+    require("../assets/releases.json"),
+    require("./stories.json"),
+    releases,
+    require("./editions.json"),
+  );
+}
+
+function releaseEntries(releaseFile) {
+  return highlightsFor(snapshot(releaseFile));
+}
+
+function siteCatalog(releaseFile, options) {
+  const releases = snapshot(releaseFile);
+  return catalog(releases, highlightsFor(releases), options);
 }
 
 if (require.main === module) {
   const [releaseFile, output] = process.argv.slice(2);
-  const entries = releaseEntries(releaseFile);
+  const { entries, latest, notes, highlights } = siteCatalog(releaseFile);
   fs.mkdirSync(output);
   for (const item of paths) {
     fs.cpSync(path.join(root, item), path.join(output, item), {
@@ -165,9 +184,17 @@ if (require.main === module) {
       },
     });
   }
-  fs.writeFileSync(path.join(output, "assets/releases.json"), JSON.stringify(entries, null, 2) + "\n");
-  renderAll(output, entries);
-  console.log("Published versions with highlights:", entries.map((e) => e.version).join(", "));
+  const assets = path.join(output, "assets");
+  fs.writeFileSync(path.join(assets, "releases.json"), JSON.stringify(highlights, null, 2) + "\n");
+  fs.writeFileSync(path.join(assets, "catalog.json"), JSON.stringify(entries) + "\n");
+  fs.writeFileSync(path.join(assets, "latest.json"), JSON.stringify(latest) + "\n");
+  fs.mkdirSync(path.join(assets, "notes"));
+  for (const [hash, bytes] of notes) {
+    fs.writeFileSync(path.join(assets, "notes", hash + ".json"), bytes);
+  }
+  const lastNote = notes.get(entries[0]?.markdown);
+  renderAll(output, entries, lastNote ? JSON.parse(lastNote) : undefined);
+  console.log("Public releases:", entries.length, "with highlights:", highlights.length);
 }
 
-module.exports = { assemble, paths, releaseEntries };
+module.exports = { assemble, paths, releaseEntries, siteCatalog };
