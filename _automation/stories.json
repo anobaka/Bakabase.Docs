@@ -485,11 +485,19 @@
         "See the active search and selection",
         "资源页用新的颜色和边框标出当前标签页、筛选条件和选中的资源。搜索框旁仍可添加筛选器和条件组，面板底部可把结果放到新标签页里比较。",
         "New colors and outlines distinguish the active tab, filters and selected resources. Add filters or groups beside the search box, then open the results in a new tab to compare searches."
+      ],
+      [
+        1774,
+        "预览资源卡片的显示效果",
+        "Preview your resource cards",
+        "打开「资源页设置 → 资源卡片」，调整每行卡片数、封面裁切和显示的属性。示例卡片会同步变化，设置会自动保存。",
+        "Open Resource page settings → Resource cards to change the number of cards per row, cover fit and visible properties. The preview updates as you go and your changes save automatically."
       ]
     ],
     "gallery": [
       ["resource-browser-1774-cn.png", "资源卡片与已保存的搜索", "Resource cards and saved searches"],
-      ["resource-filter-1774-cn.png", "添加条件与最近筛选", "Add conditions and reuse recent filters"]
+      ["resource-filter-1774-cn.png", "添加条件与最近筛选", "Add conditions and reuse recent filters"],
+      ["resource-settings-1774-cn.png", "资源卡片实时预览", "Live card preview"]
     ]
   },
   "1775": {
@@ -544,6 +552,13 @@
         "Find a page or check a task",
         "按 Ctrl+K（Mac 上按 ⌘K）搜索页面，用方向键选择后按回车打开。点击小 Baka 可以查看任务进度，按类型或状态筛选。双击小 Baka 可以打开聊天面板。",
         "Press Ctrl+K (⌘K on Mac) to search for a page, then use the arrow keys and Enter to open it. Click Baka to see progress and filter background tasks by type or status. Double-click Baka to open the chat panel."
+      ],
+      [
+        1777,
+        "切换页面时，标题位置更稳定",
+        "Page titles stay aligned",
+        "从侧栏切换媒体库、数据管理和工具页面时，标题与图标从同一位置开始排列。窗口变窄时，放不下的操作按钮会换行。",
+        "Library, data and tool pages share the same starting position for their icons and titles. Actions wrap onto a new line when space is tight."
       ]
     ],
     "gallery": [
@@ -579,11 +594,19 @@
         "Organize cards and extensions",
         "在「数据管理 → 数据卡片」中编辑卡片类型，可以同时核对标识属性、名称预览和关联规则。窄屏下也能在展示模板里调整属性位置。在「文件类型分组」中点击组名旁的铅笔即可修改扩展名。",
         "In Data Management → Data Cards, edit a card type to review its identity fields, name preview and linking rules together. Reposition fields in the display template on smaller screens too. In File Type Groups, select the pencil in a group’s row to edit its extensions."
+      ],
+      [
+        1779,
+        "边改选项，边看属性示例",
+        "Preview custom property options",
+        "在「数据管理 → 自定义属性」中编辑单选属性。拖动手柄调整顺序，点名称直接改字，右侧示例会显示当前选项的效果。",
+        "Open Data Management → Custom Property and edit a single-choice property. Drag the handles to reorder options or select a name to edit it. The preview shows how the value will appear."
       ]
     ],
     "gallery": [
       ["data-card-settings-1779-cn.png", "数据卡片的基础配置、自动关联与更新规则", "Identity, automatic linking and update rules for a card type"],
-      ["file-groups-1779-cn.png", "文件类型分组", "File type groups"]
+      ["file-groups-1779-cn.png", "文件类型分组", "File type groups"],
+      ["property-options-1779-cn.png", "单选属性与预览", "Single-choice preview"]
     ]
   },
   "1780": {
@@ -614,10 +637,18 @@
         "Check which devices manage or sync with each other",
         "在「多设备互联 → 设备关系图」中，选中设备或连线即可查看详情。图上只有本机时，点击「查找附近设备」寻找同一局域网内的其他 Bakabase 设备。",
         "In Multi-device → Device map, select a device or connection to inspect its details. If only this device appears, choose Find nearby devices to look for other Bakabase installations on your network."
+      ],
+      [
+        1781,
+        "选择要同步的设备",
+        "Choose a device to sync with",
+        "打开「数据同步 → 与另一台设备同步」。如果列表里没找到目标设备，勾选「输入设备地址」，填写地址后再继续。",
+        "Open Data sync → Sync with another device. If the device is missing from the list, select Enter a device address and type its address to continue."
       ]
     ],
     "gallery": [
-      ["device-map-1781-cn.png", "设备关系图", "Device map"]
+      ["device-map-1781-cn.png", "设备关系图", "Device map"],
+      ["add-sync-1781-cn.png", "手动填写设备地址", "Enter an address"]
     ]
   },
   "1782": {
@@ -631,10 +662,18 @@
         "Spot steps that need attention",
         "从「工具 → 工作流」打开编辑器。启用开关和保存按钮采用了新的配色。遇到橙色圆点时，选中对应节点，在右侧补齐设置，再保存工作流。",
         "Open the editor from Tools → Workflows. The Enabled switch and Save button now stand out from the canvas. Select a node marked with an orange dot, complete its settings on the right, then save the workflow."
+      ],
+      [
+        1782,
+        "在获取资源前核对工作流",
+        "Check a workflow before acquiring resources",
+        "在「工具 → 获取资源」打开「已配置工作流」。侧栏会列出每个流程适用的输入和执行顺序，展开「缺少配置」就能查看还需补齐的设置。",
+        "Open Tools → Acquire Resources → Configured workflows. Each card lists the inputs it accepts and the steps it runs. Expand a warning to see which settings are missing."
       ]
     ],
     "gallery": [
-      ["workflow-editor-1782-cn.png", "工作流画布", "Workflow canvas"]
+      ["workflow-editor-1782-cn.png", "工作流画布", "Workflow canvas"],
+      ["workflow-check-1782-cn.png", "工作流配置检查", "Workflow checks"]
     ]
   },
   "1783": {
@@ -648,10 +687,18 @@
         "Review usage and find calls by model",
         "「AI → 用量统计」用卡片展示今日和本月的用量、调用次数与缓存命中率。在「审计日志」中输入模型名称，按回车或点击新增的「搜索」按钮，再打开详情查看单次调用。",
         "AI → Usage Stats shows daily and monthly token totals, calls and cache hit rate in a grid of cards. In Audit Log, enter a model name and press Enter or click the new Search button. Open a result to inspect the call."
+      ],
+      [
+        1783,
+        "配置 AI 服务时看清可用能力",
+        "Check what an AI provider supports",
+        "在「AI 配置」点击「新增 AI 服务提供方」。选择类型后，表单会标出必填项，并显示能否启用大语言模型或内容生成。",
+        "In AI Configuration, select Add AI Provider and choose a type. The form marks the required fields and shows whether you can enable language models or content generation."
       ]
     ],
     "gallery": [
-      ["ai-usage-1783-cn.png", "AI 用量（示例）", "AI usage (sample)"]
+      ["ai-usage-1783-cn.png", "AI 用量（示例）", "AI usage (sample)"],
+      ["add-provider-1783-cn.png", "新增 AI 服务提供方", "Add an AI provider"]
     ]
   },
   "1784": {
@@ -665,10 +712,18 @@
         "Check the interval and earliest start time",
         "在「系统 → 后台任务」中，点击可重复任务的调度时间。间隔、单位和最早运行时间的标签移到了输入框上方。请按运行 Bakabase 的设备所在时区填写。",
         "In System → Background Task, select a recurring task’s schedule. Labels now sit above the interval, unit and earliest start time. Use the time zone of the device running Bakabase."
+      ],
+      [
+        1784,
+        "按站点管理账号",
+        "Manage accounts by site",
+        "在「系统 → 第三方配置」选择站点，点击「添加账号」填写备注和凭据。支持验证的站点可以先验证，再保存。",
+        "In System → Third Party Config, select a site and choose Add Account. Enter a name and the credentials for that site. Where available, use Validate before saving."
       ]
     ],
     "gallery": [
-      ["task-schedule-1784-cn.png", "任务调度", "Task schedule"]
+      ["task-schedule-1784-cn.png", "任务调度", "Task schedule"],
+      ["site-account-1784-cn.png", "站点账号设置", "Site account settings"]
     ]
   }
 }
