@@ -46,7 +46,7 @@ function inputs(file) {
 
 async function plan(
   expected,
-  { target = "changed", scheduled = false, mirrorEnabled = true, request = fetch } = {},
+  { target = "changed", scheduled = false, mirrorEnabled = true, request = fetch, warn = console.warn } = {},
 ) {
   if (!["changed", "both", ...Object.keys(hosts)].includes(target)) throw new Error("Unknown destination");
   if (!mirrorEnabled && ["cloudflare", "both"].includes(target)) {
@@ -71,7 +71,7 @@ async function plan(
       } catch {
         // A network outage during a poll should not trigger repeated uploads.
         // On an explicit push, allow deployment even when the old host is down.
-        console.warn(
+        warn(
           "::warning::Could not check " +
             key +
             (scheduled ? ". Retry on the next poll." : ". Scheduling a deployment."),

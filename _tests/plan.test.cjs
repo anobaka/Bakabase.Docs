@@ -52,16 +52,21 @@ test("repair either stale destination or change only mirror staging without publ
 });
 
 test("an unreachable host cannot suppress the other job or cause repeated scheduled uploads", async () => {
+  const warnings = [];
+  const warn = (message) => warnings.push(message);
   const request = async (url) => {
     if (url.includes("pages.dev")) throw Error("DNS");
     return new Response("", { status: 404 });
   };
-  assert.deepEqual(await plan(current, { request, scheduled: true }), {
+  assert.deepEqual(await plan(current, { request, warn, scheduled: true }), {
     github: true,
     cloudflare: false,
     build: true,
   });
-  assert.deepEqual(await plan(current, { request }), { github: true, cloudflare: true, build: true });
+  assert.deepEqual(await plan(current, { request, warn }), { github: true, cloudflare: true, build: true });
+  assert.equal(warnings.length, 2);
+  assert.match(warnings[0], /cloudflare.*Retry/);
+  assert.match(warnings[1], /cloudflare.*Scheduling/);
 });
 
 test("manual recovery targets only the requested production site", async () => {
