@@ -318,6 +318,28 @@ test("homepage JSON-LD includes SoftwareApplication and FAQPage in both language
   }
 });
 
+test("desktop downloads use the stable version and platform in the CDN archive path", async () => {
+  const version = "12.34.56";
+  const beta = releases.find((r) => r.channel === "beta");
+  const stable = { ...releases.find((r) => r.channel === "stable"), version };
+  const data = JSON.stringify([beta, stable, ...releases]);
+  const base = `https://cdn-public.anobaka.com/app/bakabase/archives/${version}`;
+  for (const lang of ["cn", "en"]) {
+    const { context, get } = await render("home", lang, data);
+    const dialog = get("dialog");
+    dialog.showModal = () => {};
+    context.downloads();
+    const links = Object.fromEntries(
+      Array.from(dialog.innerHTML.matchAll(/data-download-option="([^"]+)" href="([^"]+)"/g), (m) => [m[1], m[2]]),
+    );
+    assert.equal(links.windows_installer, `${base}/win-x64/Bakabase-${version}-win-x64-Setup.exe`);
+    assert.equal(links.windows_portable, `${base}/win-x64/Bakabase-${version}-win-x64-Portable.zip`);
+    assert.equal(links.mac_apple, `${base}/osx-arm64/Bakabase-${version}-osx-arm64-Setup.pkg`);
+    assert.equal(links.mac_intel, `${base}/osx-x64/Bakabase-${version}-osx-x64-Setup.pkg`);
+    assert.equal(links.beta, `https://github.com/anobaka/Bakabase/releases/tag/v${beta.version}`);
+  }
+});
+
 test("download dialog links locale-appropriate Docker guide and first-library guide", async () => {
   for (const [lang, dockerFile] of [
     ["cn", "docker-installation.md"],
