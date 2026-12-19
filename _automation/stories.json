@@ -750,5 +750,29 @@
       ["help-center-1788-cn.png", "快速上手与官网图解入口", "Getting started and links to illustrated guides"],
       ["help-path-example-1788-cn.png", "窄屏下查看目录示例", "Folder examples on a narrow screen"]
     ]
+  },
+  "1793": {
+    "priority": 75,
+    "title": ["桌面图标与启动窗口统一为新品牌", "Desktop icons and splash windows match the new brand"],
+    "short": ["品牌图标与启动页", "Icons and splash windows"],
+    "changes": [
+      [
+        1793,
+        "全平台应用图标统一更新",
+        "Unified app icons across desktop and mobile",
+        "桌面端程序主图标、窗口标题栏、任务栏、系统托盘、macOS 程序坞、网页兜底图标及移动端应用图标已统一更新为新的像素风 Bakabase 标志。",
+        "The desktop executable, window title bars, taskbar, system tray, macOS Dock, fallback favicon and mobile app icons now use the pixel Bakabase mark."
+      ],
+      [
+        1793,
+        "启动、升级备份与退出窗口配色同步",
+        "Startup, update and exit windows follow the new theme",
+        "更新重启后的启动与备份窗口、数据迁移进度窗口，以及关闭确认与更新收尾弹窗已换上新版字标和深浅色配色，并修复了退出弹窗在部分环境下图标和按钮文字不显示的问题。",
+        "The startup and backup splash, data relocation progress window, and exit or update shutdown dialogs now share the updated wordmark and light/dark palette, and no longer hide the badge icon or secondary button labels."
+      ]
+    ],
+    "gallery": [
+      ["desktop-brand-1793-cn.webp", "深浅色启动备份、更新关闭、退出确认窗口与新图标", "Startup backup, update shutdown, exit confirmation and icons in dark and light themes"]
+    ]
   }
 }
