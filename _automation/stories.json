@@ -774,5 +774,38 @@
     "gallery": [
       ["desktop-brand-1793-cn.webp", "深浅色启动备份、更新关闭、退出确认窗口与新图标", "Startup backup, update shutdown, exit confirmation and icons in dark and light themes"]
     ]
+  },
+  "1795": {
+    "priority": 60,
+    "title": ["刷新后继续浏览当前页", "Keep your page when you refresh"],
+    "short": ["资源浏览", "Browsing resources"],
+    "intro": ["资源列表会记住每个标签页的页码。展开长目录时能看到更多条目，资源详情里的播放按钮也能显示完整文字。", "Each resource tab remembers its page. Long folders use the available height, and the play button shows its full label in narrow layouts."],
+    "changes": [
+      [
+        1795,
+        "每个标签页分别记住页码",
+        "Each tab remembers its own page",
+        "在资源列表中直接跳页或向下滚动翻页，刷新后会回到该标签页上次显示的页码。修改筛选条件或重新搜索时，仍从第 1 页开始。",
+        "Jump to a page or scroll through the resource list. Refreshing returns you to the page you were viewing in that tab. Changing filters or running a new search starts at page 1."
+      ],
+      [
+        1795,
+        "展开的目录随窗口高度伸缩",
+        "Expanded folders fit the window",
+        "在「收录与归类」或「已配置规则」中展开长目录。调高窗口或收起示例后，目录树会用满下方空间。",
+        "Expand a long folder in Add & organize or Saved rules. Making the window taller or collapsing the example gives the folder tree more room to show entries."
+      ],
+      [
+        1795,
+        "窄栏也能看全播放按钮文字",
+        "Read the full play button label in narrow columns",
+        "打开资源详情时，「使用本机已配置的播放器」会在空间不足时自动换行。",
+        "In resource details, “Open with this device’s configured player” wraps onto multiple lines when space is limited."
+      ]
+    ],
+    "gallery": [
+      ["path-mark-tree-1795-cn.webp", "展开的目录一直显示到列表底部", "An expanded folder fills the available list height"],
+      ["resource-player-1795-cn.webp", "三栏布局下的播放按钮自动换行", "The play button label wraps in the three-column layout"]
+    ]
   }
 }
