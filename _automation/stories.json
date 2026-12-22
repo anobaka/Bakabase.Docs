@@ -924,5 +924,24 @@
     "gallery": [
       ["lil-baka-states-1804-cn.webp", "待机、忙碌、完成、拖动和贴边时的小 Baka", "Idle, working, finished, being dragged and docked"]
     ]
+  },
+  "1806": {
+    "priority": 54,
+    "title": ["原地查看完整的资源名称和标签", "Read full resource names and tags in place"],
+    "short": ["卡片原位展开", "Card captions"],
+    "intro": ["将鼠标停在显示不全的名称或标签上，就能看到完整内容。实色背景会遮住下方的部分封面，下一排卡片不会移动。", "Hover over a clipped name or tag list to expand it on the card. A solid background keeps the text readable over the cover below, and the next row stays in place."],
+    "changes": [
+      [
+        1806,
+        "滚动查看和收起",
+        "Scroll through the text and close the panel",
+        "下方空间不足时，内容会向上展开。内容很长时，可以在展开区域内滚动。你仍然可以选中文字或点击标签。移开鼠标或按 Esc 即可收起。",
+        "If space is tight below the card, the panel opens upward. Scroll inside it to read longer text. You can still select text or click tags. Move the pointer away or press Esc to close the panel."
+      ]
+    ],
+    "gallery": [
+      ["resource-caption-name-1806-cn.webp", "左侧卡片展开长名称", "Full name on the left card"],
+      ["resource-caption-tags-1806-cn.webp", "中间卡片展开多行标签", "All tags on the middle card"]
+    ]
   }
 }
