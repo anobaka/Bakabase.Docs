@@ -478,3 +478,23 @@ test("theme changes work even when the browser refuses to save settings", async 
   button.onclick();
   assert.equal(context.document.documentElement.dataset.theme, "dark");
 });
+
+test("Lil’ Baka opens the localized library walkthrough on static and client-rendered home pages", async () => {
+  for (const lang of ["cn", "en"]) {
+    const en = lang === "en";
+    const { base, get } = await render("home", lang);
+    const page = new URL(en ? "en/" : "./", base);
+    for (const [html, url] of [
+      [read(en ? "en/index.html" : "index.html"), page],
+      [get("main").innerHTML, base],
+    ]) {
+      const links = [...html.matchAll(/<a class="lil-baka" href="([^"]+)" aria-label="([^"]+)">\s*<img src="([^"]+)" alt=""/g)];
+      assert.equal(links.length, 1);
+      const [, link, label, image] = links[0];
+      assert.equal(new URL(link, url).href, new URL("guide/walkthrough/#library", page).href);
+      assert.match(label, en ? /first folder with Lil’ Baka/ : /小 Baka.*收录/);
+      assert.equal(new URL(image, url).href, new URL("assets/pixel/lil-baka.svg", base).href);
+    }
+    assert.match(read((en ? "en/" : "") + "guide/walkthrough/index.html"), /id="library"/);
+  }
+});

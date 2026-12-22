@@ -355,9 +355,12 @@ body > header {
 .scene {
   z-index: -1;
   pointer-events: none;
+  container-type: size;
   background-image: var(--scene-night);
   background-size: cover;
-  background-position: 64% 52%;
+  --crop-x: 0.64;
+  --crop-y: 52%;
+  background-position: calc(var(--crop-x) * 100%) var(--crop-y);
 }
 [data-theme="light"] .scene {
   background-image: var(--scene-day);
@@ -405,9 +408,78 @@ body > header {
 .stars i:nth-child(odd) {
   background: var(--lime);
 }
-[data-theme="light"] .stars {
+[data-theme="light"] .stars i {
   display: none;
 }
+/* Anchor the sprite to the shop steps as the 2.45:1 illustration crops. */
+.lil-baka {
+  --sprite: 52px;
+  position: absolute;
+  z-index: 2;
+  pointer-events: auto;
+  left: 68%;
+  bottom: 13.5%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: end center;
+  width: max(44px, var(--sprite));
+  height: max(44px, var(--sprite));
+}
+@supports (width: 1cqh) {
+  .lil-baka {
+    --art-width: max(100cqw, 245cqh);
+    --sprite: clamp(34px, 11cqh, 78px);
+    left: calc((100% - var(--art-width)) * var(--crop-x) + var(--art-width) * 0.682);
+  }
+}
+.lil-baka::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 76%;
+  height: 12%;
+  border-radius: 50%;
+  background: #0b052d99;
+}
+.lil-baka img {
+  position: relative;
+  width: var(--sprite);
+  height: var(--sprite);
+  object-fit: cover;
+  object-position: top;
+}
+.lil-baka span {
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  bottom: calc(var(--sprite) + 10px);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: max-content;
+  padding: 7px 11px;
+  font-size: 13px;
+  font-weight: 650;
+  background: var(--ink-on);
+  color: var(--lime);
+  border: 2px solid var(--lime);
+  border-radius: 6px;
+}
+.lil-baka span::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 6px);
+  border: 6px solid transparent;
+  border-top: 7px solid var(--lime);
+}
+.lil-baka:is(:hover, :focus-visible, :active) img {
+  object-position: bottom;
+}
+.lil-baka:is(:hover, :focus-visible) span {
+  visibility: visible;
+}
+
 @keyframes sparkle {
   0%,
   15% {
@@ -419,6 +491,8 @@ body > header {
   }
 }
 .intro {
+  /* Keep the scene link reachable through the empty half of the intro. */
+  pointer-events: none;
   position: relative;
   min-height: clamp(550px, 42.6vw, 790px);
   padding-block: clamp(52px, 5.2vw, 98px);
@@ -426,6 +500,7 @@ body > header {
   align-items: center;
 }
 .hero-copy {
+  pointer-events: auto;
   width: 48%;
   position: relative;
 }
@@ -1060,7 +1135,8 @@ dialog.viewer {
     mask-image: linear-gradient(90deg, transparent, #000 20% 92%, transparent);
   }
   .scene {
-    background-position: 50% 15%;
+    --crop-x: 0.5;
+    --crop-y: 15%;
   }
 }
 @media (max-width: 1220px) {
@@ -1086,7 +1162,8 @@ dialog.viewer {
     width: 50%;
   }
   .scene {
-    background-position: 59% 50%;
+    --crop-x: 0.59;
+    --crop-y: 50%;
   }
   .intro {
     min-height: 520px;
@@ -1172,7 +1249,7 @@ dialog.viewer {
     padding-inline: 18px;
   }
   .scene {
-    background-position: 56% 50%;
+    --crop-x: 0.56;
   }
   .scene:after {
     background:
@@ -1257,7 +1334,7 @@ dialog.viewer {
     width: 92%;
   }
   .scene {
-    background-position: 58% 50%;
+    --crop-x: 0.58;
   }
   .hero-copy .actions > * {
     padding: 13px 15px 15px;
@@ -1418,7 +1495,7 @@ dialog.viewer {
     overflow: hidden;
   }
   .scene {
-    background-position: 87% center;
+    --crop-x: 0.87;
   }
   .scene:after {
     background: linear-gradient(180deg, #0e0b2b 0%, transparent 9%, transparent 90%, #0e0d19 100%);

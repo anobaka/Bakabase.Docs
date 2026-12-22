@@ -313,8 +313,8 @@ const captions = [
 function homepage() {
   document.title = tr("Bakabase · 个人媒体库", "Bakabase · Personal media library");
   $("main").innerHTML = `<section class="hero">
- <div class="scene" aria-hidden="true">
-  <div class="stars">${[
+ <div class="scene">
+  <div class="stars" aria-hidden="true">${[
     [49, 12, 10],
     [36, 38, 7],
     [6, 16, 6],
@@ -326,6 +326,10 @@ function homepage() {
   ]
     .map(([x, y, w], i) => `<i style="--x:${x}%;--y:${y}%;--w:${w}px;--d:${i * -0.7}s"></i>`)
     .join("")}</div>
+     <a class="lil-baka" href="${home}${en ? "en/" : ""}guide/walkthrough/#library" aria-label="${tr("小 Baka 带你收录第一个目录", "Import your first folder with Lil’ Baka")}">
+       <img src="${home}assets/pixel/lil-baka.svg" alt="" width="52" height="52">
+       <span aria-hidden="true">${tr("跟我收录第一个目录", "Import your first folder")} ${icon("arrow", 14)}</span>
+     </a>
  </div>
  <div class="wrap intro"><div class="hero-copy">
    <a class="news" href="${archive}">${tr("查看最近更新", "Latest release")}${icon("right", 15)}</a>

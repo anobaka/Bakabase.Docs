@@ -174,6 +174,7 @@ function renderDocument({
 }) {
   const en = lang === "en";
   const htmlLang = en ? "en" : "zh-CN";
+  const siteVersion = pageType === "home" ? `${CSS_VERSION}.1` : CSS_VERSION;
   const canonicalUrl = SITE_ORIGIN + canonicalPath;
   const cnUrl = SITE_ORIGIN + cnPath;
   const enUrl = SITE_ORIGIN + enPath;
@@ -215,13 +216,13 @@ function renderDocument({
       })();
     </script>
     <link rel="icon" href="${root}assets/stack.svg?v=${ASSET_VERSION}" />
-    <link rel="stylesheet" href="${root}assets/site.css?v=${CSS_VERSION}" />
+    <link rel="stylesheet" href="${root}assets/site.css?v=${siteVersion}" />
     <link rel="stylesheet" href="${root}assets/${pageType === "changelog" ? "journal" : "guide"}.css?v=${CSS_VERSION}" />
     <link rel="stylesheet" href="${root}assets/analytics.css?v=${CSS_VERSION}" />
     ${headExtra ? headExtra + "\n    " : ""}<script type="application/ld+json">${safeJsonLd(jsonLd)}</script>
     <script defer src="${root}assets/release-schema.js?v=${CSS_VERSION}"></script>
     <script defer src="${root}assets/analytics.js?v=${CSS_VERSION}"></script>
-    <script defer src="${root}assets/site.js?v=${CSS_VERSION}"></script>
+    <script defer src="${root}assets/site.js?v=${siteVersion}"></script>
   </head>
   <body data-page="${escapeText(pageType)}" data-root="${escapeText(root)}" data-prerendered="true"${slugAttr}>
     ${renderHeader({ lang, root, pageType, switchHref })}
@@ -313,8 +314,8 @@ function renderHomePage(lang, releases) {
     .join("");
 
   const mainHtml = `<section class="hero">
-   <div class="scene" role="img" aria-label="${escapeText(copy.artAlt)}">
-  <div class="stars">${[
+   <div class="scene">
+  <div class="stars" role="img" aria-label="${escapeText(copy.artAlt)}">${[
     [49, 12, 10],
     [36, 38, 7],
     [6, 16, 6],
@@ -326,6 +327,10 @@ function renderHomePage(lang, releases) {
   ]
     .map(([x, y, w], i) => `<i style="--x:${x}%;--y:${y}%;--w:${w}px;--d:${i * -0.7}s"></i>`)
     .join("")}</div>
+     <a class="lil-baka" href="${pageBase}guide/walkthrough/#library" aria-label="${tr("小 Baka 带你收录第一个目录", "Import your first folder with Lil’ Baka")}">
+       <img src="${root}assets/pixel/lil-baka.svg" alt="" width="52" height="52">
+       <span aria-hidden="true">${tr("跟我收录第一个目录", "Import your first folder")} ${icon("arrow", 14)}</span>
+     </a>
  </div>
  <div class="wrap intro">
     <div class="hero-copy">
