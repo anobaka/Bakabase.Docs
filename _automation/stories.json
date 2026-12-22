@@ -807,5 +807,53 @@
       ["path-mark-tree-1795-cn.webp", "展开的目录一直显示到列表底部", "An expanded folder fills the available list height"],
       ["resource-player-1795-cn.webp", "三栏布局下的播放按钮自动换行", "The play button label wraps in the three-column layout"]
     ]
+  },
+  "1798": {
+    "priority": 46,
+    "title": ["补查自定义更新源的版本说明", "Release notes from custom update sources"],
+    "short": ["更新说明", "Release notes"],
+    "intro": ["安装包可能比图文说明先发布。打开更新日志时，Bakabase 会再次检查该版本的说明是否已经就绪。", "An installer may arrive before its illustrated notes. When you open the changelog, Bakabase checks whether the notes for that version are ready."],
+    "changes": [
+      [
+        1798,
+        "更新日志会重新检查同一版本的说明",
+        "The changelog checks again for the same version",
+        "如果自定义更新源的原文只有部署记录，Bakabase 会重新获取该版本的图文说明。若仍无详情，页面会明确提示。点击「查看更新源原文」可展开原始记录。",
+        "If a custom update source provides only a deployment record, Bakabase checks that version for illustrated notes again. If details are still unavailable, the changelog says so. Select “View the original text from the update source” to expand the archived record."
+      ]
+    ]
+  },
+  "1799": {
+    "priority": 64,
+    "title": ["优先加载可见资源", "Visible resources load first"],
+    "short": ["资源列表", "Resource list"],
+    "intro": ["快速滚动资源列表后，当前屏幕上的卡片会优先加载封面和可播放文件。", "When you scroll quickly through the resource list, Bakabase prioritizes covers and playable files for the cards now on screen."],
+    "changes": [
+      [
+        1799,
+        "滚动后优先处理可见卡片",
+        "Scrolling gives visible cards priority",
+        "在资源列表中连续翻过多行后，新进入视野的卡片可以先加载。重复请求会合并，先前的请求和后台任务也会继续处理。",
+        "Scroll past several rows and the newly visible cards move up the queue. Bakabase combines duplicate requests and keeps earlier requests and background tasks moving."
+      ]
+    ]
+  },
+  "1800": {
+    "priority": 68,
+    "title": ["页面加载提示", "Page loading indicators"],
+    "short": ["页面加载", "Page loading"],
+    "intro": ["打开资源列表等页面时，如果数据需要一点时间才能返回，内容区中央会显示「加载中」。", "When a page such as the resource list takes a moment to open, a loading message appears in the center of the content area."],
+    "changes": [
+      [
+        1800,
+        "区分正在加载和没有结果",
+        "Tell when results are still loading",
+        "首次打开资源列表时，搜索完成后才会提示没有结果。加载很快时，提示不会一闪而过。若初次加载失败，可点击「重试」。",
+        "When you open the resource list, Bakabase waits for the search to finish before showing “No Resources Found”. Quick searches skip the loading message to avoid flicker. If the initial request fails, select Retry."
+      ]
+    ],
+    "gallery": [
+      ["resource-list-loading-1800-cn.webp", "筛选条件已显示，右侧正在加载资源", "Filters stay visible while the resource list loads"]
+    ]
   }
 }
