@@ -825,16 +825,16 @@
   },
   "1799": {
     "priority": 64,
-    "title": ["优先加载可见资源", "Visible resources load first"],
+    "title": ["优先加载正在查看的资源", "Priority for the resources you’re viewing"],
     "short": ["资源列表", "Resource list"],
-    "intro": ["打开资源列表或滚动到新位置时，当前可见的卡片会优先加载封面和可播放文件。", "When you open the resource list or scroll to a new position, Bakabase prioritizes covers and playable files for the cards on screen."],
+    "intro": ["无论列表如何排序，Bakabase 都会优先加载你正在查看或主动请求的资源。", "Bakabase prioritizes the resources you’re viewing or asking to load, regardless of how you sort the list."],
     "changes": [
       [
         1799,
-        "新加入的资源在首屏就能优先加载",
-        "New arrivals get priority on the first screen",
-        "按添加时间从新到旧排序时，排在前面的资源会优先准备封面，无需先滚动。滚动后，加载顺序会跟随当前可见的卡片调整，后台任务也能继续进行。",
-        "Sort by date added, newest first. Covers for the top cards get priority as soon as the list opens. As you scroll, priority follows the visible cards while earlier requests and background tasks continue."
+        "优先准备封面和可播放文件",
+        "Covers and playable files get priority",
+        "资源卡片一进入视野，或你主动加载某项资源时，Bakabase 就会优先准备它的封面和可播放文件。你可以保留习惯的排序方式。",
+        "When a card comes into view or you request a resource, Bakabase gives its cover and playable files priority. You can keep your preferred sort order."
       ]
     ]
   },
@@ -854,6 +854,57 @@
     ],
     "gallery": [
       ["resource-list-loading-1800-cn.webp", "筛选条件已显示，右侧正在加载资源", "Filters stay visible while the resource list loads"]
+    ]
+  },
+  "1801": {
+    "priority": 72,
+    "title": ["资源简介自动展开", "Auto-expand resource introductions"],
+    "short": ["简介显示", "Introductions"],
+    "intro": ["打开资源详情时，可以直接阅读完整简介，也可以只显示一段预览，把更多空间留给下方的属性。", "Choose whether resource details open with the full introduction or a shorter preview that leaves room for the properties below."],
+    "changes": [
+      [
+        1801,
+        "打开详情时阅读完整简介",
+        "Show the full introduction when details open",
+        "在资源详情中打开「调整详情布局」，在「简介设置」中勾选「自动展开」并保存。下次打开详情时，简介会显示全文，下方区块会随内容下移。",
+        "In resource details, open Adjust detail layout, turn on Auto-expand under Introduction and save. Next time you open a resource, the entire introduction appears and the sections below move down to make room."
+      ],
+      [
+        1801,
+        "自己决定预览高度",
+        "Choose the preview height",
+        "选择「按网格」后，用加减按钮调整网格高度。简介放不下时才会出现「展开简介」，读完后可以原地收起。",
+        "Choose Fit to grid and use the plus and minus buttons to adjust the height. Expand introduction appears only when the text overflows. You can collapse it again when you finish reading."
+      ]
+    ],
+    "gallery": [
+      ["introduction-layout-1801-cn.webp", "在详情布局中预览简介高度和展开效果", "Preview the introduction height in the layout editor"]
+    ]
+  },
+  "1802": {
+    "priority": 78,
+    "title": ["跨设备查看路径标记", "View path marks on other devices"],
+    "short": ["跨设备查看规则", "Rules on other devices"],
+    "intro": ["在「已配置规则」中选择已配对、可管理的设备，就能查看它的收录规则和同步状态。远端规则只读，保留在原设备上。", "In Saved rules, select a paired device you manage to review its path marks and sync status. The rules stay on that device and open in a read-only view."],
+    "changes": [
+      [
+        1802,
+        "按路径、属性或媒体库名称查找规则",
+        "Find rules by path, property or library name",
+        "「已配置规则」默认显示本机。切换到另一台设备后，搜索并选中带标记的路径，就能查看资源、属性和媒体库规则。窄屏下，点击底部的「路径标记」打开详情。",
+        "Saved rules opens on This device. Select another device, then search for a marked path and select it to see its resource, property and media library rules. On a narrow screen, tap Path marks at the bottom to open the details."
+      ],
+      [
+        1802,
+        "在路径所属设备上检查是否存在",
+        "Check a path on the device that owns it",
+        "选中路径后，点击「检查路径是否存在」。Bakabase 会请所选设备检查这一条路径。若设备离线，等它重新上线后点击「重试」。",
+        "Select a path and choose Check whether the path exists. Bakabase asks the selected device to check just that path. If the device is offline, choose Retry once it reconnects."
+      ]
+    ],
+    "gallery": [
+      ["remote-path-marks-1802-cn.webp", "在目录树旁查看远端规则和同步状态", "Remote rules and sync status beside the folder tree"],
+      ["remote-path-marks-narrow-1802-cn.webp", "窄屏下查看路径和三类标记", "A path and its three types of marks on a narrow screen"]
     ]
   }
 }
