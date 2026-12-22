@@ -827,14 +827,14 @@
     "priority": 64,
     "title": ["优先加载可见资源", "Visible resources load first"],
     "short": ["资源列表", "Resource list"],
-    "intro": ["快速滚动资源列表后，当前屏幕上的卡片会优先加载封面和可播放文件。", "When you scroll quickly through the resource list, Bakabase prioritizes covers and playable files for the cards now on screen."],
+    "intro": ["打开资源列表或滚动到新位置时，当前可见的卡片会优先加载封面和可播放文件。", "When you open the resource list or scroll to a new position, Bakabase prioritizes covers and playable files for the cards on screen."],
     "changes": [
       [
         1799,
-        "滚动后优先处理可见卡片",
-        "Scrolling gives visible cards priority",
-        "滚动资源列表时，新进入视野的卡片会优先加载封面和可播放文件。重复请求会合并，先前的请求和后台任务也会继续处理。",
-        "When you scroll, covers and playable files for newly visible cards move up the queue. Bakabase combines duplicate requests and keeps earlier requests and background tasks moving."
+        "新加入的资源在首屏就能优先加载",
+        "New arrivals get priority on the first screen",
+        "按添加时间从新到旧排序时，排在前面的资源会优先准备封面，无需先滚动。滚动后，加载顺序会跟随当前可见的卡片调整，后台任务也能继续进行。",
+        "Sort by date added, newest first. Covers for the top cards get priority as soon as the list opens. As you scroll, priority follows the visible cards while earlier requests and background tasks continue."
       ]
     ]
   },
