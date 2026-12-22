@@ -833,8 +833,8 @@
         1799,
         "滚动后优先处理可见卡片",
         "Scrolling gives visible cards priority",
-        "在资源列表中连续翻过多行后，新进入视野的卡片可以先加载。重复请求会合并，先前的请求和后台任务也会继续处理。",
-        "Scroll past several rows and the newly visible cards move up the queue. Bakabase combines duplicate requests and keeps earlier requests and background tasks moving."
+        "滚动资源列表时，新进入视野的卡片会优先加载封面和可播放文件。重复请求会合并，先前的请求和后台任务也会继续处理。",
+        "When you scroll, covers and playable files for newly visible cards move up the queue. Bakabase combines duplicate requests and keeps earlier requests and background tasks moving."
       ]
     ]
   },
