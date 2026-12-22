@@ -906,5 +906,23 @@
       ["remote-path-marks-1802-cn.webp", "在目录树旁查看远端规则和同步状态", "Remote rules and sync status beside the folder tree"],
       ["remote-path-marks-narrow-1802-cn.webp", "窄屏下查看路径和三类标记", "A path and its three types of marks on a narrow screen"]
     ]
+  },
+  "1804": {
+    "priority": 56,
+    "title": ["小 Baka 换上了像素掌机造型", "A handheld console look for Lil’ Baka"],
+    "short": ["小 Baka", "Lil’ Baka"],
+    "intro": ["小 Baka 平时半睁着眼，后台任务一开始就睁大眼睛，亮起三格指示灯。贴在窗口边缘时也能看到这些变化。", "Lil’ Baka usually looks half asleep. When a background task starts, its eyes open wide and three lights come on, even at the edge of the window."],
+    "changes": [
+      [
+        1804,
+        "从小 Baka 查看后台任务",
+        "Check background tasks with Lil’ Baka",
+        "点一下小 Baka 查看任务列表，双击打开聊天。最后一个运行中的任务成功完成时，小 Baka 会眨一下眼。拖动它可以换个位置，重新打开页面时它还会留在那里。",
+        "Click Lil’ Baka to see your tasks or double-click to chat. When the last running task finishes successfully, Lil’ Baka gives you a wink. Drag it to a new spot and it will remember that position when you reopen the page."
+      ]
+    ],
+    "gallery": [
+      ["lil-baka-states-1804-cn.webp", "待机、忙碌、完成、拖动和贴边时的小 Baka", "Idle, working, finished, being dragged and docked"]
+    ]
   }
 }
