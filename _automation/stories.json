@@ -970,5 +970,76 @@
       ["userscript-north-list-1807-cn.webp", "从标题旁重新提取下载地址", "Extract links again from the button beside a title"],
       ["userscript-north-settings-1807-cn.webp", "封面解析开关与 SoulPlus 设置", "Cover actions and SoulPlus settings"]
     ]
+  },
+  "1810": {
+    "priority": 78,
+    "title": ["多维缓存管理、跨设备规则与新手起步引导", "Multi-dimensional cache, cross-device rules and smoother onboarding"],
+    "short": ["缓存与新手引导", "Cache & onboarding"],
+    "intro": [
+      "缓存与空间占用、跨设备路径规则和首次启动流程都变得更直观。现在可以在同一界面按设备查看和维护缓存与规则，零资源时也有清晰的起步步骤。",
+      "Cache management, cross-device path rules and first-time setup are clearer to use. Review caches and rules across paired devices in one place, and follow a guided start when your library is empty."
+    ],
+    "changes": [
+      [
+        1810,
+        "按用途、媒体库与设备管理缓存",
+        "Manage cache by category, library and device",
+        "打开「缓存与空间占用」，可分别查看封面缩略图、可播放文件索引、临时文件与 AI 过期缓存，按媒体库精细清理或一键补全缺失缓存，并直接在同页查看和维护已配对设备的缓存。",
+        "Open Cache & Storage to inspect covers, playable file indexes, temporary files and expired AI cache. Clean up or rebuild missing cache per library, and review or maintain paired devices from the same page."
+      ],
+      [
+        1810,
+        "在同一列表查看本机与其他设备的路径规则",
+        "View local and remote path rules inline",
+        "「已配置规则」不再按设备拆分标签页。本机规则可直接编辑，其他配对设备的规则会分组内联展示，支持跨设备搜索、按设备筛选并在线检查远端路径是否存在。",
+        "Saved rules no longer split devices into separate tabs. Local rules stay editable while paired devices appear inline in grouped sections, with cross-device search, device filters and remote path checks."
+      ],
+      [
+        1810,
+        "更顺手的首次启动与快速收录",
+        "A smoother first launch and quick import",
+        "首次部署引导页选择的界面语言会自动延续到主应用。概览页在暂无资源时会提供 3 步新手起步卡；快速收录支持默认识别同类媒体文件、直接新建媒体库并在结果页预览封面，资源页也会明确区分“空库”与“筛选条件过严”。",
+        "The language you pick during initial setup now carries into the app. An empty Overview shows a 3-step getting-started card, Quick Import matches sibling media types, lets you create a library inline with cover previews, and the resource page distinguishes an empty library from strict filters."
+      ]
+    ]
+  },
+  "1811": {
+    "priority": 82,
+    "title": ["侧栏减负、操作安全护栏与 AI / MCP 接入指南", "Lighter navigation, safety guardrails and AI / MCP guide"],
+    "short": ["全站交互与 AI 接入", "UX polish & AI guide"],
+    "intro": [
+      "面向日常使用梳理了全站菜单、高危操作确认与常用工具流程，并在应用内重点补齐了 AI 与 MCP 全接口接入指南。",
+      "Menus, destructive action confirmations and everyday tools have been streamlined for daily use, alongside a built-in guide for connecting AI assistants through Bakabase’s full MCP interface."
+    ],
+    "changes": [
+      [
+        1811,
+        "更清晰的侧栏分组与口语化命令搜索",
+        "Cleaner sidebar layout and plain-language search",
+        "侧栏放回顶级「概览」，将「后台任务 / 性能分析 / 日志」归入「互联与系统」，低频进阶功能收进「高级工具」且保持短标题不截断；按 Ctrl+K（Mac 上按 ⌘K）可直接用口语关键词搜索目标页面。",
+        "Overview returns to the top level, Background Tasks, Performance and Logs move under Connectivity & System, and advanced tools fold into a dedicated group with untruncated labels. Press Ctrl+K (⌘K on Mac) to search pages using everyday terms."
+      ],
+      [
+        1811,
+        "新增 AI 与 MCP 全接口接入引导",
+        "Built-in AI & MCP integration guide",
+        "帮助中心新增「AI 与 MCP 接入」专题，并在快速上手、概览常用入口与 MCP 设置页提供常用自然语言提问示例和一键直达入口，方便把 Claude、Cursor 等 AI 客户端接到 Bakabase。",
+        "Help Center adds an AI & MCP Integration topic, paired with ready-to-use natural language prompts and shortcuts from Getting Started, Overview and MCP Settings so you can connect clients like Claude or Cursor."
+      ],
+      [
+        1811,
+        "高危操作二次确认与「资源方案」易用升级",
+        "Safety guardrails and easier Resource Profiles",
+        "批量修改删除本地原文件会预览目标路径并要求输入 DELETE 确认，资源页全选支持先选当前已加载再显式全选跨页结果；「资源方案」统一命名，支持上下调序、自动检测本机播放器以及一键自动绑定增强器属性。",
+        "Deleting local files in Bulk Modification previews targets and requires typing DELETE, and Select All distinguishes loaded items from all matching pages. Resource Profiles unify naming across the app and add up/down ordering, player auto-detection and one-click enhancer property binding."
+      ],
+      [
+        1811,
+        "日常工具细节打磨",
+        "Everyday tool refinements",
+        "批量修改默认提供 4 步快捷模式，资源页新增一键隐藏封面（老板键），设置页支持隐藏小 Baka 悬浮球；通知中心保留未读记录并支持展开与分页，别名支持直接导入导出的 .xlsx 表格，站点下载与获取资源可一键互跳。",
+        "Bulk Modification opens in a 4-step quick mode, the resource toolbar adds a one-click cover hide (boss key), and Settings lets you hide the floating Lil’ Baka button. Notification Center preserves unread entries with expand and pagination, Alias supports round-trip .xlsx import, and Site Downloads links directly with Acquire Resources."
+      ]
+    ]
   }
 }
