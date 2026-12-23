@@ -924,5 +924,32 @@
     "gallery": [
       ["lil-baka-states-1804-cn.webp", "待机、忙碌、完成、拖动和贴边时的小 Baka", "Idle, working, finished, being dragged and docked"]
     ]
+  },
+  "1807": {
+    "priority": 60,
+    "title": ["在网页上查看任务和已阅记录", "See tasks and reading history as you browse"],
+    "short": ["油猴脚本面板", "Userscript panel"],
+    "intro": ["更新 Bakabase 的 Tampermonkey 脚本后，点击小 Baka 就能查看当前站点的任务进度和已阅记录。拖动标题栏可以把面板移到屏幕四角，脚本会分别记住各站点的位置和收起状态。", "Update the Bakabase Tampermonkey script and click Lil’ Baka to see tasks and reading history for the current site. Drag the header to a screen corner. The panel remembers its position and whether you collapsed it on each site."],
+    "changes": [
+      [
+        1807,
+        "在 North Plus 解析帖子",
+        "Parse North Plus posts",
+        "点击帖子标题旁或封面右下角的解析按钮，提取下载地址。排队期间再点一次可以取消。已完成或失败的帖子可以重新提取。在「脚本设置 → 页面」中还可以开启「点击封面解析」，或在「SoulPlus 设置」中调整自动购买阈值。",
+        "Click the parse button next to a post title or in the lower-right corner of its cover to extract download links. Click again while queued to cancel. You can retry completed or failed posts. In Settings → Page, enable Click cover to parse or adjust the auto-buy threshold under SoulPlus Settings."
+      ],
+      [
+        1807,
+        "查看任务进度，按周浏览已阅图表",
+        "Check progress and browse history by week",
+        "点击面板中的任务数字，打开 ExHentai 下载列表或 North Plus 帖子解析列表。在已阅图表上滚动滚轮或按左右方向键可以前后移动一周，点击日期范围即可回到当前页。",
+        "Click the task counts to open ExHentai downloads or North Plus parsing tasks. Use the wheel or arrow keys on the history chart to move by a week. Click the date range to return to the dates on the current page."
+      ]
+    ],
+    "gallery": [
+      ["userscript-north-cover-1807-cn.webp", "开启封面解析后，悬停查看操作", "Hover over a cover after enabling click-to-parse"],
+      ["userscript-north-list-1807-cn.webp", "从标题旁重新提取下载地址", "Extract links again from the button beside a title"],
+      ["userscript-north-settings-1807-cn.webp", "封面解析开关与 SoulPlus 设置", "Cover actions and SoulPlus settings"]
+    ]
   }
 }
