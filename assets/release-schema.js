@@ -56,15 +56,92 @@ function validRelease(r) {
 
 // Older public tags use e.g. -beta10 or -rc3, and GitHub marked some
 // numeric-only tags as prereleases. The website follows that channel flag.
+// Website catalogs may also list standalone mobile-v* releases as `mobile-<version>`.
 function validCatalogVersion(version) {
-  return typeof version === "string" && /^\d+\.\d+\.\d+(?:-(?:beta|rc|alpha)(?:\.?\d+)?)?$/.test(version);
+  return typeof version === "string" && /^(?:mobile-)?\d+\.\d+\.\d+(?:-(?:beta|rc|alpha)(?:\.?\d+)?)?$/.test(version);
+}
+
+function validMobileAssetUrl(href) {
+  if (typeof href !== "string" || !href.startsWith("https://")) return false;
+  try {
+    const url = new URL(href);
+    return (
+      !url.username &&
+      !url.password &&
+      !url.port &&
+      ["cdn-public.anobaka.com", "github.com", "raw.githubusercontent.com"].includes(url.hostname)
+    );
+  } catch {
+    return false;
+  }
+}
+
+function validQrData(qr) {
+  return (
+    Boolean(qr) &&
+    Number.isSafeInteger(qr.size) &&
+    qr.size >= 21 &&
+    qr.size <= 100 &&
+    typeof qr.path === "string" &&
+    qr.path.length > 0 &&
+    qr.path.length <= 32768 &&
+    /^[Mhvz0-9 -]+$/.test(qr.path)
+  );
+}
+
+function validMobileFile(file) {
+  return (
+    Boolean(file) &&
+    typeof file.name === "string" &&
+    /^[a-zA-Z0-9._-]{1,128}$/.test(file.name) &&
+    Number.isSafeInteger(file.size) &&
+    file.size >= 0 &&
+    validMobileAssetUrl(file.cdnUrl) &&
+    validMobileAssetUrl(file.githubUrl)
+  );
+}
+
+function validMobileDownload(m) {
+  if (!m || typeof m !== "object") return false;
+  if (
+    typeof m.version !== "string" ||
+    !/^\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)(?:\.\d+)?)?$/.test(m.version) ||
+    !["stable", "beta"].includes(m.channel) ||
+    typeof m.date !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(m.date) ||
+    typeof m.tag !== "string" ||
+    !/^(?:v|mobile-v)[0-9][0-9A-Za-z.-]{0,60}$/.test(m.tag) ||
+    !validMobileAssetUrl(m.releaseUrl) ||
+    !validMobileAssetUrl(m.sidestoreSourceUrl)
+  )
+    return false;
+  if (m.android !== null) {
+    if (
+      !validMobileFile(m.android) ||
+      typeof m.android.abi !== "string" ||
+      !/^[a-z0-9_-]{1,32}$/.test(m.android.abi) ||
+      !validQrData(m.android.qr)
+    )
+      return false;
+  }
+  if (
+    !Array.isArray(m.androidFiles) ||
+    m.androidFiles.length > 8 ||
+    !m.androidFiles.every(
+      (f) => validMobileFile(f) && typeof f.abi === "string" && /^[a-z0-9_-]{1,32}$/.test(f.abi),
+    )
+  )
+    return false;
+  if (m.ios !== null && !validMobileFile(m.ios)) return false;
+  return Boolean(m.android || m.ios);
 }
 
 function validCatalogEntry(r) {
   if (r?.markdown === undefined) return validRelease(r);
   return (
     validCatalogVersion(r.version) &&
-    ["stable", "beta"].includes(r.channel) &&
+    ["stable", "beta", "mobile"].includes(r.channel) &&
+    (r.channel === "mobile" ? r.version.startsWith("mobile-") : !r.version.startsWith("mobile-")) &&
     typeof r.date === "string" &&
     /^\d{4}-\d{2}-\d{2}$/.test(r.date) &&
     Number.isFinite(Date.parse(r.date)) &&
@@ -75,8 +152,9 @@ function validCatalogEntry(r) {
     Array.isArray(r.changes) &&
     r.changes.length === 0 &&
     (r.markdown === null || (typeof r.markdown === "string" && /^[a-f0-9]{64}$/.test(r.markdown))) &&
+    (r.mobile === undefined || validMobileDownload(r.mobile)) &&
     Object.keys(r).every((k) =>
-      ["version", "channel", "date", "title", "short", "intro", "changes", "markdown"].includes(k),
+      ["version", "channel", "date", "title", "short", "intro", "changes", "markdown", "mobile"].includes(k),
     )
   );
 }
@@ -93,6 +171,7 @@ function validNoteLink(href) {
       !url.port &&
       [
         "github.com",
+        "raw.githubusercontent.com",
         "www.bakabase.com",
         "cdn-public.anobaka.com",
         "inside-world.anobaka.com",
@@ -105,4 +184,12 @@ function validNoteLink(href) {
 }
 
 if (typeof module !== "undefined")
-  module.exports = { validRelease, validGallery, validCatalogEntry, validCatalogVersion, validNoteLink };
+  module.exports = {
+    validRelease,
+    validGallery,
+    validCatalogEntry,
+    validCatalogVersion,
+    validNoteLink,
+    validQrData,
+    validMobileDownload,
+  };

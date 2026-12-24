@@ -9,7 +9,18 @@ const releaseAssets = location.protocol === "file:" ? "https://www.bakabase.com/
 const images = home + "imgs/";
 const repo = "https://github.com/anobaka/Bakabase";
 let releaseList = [];
-let current, beta, stable;
+let current, beta, stable, mobileRelease;
+function readEmbeddedMobile() {
+  try {
+    const raw = $("#site-mobile-data")?.textContent;
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return typeof validMobileDownload === "function" && validMobileDownload(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+const embeddedMobile = readEmbeddedMobile();
 const locale =
   document.documentElement.lang === "en" ||
   location.pathname.includes("/en/") ||
@@ -40,7 +51,57 @@ const dateOf = (release) =>
     day: "numeric",
     timeZone: "UTC",
   });
-const channelOf = (release) => (release.channel === "beta" ? tr("测试版", "Beta") : tr("正式版", "Stable"));
+const channelOf = (release) =>
+  release.channel === "mobile"
+    ? tr("移动端", "Mobile")
+    : release.channel === "beta"
+      ? tr("测试版", "Beta")
+      : tr("正式版", "Stable");
+const versionLabel = (release) =>
+  release.version.startsWith("mobile-") ? "Mobile " + release.version.slice("mobile-".length) : "v" + release.version;
+const tagOf = (release) =>
+  release.version.startsWith("mobile-") ? "mobile-v" + release.version.slice("mobile-".length) : "v" + release.version;
+const formatMb = (bytes) => (bytes > 0 ? (bytes / (1024 * 1024)).toFixed(1) + " MB" : "");
+function renderQrSvg(qr, label, px = 120) {
+  if (typeof validQrData !== "function" || !validQrData(qr)) return "";
+  return `<svg class="qr-svg" viewBox="0 0 ${qr.size} ${qr.size}" width="${px}" height="${px}" role="img" aria-label="${escapeText(label)}" shape-rendering="crispEdges"><rect width="${qr.size}" height="${qr.size}" fill="#fff"/><path d="${qr.path}" fill="#111"/></svg>`;
+}
+function renderMobileCard(mobile, { compact = false, className = "" } = {}) {
+  if (!mobile || (!mobile.android && !mobile.ios)) return "";
+  const apk = mobile.android;
+  const sizeLabel = apk ? formatMb(apk.size) : "";
+  const qr = apk?.qr
+    ? `<div class="mobile-qr-frame">${renderQrSvg(
+        apk.qr,
+        tr(
+          `扫码下载 Bakabase 移动端 ${mobile.version} Android 安装包`,
+          `Scan to download Bakabase Mobile ${mobile.version} Android APK`,
+        ),
+        compact ? 112 : 128,
+      )}</div>`
+    : "";
+  const cls = ["mobile-download-card", compact ? "compact" : "", className].filter(Boolean).join(" ");
+  return `<section class="${cls}" aria-label="${tr("移动端下载", "Mobile downloads")}">
+    ${qr}
+    <div class="mobile-qr-body">
+      <div class="mobile-qr-head">
+        <strong>${icon("mobile", 16)}Bakabase Mobile</strong>
+        <span class="pill mobile">v${escapeText(mobile.version)}</span>
+        ${sizeLabel ? `<small>${escapeText(sizeLabel)}</small>` : ""}
+      </div>
+      <p>${tr(
+        "手机浏览器扫码直下 Android 安装包（arm64-v8a，支持大陆 / 海外分流）；iOS 可通过 SideStore 源安装。",
+        "Scan with your phone to download the signed Android APK (arm64-v8a), or install on iOS via SideStore.",
+      )}</p>
+      <div class="mobile-qr-links">
+        ${apk ? `<a class="mobile-primary-link" data-download-option="mobile_android_apk" href="${escapeText(apk.cdnUrl)}" ${external}>${icon("download", 15)}${tr("Android APK（arm64）", "Android APK (arm64)")}</a>` : ""}
+        ${apk ? `<a data-download-option="mobile_android_github" href="${escapeText(apk.githubUrl)}" ${external}>${tr("GitHub 镜像", "GitHub mirror")}${icon("jump", 13)}</a>` : ""}
+        ${mobile.sidestoreSourceUrl ? `<a data-download-option="mobile_ios_sidestore" href="${escapeText(mobile.sidestoreSourceUrl)}" ${external}>${tr("iOS SideStore 源", "iOS SideStore")}${icon("jump", 13)}</a>` : ""}
+        ${mobile.releaseUrl ? `<a data-download-option="mobile_release" href="${escapeText(mobile.releaseUrl)}" ${external}>${tr("全部架构", "All packages")}${icon("jump", 13)}</a>` : ""}
+      </div>
+    </div>
+  </section>`;
+}
 const external = 'target="_blank" rel="noopener noreferrer"';
 const paths = {
   arrow: "M4 12h16m-7-7 7 7-7 7",
@@ -62,6 +123,7 @@ const paths = {
   video: "M2 6q0-2 2-2h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2ZM10 9l5 3-5 3z",
   shield: "M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6",
   link: "M9 15l6-6M7 11l-2 2a4.24 4.24 0 1 0 6 6l2-2m-2-10 2-2a4.24 4.24 0 0 1 6 6l-2 2",
+  mobile: "M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm5 16h.01",
 };
 const brands = {
   github:
@@ -336,7 +398,7 @@ function homepage() {
    <h1>${tr("收藏再多，", "Your collection,")}<br><em>${tr("一搜就找到。", "one search away.")}</em></h1>
    <p>${tr("把电脑和 NAS 上的电影、漫画、音乐和游戏，<br class=wide-break>收进同一个媒体库。文件留在原处。", "Bring movies, comics, music and games from your PC and NAS into one searchable library. Your files stay where they are.")}</p>
    <div class="actions">${download}<a class="secondary" href="#features">${tr("探索功能", "Explore features")}${icon("down", 17)}</a></div>
-   <div class="platforms">${["windows", "mac", "docker"].map((p, i) => `<span>${icon(p, i === 2 ? 21 : 16)}${["Windows", "macOS", "Docker"][i]}</span>`).join("")}</div>
+   <div class="platforms">${["windows", "mac", "docker", "mobile"].map((p, i) => `<span>${icon(p, i === 2 ? 21 : 16)}${["Windows", "macOS", "Docker", "Android · iOS"][i]}</span>`).join("")}</div>
  </div></div>
  </section>
  <section id="features" aria-label="${tr("功能一览", "Features")}">
@@ -405,13 +467,13 @@ function bindHome() {
 function recentReleases() {
   $(".news").href = archive + "#" + current.version;
   $(".news").innerHTML =
-    `<span>${px("star", 12)} v${current.version}</span><strong>${text(current.announcement || current.short)}</strong>${icon("right", 15)}`;
+    `<span>${px("star", 12)} ${escapeText(versionLabel(current))}</span><strong>${text(current.announcement || current.short)}</strong>${icon("right", 15)}`;
   const extra = releaseList.find((item) => item !== stable && item !== beta);
   const releases = releaseList.filter((r) => r === stable || r === beta || r === extra);
   $("#recent").innerHTML = releases
     .map(
       (r) =>
-        `<a href="${archive}#${r.version}" class="release-row"><span class="pill ${r.channel}">${channelOf(r)}</span><span class="num">v${r.version}</span><b>${text(r.title)}</b><time>${dateOf(r)}</time>${icon("arrow", 18)}</a>`,
+        `<a href="${archive}#${r.version}" class="release-row"><span class="pill ${r.channel}">${channelOf(r)}</span><span class="num">${escapeText(versionLabel(r))}</span><b>${text(r.title)}</b><time>${dateOf(r)}</time>${icon("arrow", 18)}</a>`,
     )
     .join("");
 }
@@ -425,8 +487,11 @@ function visibleVersions() {
 }
 function matchingVersions(query) {
   const q = query.trim().toLowerCase();
-  const list = visibleVersions().filter((r) => ("v" + r.version).includes(q));
-  const exact = list.findIndex((r) => r.version === q.replace(/^v/, ""));
+  const list = visibleVersions().filter(
+    (r) => ("v" + r.version).includes(q) || versionLabel(r).toLowerCase().includes(q),
+  );
+  const normalized = q.replace(/^mobile-v?/, "mobile-").replace(/^v/, "");
+  const exact = list.findIndex((r) => r.version === normalized);
   if (exact > 0) list.unshift(...list.splice(exact, 1));
   return list;
 }
@@ -434,10 +499,11 @@ function changelog() {
   // Retain the latest article that shipped with the page, even when the URL
   // points to a different release. No second fetch on opening the latest note.
   initialNote = $(".publication[data-note]");
+  const hasMobile = Boolean(mobileRelease);
   $("main").innerHTML = `<div class="wrap journal">
    <aside><h1>${tr("更新日志", "Changelog")}</h1>
     <div class="switch" aria-label="${tr("版本筛选", "Release channel")}" role="group">
-     ${["all", "stable", "beta"].map((c, i) => `<button data-filter="${c}" ${c === "beta" && !beta ? "disabled" : ""}>${tr(["全部", "正式版", "测试版"][i], ["All", "Stable", "Beta"][i])}</button>`).join("")}
+     ${["all", "stable", "beta", "mobile"].map((c, i) => `<button data-filter="${c}" ${(c === "beta" && !beta) || (c === "mobile" && !hasMobile) ? "disabled" : ""}>${tr(["全部", "正式版", "测试版", "移动端"][i], ["All", "Stable", "Beta", "Mobile"][i])}</button>`).join("")}
     </div>
     <input class="version-search" type="search" aria-label="${tr("搜索版本号", "Search versions")}" placeholder="${tr("搜索版本号", "Search versions")}" aria-controls="versions">
     <div class="versions" id="versions"></div>
@@ -472,7 +538,11 @@ function changelog() {
 }
 function selectRelease() {
   $(".version-search").value = "";
-  selected = releaseList.find((r) => r.version === location.hash.slice(1).replace(/^v/, "")) || current;
+  const rawHash = location.hash.slice(1);
+  const targetVersion = rawHash.startsWith("mobile-v")
+    ? "mobile-" + rawHash.slice("mobile-v".length)
+    : rawHash.replace(/^v/, "");
+  selected = releaseList.find((r) => r.version === targetVersion) || current;
   if (!visibleVersions().includes(selected)) filter = "all";
   renderList();
   renderArticle();
@@ -487,7 +557,7 @@ function renderList(query = "") {
   $(".versions").innerHTML = rows
     .map(
       (r) => `<a href="#${r.version}" ${r === selected ? 'aria-current="page"' : ""}>
-   <div><span class="dot ${r.channel}"></span>${r.version}</div><small>${text(r.short)}</small></a>`,
+   <div><span class="dot ${r.channel}"></span>${escapeText(r.channel === "mobile" ? versionLabel(r) : r.version)}</div><small>${text(r.short)}</small></a>`,
     )
     .join("") || `<p role="status">${tr("没有匹配的版本", "No matching version")}</p>`;
   const active = $(".versions [aria-current]");
@@ -638,19 +708,21 @@ function releaseBody(r) {
 
 function renderArticle() {
   const r = selected;
-  document.title = tr(...r.title) + " · " + r.version + " · Bakabase";
+  const displayVer = r.channel === "mobile" ? versionLabel(r) : r.version;
+  document.title = tr(...r.title) + " · " + displayVer + " · Bakabase";
 
   $("article").innerHTML =
-    `<div class="meta"><span class="pill ${r.channel}">${channelOf(r)}</span><strong>${r.version}</strong><time datetime="${r.date}">${dateOf(r)}</time></div>
+    `<div class="meta"><span class="pill ${r.channel}">${channelOf(r)}</span><strong>${escapeText(displayVer)}</strong><time datetime="${r.date}">${dateOf(r)}</time></div>
     <h2>${text(r.title)}</h2>
     <p class="lead">${text(r.intro)}</p>
+    ${r.mobile ? renderMobileCard(r.mobile, { className: "release-mobile-qr" }) : ""}
     ${r.gallery ? '<div class="gallery"></div>' : Object.hasOwn(demos, r.demo) ? demos[r.demo]() : ""}
     ${releaseBody(r)}
     <details class="backup"><summary>${icon("shield", 17)}${tr("升级前，请先备份应用数据", "Back up your app data before upgrading")}${icon("down", 16)}</summary>
      <p>${tr("在设置中找到应用数据目录，退出 Bakabase 或停止容器，把整个目录备份到另一处。保存在目录外的媒体原件请单独备份。Docker 升级时沿用原来的数据卷和媒体挂载路径。", "Locate the app data folder in Settings. Quit Bakabase or stop the container, then back up that entire folder. Back up media stored elsewhere separately. Keep your data volume and media mounts when updating Docker.")}</p>
     </details>
     <div class="article-actions">
-     <a class="primary" data-download-option="release_page" href="${repo}/releases/tag/v${r.version}" ${external}>${icon("github")}${tr("完整说明与下载", "Full notes and downloads")}${icon("jump", 15)}</a>
+     <a class="primary" data-download-option="release_page" href="${repo}/releases/tag/${tagOf(r)}" ${external}>${icon("github")}${tr("完整说明与下载", "Full notes and downloads")}${icon("jump", 15)}</a>
      <button data-copy class="secondary">${icon("link", 16)}${tr("复制链接", "Copy link")}</button>
     </div>
     ${pageTurn()}`;
@@ -728,10 +800,16 @@ function downloads() {
     ],
   ];
   const firstGuide = guideRoot + "best-practices/movies/";
+  const mobile = embeddedMobile || mobileRelease?.mobile || null;
+  const mobileBlock = mobile ? renderMobileCard(mobile, { compact: true, className: "dialog-mobile-qr" }) : "";
   openDialog(
     tr("下载 Bakabase", "Download Bakabase"),
-    `<p>${channelOf(stable)} · ${stable.version} · ${tr("开源 GNU GPL v3 · 移动端入口见发行说明", "Open Source GPL v3 · Mobile links in release notes")}</p>
+    `<p>${channelOf(stable)} · ${stable.version} · ${tr(
+      mobile ? "开源 GNU GPL v3 · 桌面、NAS 与移动端" : "开源 GNU GPL v3 · 移动端入口见发行说明",
+      mobile ? "Open Source GPL v3 · Desktop, NAS & Mobile" : "Open Source GPL v3 · Mobile links in release notes",
+    )}</p>
   <div class="downloads">${platforms.map(([key, name, type, url, option]) => `<a data-download-option="${option}" href="${url}" ${external}>${icon(key, 20)}<span>${name}</span><small>${type}</small>${icon(key === "docker" ? "jump" : "download", 17)}</a>`).join("")}</div>
+  ${mobileBlock}
   <div class="dialog-foot"><a data-download-option="first_library_guide" href="${firstGuide}" ${external}>${tr("首次建库指南", "First library guide")}${icon("jump", 15)}</a>
   <a href="${guideRoot}guide/upgrade/" ${external}>${tr("升级说明", "Upgrade notes")}${icon("jump", 15)}</a>
   ${beta ? `<a data-download-option="beta" href="${repo}/releases/tag/v${beta.version}" ${external}>${tr("获取测试版", "Get the beta")}${icon("jump", 15)}</a>` : ""}</div>`,
@@ -761,6 +839,7 @@ async function loadReleases() {
     current = releaseList[0];
     beta = releaseList.find((r) => r.channel === "beta");
     stable = releaseList.find((r) => r.channel === "stable");
+    mobileRelease = releaseList.find((r) => r.channel === "mobile");
     if (!stable) throw new Error("Missing stable release");
   } catch {
     if (!topicPage && !prerendered) {

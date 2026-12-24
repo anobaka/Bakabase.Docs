@@ -729,6 +729,14 @@ body > header {
   background: #e6f7c5;
   color: #456200;
 }
+.pill.mobile {
+  background: #22d3ee1c;
+  color: #5eead4;
+}
+[data-theme="light"] .pill.mobile {
+  background: #d8f3f0;
+  color: #0f665f;
+}
 .feature-copy h3,
 .study-copy h3 {
   font-size: clamp(28px, 2.8vw, 43px);
@@ -1028,7 +1036,7 @@ dialog {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 14px;
-  width: min(92%, 480px);
+  width: min(92%, 520px);
   max-width: 96%;
   max-height: 91dvh;
   padding: 26px;
@@ -1103,6 +1111,111 @@ dialog > p {
   gap: 10px;
   color: var(--violet);
   font-size: 14px;
+}
+.mobile-download-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 18px;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.mobile-download-card.compact {
+  gap: 14px;
+  margin-top: 14px;
+  padding: 14px;
+}
+.mobile-download-card.kb-mobile-qr,
+.mobile-download-card.release-mobile-qr {
+  margin: 20px 0 24px;
+  background: var(--surface);
+}
+.mobile-qr-frame {
+  flex: none;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #d7dce4;
+  border-radius: 8px;
+  line-height: 0;
+}
+.mobile-qr-frame .qr-svg {
+  display: block;
+  width: 128px;
+  height: 128px;
+}
+.mobile-download-card.compact .mobile-qr-frame .qr-svg {
+  width: 112px;
+  height: 112px;
+}
+.mobile-qr-body {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mobile-qr-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--ink);
+}
+.mobile-qr-head strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mobile-qr-head small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.mobile-qr-body p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.mobile-qr-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 2px;
+  font-size: 13.5px;
+}
+.mobile-qr-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--violet);
+  font-weight: 560;
+  text-decoration: none;
+}
+.mobile-qr-links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.mobile-qr-links a.mobile-primary-link {
+  padding: 6px 11px;
+  border-radius: 6px;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 600;
+}
+.mobile-qr-links a.mobile-primary-link:hover {
+  border-color: var(--violet);
+  text-decoration: none;
+}
+@media (max-width: 560px) {
+  .mobile-download-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 dialog.viewer {
   width: max-content;

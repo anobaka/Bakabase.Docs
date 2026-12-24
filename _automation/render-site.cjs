@@ -18,7 +18,9 @@ const {
 } = require("./content.cjs");
 
 const handbook = require("./handbook/index.cjs");
-const CSS_VERSION = "9";
+const { loadFallbackMobile } = require("./mobile.cjs");
+const { renderQrSvg } = require("./qr.cjs");
+const CSS_VERSION = "10";
 const ASSET_VERSION = "6";
 
 const paths = {
@@ -41,6 +43,7 @@ const paths = {
   video: "M2 6q0-2 2-2h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2ZM10 9l5 3-5 3z",
   shield: "M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6",
   link: "M9 15l6-6M7 11l-2 2a4.24 4.24 0 1 0 6 6l2-2m-2-10 2-2a4.24 4.24 0 0 1 6 6l-2 2",
+  mobile: "M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm5 16h.01",
 };
 
 const brands = {
@@ -87,7 +90,59 @@ function dateOf(release, en) {
 }
 
 function channelOf(release, en) {
+  if (release.channel === "mobile") return en ? "Mobile" : "移动端";
   return release.channel === "beta" ? (en ? "Beta" : "测试版") : en ? "Stable" : "正式版";
+}
+
+function versionLabel(release) {
+  return release.version.startsWith("mobile-") ? "Mobile " + release.version.slice("mobile-".length) : "v" + release.version;
+}
+
+function tagOf(release) {
+  return release.version.startsWith("mobile-")
+    ? "mobile-v" + release.version.slice("mobile-".length)
+    : "v" + release.version;
+}
+
+function formatMb(bytes) {
+  return bytes > 0 ? (bytes / (1024 * 1024)).toFixed(1) + " MB" : "";
+}
+
+function renderMobileCard(mobile, en, { compact = false, className = "" } = {}) {
+  if (!mobile || (!mobile.android && !mobile.ios)) return "";
+  const tr = (cn, english) => (en ? english : cn);
+  const apk = mobile.android;
+  const sizeLabel = apk ? formatMb(apk.size) : "";
+  const qr = apk?.qr
+    ? `<div class="mobile-qr-frame">${renderQrSvg(apk.qr, {
+        label: tr(
+          `扫码下载 Bakabase 移动端 ${mobile.version} Android 安装包`,
+          `Scan to download Bakabase Mobile ${mobile.version} Android APK`,
+        ),
+        px: compact ? 112 : 128,
+      })}</div>`
+    : "";
+  const cls = ["mobile-download-card", compact ? "compact" : "", className].filter(Boolean).join(" ");
+  return `<section class="${cls}" aria-label="${tr("移动端下载", "Mobile downloads")}">
+    ${qr}
+    <div class="mobile-qr-body">
+      <div class="mobile-qr-head">
+        <strong>${icon("mobile", 16)}Bakabase Mobile</strong>
+        <span class="pill mobile">v${escapeText(mobile.version)}</span>
+        ${sizeLabel ? `<small>${escapeText(sizeLabel)}</small>` : ""}
+      </div>
+      <p>${tr(
+        "手机浏览器扫码直下 Android 安装包（arm64-v8a，支持大陆 / 海外分流）；iOS 可通过 SideStore 源安装。",
+        "Scan with your phone to download the signed Android APK (arm64-v8a), or install on iOS via SideStore.",
+      )}</p>
+      <div class="mobile-qr-links">
+        ${apk ? `<a class="mobile-primary-link" data-download-option="mobile_android_apk" href="${escapeText(apk.cdnUrl)}" ${external}>${icon("download", 15)}${tr("Android APK（arm64）", "Android APK (arm64)")}</a>` : ""}
+        ${apk ? `<a data-download-option="mobile_android_github" href="${escapeText(apk.githubUrl)}" ${external}>${tr("GitHub 镜像", "GitHub mirror")}${icon("jump", 13)}</a>` : ""}
+        ${mobile.sidestoreSourceUrl ? `<a data-download-option="mobile_ios_sidestore" href="${escapeText(mobile.sidestoreSourceUrl)}" ${external}>${tr("iOS SideStore 源", "iOS SideStore")}${icon("jump", 13)}</a>` : ""}
+        ${mobile.releaseUrl ? `<a data-download-option="mobile_release" href="${escapeText(mobile.releaseUrl)}" ${external}>${tr("全部架构", "All packages")}${icon("jump", 13)}</a>` : ""}
+      </div>
+    </div>
+  </section>`;
 }
 
 const shapes = {
@@ -171,6 +226,7 @@ function renderDocument({
   jsonLd,
   headExtra = "",
   mainHtml,
+  mobile = null,
 }) {
   const en = lang === "en";
   const htmlLang = en ? "en" : "zh-CN";
@@ -228,7 +284,9 @@ function renderDocument({
     ${renderHeader({ lang, root, pageType, switchHref })}
     <main>${mainHtml}</main>
     ${renderFooter({ lang, root })}
-    <dialog id="site-dialog" aria-labelledby="dialog-title"></dialog>
+    <dialog id="site-dialog" aria-labelledby="dialog-title"></dialog>${
+      mobile ? `\n    <script type="application/json" id="site-mobile-data">${safeJsonLd(mobile)}</script>` : ""
+    }
   </body>
 </html>
 `;
@@ -246,7 +304,7 @@ function buildHomeJsonLd(lang, stableVersion) {
         name: "Bakabase",
         url: pageUrl,
         applicationCategory: "MultimediaApplication",
-        operatingSystem: "Windows x64, macOS (Apple Silicon, Intel), Linux (Docker)",
+        operatingSystem: "Windows x64, macOS (Apple Silicon, Intel), Linux (Docker), Android, iOS",
         softwareVersion: stableVersion,
         license: "https://www.gnu.org/licenses/gpl-3.0.html",
         isAccessibleForFree: true,
@@ -289,7 +347,7 @@ function buildHomeJsonLd(lang, stableVersion) {
   };
 }
 
-function renderHomePage(lang, releases) {
+function renderHomePage(lang, releases, mobile = null) {
   const en = lang === "en";
   const idx = en ? 1 : 0;
   const root = en ? "../" : "./";
@@ -309,7 +367,7 @@ function renderHomePage(lang, releases) {
     .filter((row) => row === beta || row === stable || row === extra)
     .map(
       (r) =>
-        `<a href="${changelogHref}#${r.version}" class="release-row"><span class="pill ${r.channel}">${channelOf(r, en)}</span><span class="num">v${r.version}</span><b>${escapeText(r.title[idx])}</b><time datetime="${r.date}">${dateOf(r, en)}</time>${icon("arrow", 20)}</a>`,
+        `<a href="${changelogHref}#${r.version}" class="release-row"><span class="pill ${r.channel}">${channelOf(r, en)}</span><span class="num">${escapeText(versionLabel(r))}</span><b>${escapeText(r.title[idx])}</b><time datetime="${r.date}">${dateOf(r, en)}</time>${icon("arrow", 20)}</a>`,
     )
     .join("");
 
@@ -335,7 +393,7 @@ function renderHomePage(lang, releases) {
  <div class="wrap intro">
     <div class="hero-copy">
       <a class="news" href="${changelogHref}#${current.version}">
-        <span>${px("star", 12)} v${escapeText(current.version)}</span><strong>${escapeText((current.announcement || current.short)[idx])}</strong>${icon("right", 15)}
+        <span>${px("star", 12)} ${escapeText(versionLabel(current))}</span><strong>${escapeText((current.announcement || current.short)[idx])}</strong>${icon("right", 15)}
       </a>
       <h1>${escapeText(copy.h1Top)}<br><em>${escapeText(copy.h1Em)}</em></h1>
       <p>${copy.heroLines.map(escapeText).join('<br class="wide-break">')}</p>
@@ -343,7 +401,7 @@ function renderHomePage(lang, releases) {
         <button class="primary" data-download>${px("down")}${escapeText(copy.ctaPrimary)}</button>
         <a class="secondary" href="#features">${escapeText(copy.ctaSecondary)}${icon("down", 16)}</a>
       </div>
-      <div class="platforms">${copy.platforms.map(([k, label]) => `<span title="${escapeText(label)}">${icon(k, k === "docker" ? 21 : 16)}${{ windows: "Windows", mac: "macOS", docker: "Docker" }[k]}</span>`).join("")}</div>
+      <div class="platforms">${copy.platforms.map(([k, label]) => `<span title="${escapeText(label)}">${icon(k, k === "docker" ? 21 : 16)}${{ windows: "Windows", mac: "macOS", docker: "Docker", mobile: "Android · iOS" }[k]}</span>`).join("")}</div>
     </div>
    </div></section>
 
@@ -544,16 +602,18 @@ function renderHomePage(lang, releases) {
     jsonLd: buildHomeJsonLd(lang, stable.version),
     headExtra,
     mainHtml,
+    mobile,
   });
 }
 
-function renderChangelogPage(lang, releases, latestNote) {
+function renderChangelogPage(lang, releases, latestNote, mobile = null) {
   const en = lang === "en";
   const idx = en ? 1 : 0;
   const root = en ? "../../" : "../";
   const tr = (cn, english) => (en ? english : cn);
   const latest = releases[0];
   const beta = releases.find((r) => r.channel === "beta");
+  const hasMobile = releases.some((r) => r.channel === "mobile");
   const title = tr("更新日志 · Bakabase", "Changelog · Bakabase");
   const description = tr(
     "查看 Bakabase 每个正式版和测试版的更新说明、功能图解与下载链接。",
@@ -563,7 +623,7 @@ function renderChangelogPage(lang, releases, latestNote) {
   const versionLinks = releases
     .map(
       (r, i) =>
-        `<a href="#${r.version}" ${i === 0 ? 'aria-current="page"' : ""}><div><span class="dot ${r.channel}"></span>${r.version}</div><small>${escapeText(r.short[idx])}</small></a>`,
+        `<a href="#${r.version}" ${i === 0 ? 'aria-current="page"' : ""}><div><span class="dot ${r.channel}"></span>${escapeText(r.channel === "mobile" ? versionLabel(r) : r.version)}</div><small>${escapeText(r.short[idx])}</small></a>`,
     )
     .join("");
 
@@ -592,17 +652,19 @@ function renderChangelogPage(lang, releases, latestNote) {
      <button data-filter="all" aria-pressed="true">${tr("全部", "All")}</button>
      <button data-filter="stable" aria-pressed="false">${tr("正式版", "Stable")}</button>
      <button data-filter="beta" aria-pressed="false"${!beta ? " disabled" : ""}>${tr("测试版", "Beta")}</button>
+     <button data-filter="mobile" aria-pressed="false"${!hasMobile ? " disabled" : ""}>${tr("移动端", "Mobile")}</button>
     </div>
     <div class="versions">${versionLinks}</div>
     <a class="archive-link" href="${REPO}/releases" ${external}>${tr("所有历史版本", "All releases")}${icon("jump", 15)}</a>
    </aside>
    <article>
-     <div class="meta"><span class="pill ${latest.channel}">${channelOf(latest, en)}</span><strong>${latest.version}</strong><time datetime="${latest.date}">${dateOf(latest, en)}</time></div>
+     <div class="meta"><span class="pill ${latest.channel}">${channelOf(latest, en)}</span><strong>${escapeText(latest.channel === "mobile" ? versionLabel(latest) : latest.version)}</strong><time datetime="${latest.date}">${dateOf(latest, en)}</time></div>
      <h2>${escapeText(latest.title[idx])}</h2>
      <p class="lead">${escapeText(latest.intro[idx])}</p>
+     ${latest.mobile ? renderMobileCard(latest.mobile, en, { className: "release-mobile-qr" }) : ""}
      ${notes}
      <div class="article-actions">
-      <a class="primary" data-download-option="release_page" href="${REPO}/releases/tag/v${latest.version}" ${external}>${icon("github")}${tr("完整说明与下载", "Full notes and downloads")}${icon("jump", 15)}</a>
+      <a class="primary" data-download-option="release_page" href="${REPO}/releases/tag/${tagOf(latest)}" ${external}>${icon("github")}${tr("完整说明与下载", "Full notes and downloads")}${icon("jump", 15)}</a>
      </div>
    </article>
   </div>`;
@@ -637,10 +699,11 @@ function renderChangelogPage(lang, releases, latestNote) {
     jsonLd,
     headExtra,
     mainHtml,
+    mobile,
   });
 }
 
-function renderTopicPage(key, lang) {
+function renderTopicPage(key, lang, mobile = null) {
   const def = pages[key];
   const en = lang === "en";
   const copy = def[lang];
@@ -768,6 +831,7 @@ function renderTopicPage(key, lang) {
     switchHref,
     jsonLd: { "@context": "https://schema.org", "@graph": graph },
     mainHtml,
+    mobile,
   });
 }
 
@@ -813,20 +877,27 @@ function writeOut(baseDir, relPath, content) {
   fs.writeFileSync(full, content, "utf8");
 }
 
-function renderAll(outputDir, releases, latestNote) {
+function renderAll(outputDir, releases, latestNote, mobile = loadFallbackMobile()) {
   const lastMod = releases[0]?.date || "2026-12-17";
-  writeOut(outputDir, "index.html", renderHomePage("cn", releases));
-  writeOut(outputDir, "en/index.html", renderHomePage("en", releases));
-  writeOut(outputDir, "changelog/index.html", renderChangelogPage("cn", releases, latestNote));
-  writeOut(outputDir, "en/changelog/index.html", renderChangelogPage("en", releases, latestNote));
+  writeOut(outputDir, "index.html", renderHomePage("cn", releases, mobile));
+  writeOut(outputDir, "en/index.html", renderHomePage("en", releases, mobile));
+  writeOut(outputDir, "changelog/index.html", renderChangelogPage("cn", releases, latestNote, mobile));
+  writeOut(outputDir, "en/changelog/index.html", renderChangelogPage("en", releases, latestNote, mobile));
   for (const key of Object.keys(pages)) {
-    writeOut(outputDir, key + "/index.html", renderTopicPage(key, "cn"));
-    writeOut(outputDir, "en/" + key + "/index.html", renderTopicPage(key, "en"));
+    writeOut(outputDir, key + "/index.html", renderTopicPage(key, "cn", mobile));
+    writeOut(outputDir, "en/" + key + "/index.html", renderTopicPage(key, "en", mobile));
   }
   for (const lang of ["cn", "en"]) {
     for (const route of handbook.routes) {
-      const page = handbook.render(route, lang, { escapeText, sprite, icon, version: CSS_VERSION, origin: SITE_ORIGIN });
-      writeOut(outputDir, (lang === "en" ? "en/" : "") + route.path + "index.html", renderDocument(page));
+      const page = handbook.render(route, lang, {
+        escapeText,
+        sprite,
+        icon,
+        version: CSS_VERSION,
+        origin: SITE_ORIGIN,
+        renderMobileCard: (isEn, opts) => renderMobileCard(mobile, isEn, opts),
+      });
+      writeOut(outputDir, (lang === "en" ? "en/" : "") + route.path + "index.html", renderDocument({ ...page, mobile }));
     }
     writeOut(outputDir, "assets/handbook-index." + lang + ".json", JSON.stringify(handbook.searchIndex(lang)) + "\n");
   }
@@ -837,8 +908,8 @@ function renderAll(outputDir, releases, latestNote) {
 if (require.main === module) {
   const root = path.resolve(__dirname, "..");
   const releases = JSON.parse(fs.readFileSync(path.join(root, "assets/releases.json"), "utf8"));
-  renderAll(root, releases);
+  renderAll(root, releases, undefined, loadFallbackMobile());
   console.log("Rendered", 4 + 2 * (Object.keys(pages).length + handbook.routes.length), "static pages + robots.txt + sitemap.xml");
 }
 
-module.exports = { renderAll, renderHomePage, renderChangelogPage, renderTopicPage, renderSitemap };
+module.exports = { renderAll, renderHomePage, renderChangelogPage, renderTopicPage, renderSitemap, renderMobileCard };

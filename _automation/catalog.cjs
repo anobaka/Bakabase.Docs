@@ -5,14 +5,19 @@
 const assert = require("node:assert/strict");
 const { createHash } = require("node:crypto");
 const { validCatalogEntry, validCatalogVersion, validNoteLink } = require("../assets/release-schema.js");
+const { mobileDownloadForRelease } = require("./mobile.cjs");
 
 const releases = "https://github.com/anobaka/Bakabase/releases/tag/";
 const issue = /^- \[#([1-9]\d*)\]\(https:\/\/github\.com\/anobaka\/Bakabase\/issues\/\1\)[ \t]+([^\n\r]+)/m;
 
-function fallback(version, release, time, hash) {
+function fallback(version, channel, release, time, hash) {
   const heading = release.body?.match(issue)?.[2]?.trim();
-  const title = [`v${version} 更新说明`, `v${version} release notes`];
-  const short = ["更新说明", "Release notes"];
+  const isMobile = channel === "mobile";
+  const bareVersion = isMobile ? version.replace(/^mobile-/, "") : version;
+  const title = isMobile
+    ? [`Bakabase 移动端 v${bareVersion}`, `Bakabase Mobile v${bareVersion}`]
+    : [`v${version} 更新说明`, `v${version} release notes`];
+  const short = isMobile ? ["移动端发布", "Mobile release"] : ["更新说明", "Release notes"];
   // Titles stay plain text. Use a verified issue label only for its own language.
   if (heading && heading.length <= 160 && !/[<>\x00-\x1f]/.test(heading)) {
     const lang = /\p{Script=Han}/u.test(heading) ? 0 : 1;
@@ -22,12 +27,14 @@ function fallback(version, release, time, hash) {
   }
   return {
     version,
-    channel: release.prerelease ? "beta" : "stable",
+    channel,
     date: new Date(time + 8 * 3600_000).toISOString().slice(0, 10),
     title,
     short,
     intro: hash
-      ? ["以下是这个版本在 GitHub 上发布的原始说明。", "Original release notes from GitHub."]
+      ? isMobile
+        ? ["扫码或通过下方链接下载本版移动客户端，也可查看完整发布说明。", "Scan the QR code or use the links below to install this mobile release."]
+        : ["以下是这个版本在 GitHub 上发布的原始说明。", "Original release notes from GitHub."]
       : [
           "这个版本未提供文字说明，可在 GitHub 上查看发布文件。",
           "No release notes were provided. View the files on GitHub.",
@@ -86,24 +93,38 @@ function markdownRenderer() {
   };
 }
 
-function publicTime(release) {
+function parsePublicRelease(release) {
   if (
     release?.draft !== false ||
     typeof release.prerelease !== "boolean" ||
     typeof release.tag_name !== "string" ||
-    !release.tag_name.startsWith("v") ||
-    !validCatalogVersion(release.tag_name.slice(1)) ||
     (release.html_url !== undefined && release.html_url !== releases + release.tag_name) ||
     (release.body != null && typeof release.body !== "string") ||
     typeof release.published_at !== "string" ||
     !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(release.published_at)
   )
     return null;
+
+  let version;
+  let channel;
+  if (release.tag_name.startsWith("mobile-v")) {
+    const bare = release.tag_name.slice("mobile-v".length);
+    if (!bare || bare.startsWith("mobile-") || !validCatalogVersion(bare)) return null;
+    version = "mobile-" + bare;
+    channel = "mobile";
+  } else if (release.tag_name.startsWith("v")) {
+    const bare = release.tag_name.slice(1);
+    if (!bare || bare.startsWith("mobile-") || !validCatalogVersion(bare)) return null;
+    version = bare;
+    channel = release.prerelease ? "beta" : "stable";
+  } else {
+    return null;
+  }
+
   const time = Date.parse(release.published_at);
-  return Number.isFinite(time) &&
-    new Date(time).toISOString().slice(0, 19) === release.published_at.slice(0, 19)
-    ? time
-    : null;
+  if (!Number.isFinite(time) || new Date(time).toISOString().slice(0, 19) !== release.published_at.slice(0, 19))
+    return null;
+  return { time, version, channel };
 }
 
 function catalog(snapshot, highlights, { render = true } = {}) {
@@ -112,10 +133,10 @@ function catalog(snapshot, highlights, { render = true } = {}) {
   const notes = new Map();
   let renderMarkdown;
   for (const release of snapshot) {
-    const time = publicTime(release);
-    if (time === null) continue;
-    const version = release.tag_name.slice(1);
-    let entry = reviewed.get(version);
+    const parsed = parsePublicRelease(release);
+    if (parsed === null) continue;
+    const { time, version, channel } = parsed;
+    let entry = channel === "mobile" ? undefined : reviewed.get(version);
     if (!entry) {
       let hash = null;
       const markdown = release.body;
@@ -130,7 +151,9 @@ function catalog(snapshot, highlights, { render = true } = {}) {
         hash = createHash("sha256").update(bytes).digest("hex");
         if (render) notes.set(hash, bytes);
       }
-      entry = fallback(version, release, time, hash);
+      entry = fallback(version, channel, release, time, hash);
+      const mobile = mobileDownloadForRelease(release);
+      if (mobile) entry.mobile = mobile;
     }
     assert(validCatalogEntry(entry), "Invalid website release");
     const row = { time, entry };

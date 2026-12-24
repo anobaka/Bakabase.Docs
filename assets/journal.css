@@ -142,6 +142,12 @@
 [data-theme="light"] .journal .versions .dot.stable {
   background: #577600;
 }
+.journal .versions .dot.mobile {
+  background: #5eead4;
+}
+[data-theme="light"] .journal .versions .dot.mobile {
+  background: #0f665f;
+}
 .journal .versions a:hover {
   background: var(--surface);
 }
