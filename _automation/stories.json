@@ -1137,5 +1137,23 @@
         "The Dashboard no longer stops at 1600px on wide screens, and the recent resources and media library grids scale their column counts to fill the available width without trailing empty space."
       ]
     ]
+  },
+  "1797": {
+    "priority": 55,
+    "title": ["AI 图像生成改用服务商默认模型配置并兼容新接口", "Configurable AIGC default models and modern OpenAI image compatibility"],
+    "short": ["AI 生图模型配置修复", "AIGC model config fix"],
+    "intro": [
+      "移除了已停服的硬编码图像模型回退，打通服务商级 AIGC 默认配置并修复 OpenAI 新一代图像模型的请求参数兼容性。",
+      "Removed retired hardcoded image model fallbacks, wired provider-level AIGC defaults and fixed request compatibility for newer OpenAI image models."
+    ],
+    "changes": [
+      [
+        1797,
+        "支持在服务商与生成器层级配置默认图像模型",
+        "Honor provider-level AIGC defaults instead of hardcoded models",
+        "OpenAI、Gemini 与 Stable Diffusion WebUI 图像生成器现会读取服务商 AIGC 默认配置（如 defaultModel、defaultSize 等）作为回退，不再写死已下线的 dall-e-3 或预览模型；未配置模型时会给出明确错误提示。同时移除默认强制发送的 response_format 参数并兼容 URL/Base64 返回结果，以适配新版 OpenAI 图像模型及第三方兼容端点。",
+        "OpenAI, Gemini and Stable Diffusion WebUI image generators now fall back to provider-level AIGC config defaults (such as defaultModel and defaultSize) instead of retired hardcoded models, and report a clear configuration error when no model is set. OpenAI image requests also stop forcing response_format by default and support both base64 and URL responses for newer OpenAI models and compatible proxies."
+      ]
+    ]
   }
 }
