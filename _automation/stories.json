@@ -1041,5 +1041,101 @@
         "Bulk Modification opens in a 4-step quick mode, the resource toolbar adds a one-click cover hide (boss key), and Settings lets you hide the floating Lil’ Baka button. Notification Center preserves unread entries with expand and pagination, Alias supports round-trip .xlsx import, and Site Downloads links directly with Acquire Resources."
       ]
     ]
+  },
+  "1813": {
+    "priority": 74,
+    "title": ["资源卡片点赞、删除提示、播放时间与翻页滚动优化", "Refined card likes, delete review, play timestamps and paging scroll"],
+    "short": ["资源卡片与列表体验优化", "Card & list polish"],
+    "intro": [
+      "改进了资源列表的日常浏览与管理细节：悬停左上角即可快捷增减点赞，删除受阻时直接展示具体原因，播放时间按本地时区准确显示，向下翻页加载也更平滑。",
+      "Polished everyday browsing and management in the resource list: adjust likes from the top-left badge on hover, see clear failure reasons when deletion is blocked, view play timestamps in local time, and scroll across pages without sudden jumps."
+    ],
+    "changes": [
+      [
+        1813,
+        "封面悬停点赞移至左上角并支持右键减赞",
+        "Top-left hover like button with right-click decrement",
+        "移除了封面右下角的点赞按钮，悬停资源卡片时会在左上角徽章末尾显示点赞入口；左键加赞、右键可减 1 个赞，同时补充了对应的接口、多机联邦与 MCP 支持。",
+        "Removed the bottom-right cover like button and moved it to the end of the top-left badges on hover. Left-click to add a like and right-click to decrement by 1, backed by updated API, federation and MCP support."
+      ],
+      [
+        1813,
+        "删除受阻时显示清晰原因与恢复选项",
+        "Clearer failure details and recovery when deleting resources",
+        "本地卡片与右键菜单删除现改用审核删除弹窗：遇到网络共享占用等无法删除原文件的情况时，不再只提示 409 错误，而是列出具体原因并支持仅删除记录；批量删除接口的冲突响应也附带了失败明细。",
+        "Local card and context-menu deletions now open the reviewed delete modal: when files cannot be removed due to locks or network share conflicts, you see the specific reason and can delete records only instead of hitting a generic 409 error. Bulk delete conflict responses also include per-item failure details."
+      ],
+      [
+        1813,
+        "修复“xxx 前播放”与播放历史时区偏差",
+        "Fix timezone offset in relative play times and play history",
+        "播放时间改为以明确的 UTC 时间戳返回，并在卡片徽章、资源详情与播放历史页按当前设备本地时区格式化展示，避免跨时区部署出现 8 小时偏差。",
+        "Play timestamps are now serialized as explicit UTC instants and formatted in your local timezone across cover badges, detail modals and Play History, preventing 8-hour offsets when server and browser timezones differ."
+      ],
+      [
+        1813,
+        "修复向下翻页加载时的页面闪烁与向上回滚",
+        "Fix grid flash and upward scroll jump when loading next page",
+        "为虚拟资源网格提供动态行高估算，避免追加分页时触发全量重测与异常滚动回写，同时防止后台轮询替换已加载的多页内容。",
+        "Added dynamic row-height estimates to the virtualized resource grid, removed full-grid re-measures and unintended scroll overrides during downward paging, and prevented background source polls from replacing appended pages."
+      ]
+    ]
+  },
+  "1816": {
+    "priority": 84,
+    "title": ["沉浸式高速图片查看器与全链路看图提速", "Immersive fast image viewer and end-to-end delivery speedup"],
+    "short": ["沉浸式高速看图体验", "Fast immersive image viewer"],
+    "intro": [
+      "内置浏览器图片查看器全面升级为接近系统照片查看器的沉浸式体验：点开即看、左右键无闪黑秒切、滚轮围绕鼠标平滑缩放，并同步优化了缓存、缩略图、压缩包与跨机传图链路。",
+      "The built-in browser image viewer now opens in a smooth, system-photo-viewer style lightbox with instant opening, flicker-free arrow switching, cursor-centered wheel zoom, and faster backend image delivery."
+    ],
+    "changes": [
+      [
+        1816,
+        "沉浸式全铺看图灯箱与底部胶片缩略图条",
+        "Immersive lightbox viewer with bottom thumbnail filmstrip",
+        "浏览图片默认直接进入全视口灯箱视图，悬停浮现轻量化顶部工具栏并可一键切换浮窗或全屏；底部新增按需虚拟化渲染的胶片缩略图条，等主图首帧就绪后再加载，支持一键收起并记住状态。",
+        "Images now open directly in a full-viewport lightbox with a hover-reveal top toolbar and one-click floating window or fullscreen switching. A virtualized bottom thumbnail filmstrip loads only after the main image is ready and remembers its collapsed state."
+      ],
+      [
+        1816,
+        "零闪黑无缝切图与智能预加载缓存",
+        "Flicker-free switching with directional preloading",
+        "切图采用双缓冲图层，未命中缓存时保留上一张画面直到新图解码完成，告别黑屏转圈；按翻页方向后台预加载并预解码相邻图片，回看与连续翻页更跟手。",
+        "Image transitions use double-buffered layers so the previous frame stays visible until the next image finishes decoding, eliminating black flashes and spinners. Adjacent images are preloaded and pre-decoded in your browsing direction."
+      ],
+      [
+        1816,
+        "指针中心滚轮缩放、拖拽平移与完整快捷键",
+        "Cursor-centered zoom, drag pan and full keyboard controls",
+        "默认滚轮围绕鼠标位置平滑缩放，顶部工具栏支持一键切换为「滚轮切图」并记住偏好；支持鼠标侧键（后退/前进）直接切换上一张/下一张并拦截浏览器返回，同时支持放大后拖拽平移、双击切换适应/1:1、左右旋转以及 +/-、0、1、R、T、F、Home/End 等常用快捷键。",
+        "The mouse wheel smoothly zooms around the cursor by default, with a one-click toolbar switch to page-turn wheel mode. Mouse side buttons (Back/Forward) switch previous/next images without triggering browser navigation, alongside drag-to-pan, double-click fit/1:1, rotation and full keyboard shortcuts (+/-/0/1/R/T/F/Home/End)."
+      ],
+      [
+        1816,
+        "原图缓存、格式扩展、ZIP 直读与跨机传图提速",
+        "Faster image caching, more formats, in-process ZIP and pooled remote streams",
+        "点开已知图片资源零阻塞先出图再后台补齐目录；原图接口新增 ETag/304 协商缓存与 TIFF 自动转码，补齐 AVIF/HEIC/JFIF 等格式识别；缩略图增加内存缓存与并发限流，标准 ZIP 单图进程内直读，跨机托管看图复用已验证连接池减少握手延迟。",
+        "Known image resources open immediately while the full folder list loads in the background. Original image delivery adds ETag/304 revalidation, automatic TIFF transcoding and AVIF/HEIC/JFIF support; thumbnails use bounded caching and concurrency limits, standard ZIP entries read in-process, and remote managed playback reuses verified connection pools."
+      ]
+    ]
+  },
+  "1817": {
+    "priority": 62,
+    "title": ["首页概览自适应大屏铺满布局", "Full-width Dashboard layout on wide displays"],
+    "short": ["首页大屏铺满布局", "Full-width Dashboard"],
+    "intro": [
+      "移除了首页概览（Dashboard）的固定最大宽度限制，并调整了宽屏下的资源卡片与媒体库列数，在大屏与超宽屏上自然铺满整个内容区。",
+      "Removed the fixed maximum-width cap on the Dashboard and tuned wide-screen grid columns for recent resources and media libraries so the home page fills large displays cleanly."
+    ],
+    "changes": [
+      [
+        1817,
+        "修复首页概览在大屏右侧留白的问题",
+        "Remove Dashboard width cap on large displays",
+        "首页概览不再被限制在 1600px 宽，近期资源网格与媒体库列表会随窗口宽度自适应扩展列数，避免 2K/4K 或超宽屏右侧出现大片空白。",
+        "The Dashboard no longer stops at 1600px on wide screens, and the recent resources and media library grids scale their column counts to fill the available width without trailing empty space."
+      ]
+    ]
   }
 }
