@@ -40,12 +40,14 @@ function inputs(file) {
     "_automation/content.cjs",
     "_automation/build.cjs",
     "_automation/catalog.cjs",
+    "_automation/mobile.cjs",
+    "_automation/qr.cjs",
     "_automation/images.cjs",
   ]);
   // Use the raw notes digest so Markdown-only releases and edits can
   // trigger both sites without installing the renderer on a quiet poll.
-  const { entries, highlights } = siteCatalog(file, { render: false });
-  return versions(tree, { entries, highlights }, fs.readFileSync(path.join(__dirname, "compare.cjs")));
+  const { entries, highlights, mobile } = siteCatalog(file, { render: false });
+  return versions(tree, { entries, highlights, mobile }, fs.readFileSync(path.join(__dirname, "compare.cjs")));
 }
 
 async function plan(

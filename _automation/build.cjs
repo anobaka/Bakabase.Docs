@@ -6,8 +6,9 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { compose, validate } = require("./compose.cjs");
 const { catalog } = require("./catalog.cjs");
+const { extractMobileRelease, loadFallbackMobile } = require("./mobile.cjs");
 const { renderAll } = require("./render-site.cjs");
-const { validGallery, validRelease } = require("../assets/release-schema.js");
+const { validGallery, validMobileDownload, validRelease } = require("../assets/release-schema.js");
 
 const root = path.resolve(__dirname, "..");
 const paths = [
@@ -168,12 +169,14 @@ function releaseEntries(releaseFile) {
 
 function siteCatalog(releaseFile, options) {
   const releases = snapshot(releaseFile);
-  return catalog(releases, highlightsFor(releases), options);
+  const mobile = extractMobileRelease(releases) || loadFallbackMobile();
+  if (mobile) assert(validMobileDownload(mobile), "Invalid mobile download metadata");
+  return { ...catalog(releases, highlightsFor(releases), options), mobile };
 }
 
 if (require.main === module) {
   const [releaseFile, output] = process.argv.slice(2);
-  const { entries, latest, notes, highlights } = siteCatalog(releaseFile);
+  const { entries, latest, notes, highlights, mobile } = siteCatalog(releaseFile);
   fs.mkdirSync(output);
   for (const item of paths) {
     fs.cpSync(path.join(root, item), path.join(output, item), {
@@ -188,13 +191,21 @@ if (require.main === module) {
   fs.writeFileSync(path.join(assets, "releases.json"), JSON.stringify(highlights, null, 2) + "\n");
   fs.writeFileSync(path.join(assets, "catalog.json"), JSON.stringify(entries) + "\n");
   fs.writeFileSync(path.join(assets, "latest.json"), JSON.stringify(latest) + "\n");
+  if (mobile) fs.writeFileSync(path.join(assets, "mobile.json"), JSON.stringify(mobile, null, 2) + "\n");
   fs.mkdirSync(path.join(assets, "notes"));
   for (const [hash, bytes] of notes) {
     fs.writeFileSync(path.join(assets, "notes", hash + ".json"), bytes);
   }
   const lastNote = notes.get(entries[0]?.markdown);
-  renderAll(output, entries, lastNote ? JSON.parse(lastNote) : undefined);
-  console.log("Public releases:", entries.length, "with highlights:", highlights.length);
+  renderAll(output, entries, lastNote ? JSON.parse(lastNote) : undefined, mobile);
+  console.log(
+    "Public releases:",
+    entries.length,
+    "with highlights:",
+    highlights.length,
+    "mobile:",
+    mobile?.version || "none",
+  );
 }
 
 module.exports = { assemble, paths, releaseEntries, siteCatalog };

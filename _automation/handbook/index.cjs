@@ -83,6 +83,7 @@ const routes = [...indexes, ...guides, ...examples];
 const walkPath = indexes[1].path;
 const asText = (s) =>
   s
+    .replaceAll("{{mobile_qr}}", " ")
     .replace(/<[^>]*>/g, " ")
     .replace(/&[a-z]+;/gi, " ")
     .replace(/\s+/g, " ")
@@ -102,7 +103,7 @@ function searchIndex(lang) {
   ];
 }
 
-function render(route, lang, { escapeText: e, sprite, icon, version, origin }) {
+function render(route, lang, { escapeText: e, sprite, icon, version, origin, renderMobileCard }) {
   const en = lang === "en",
     i = en ? 1 : 0,
     t = (cn, english) => (en ? english : cn);
@@ -247,6 +248,7 @@ function render(route, lang, { escapeText: e, sprite, icon, version, origin }) {
     const fragment = route.body[i]
       .replaceAll("{{root}}", root)
       .replaceAll("{{lang}}", pageBase)
+      .replaceAll("{{mobile_qr}}", renderMobileCard ? renderMobileCard(en, { compact: false, className: "kb-mobile-qr" }) : "")
       .replace(/<h2([^>]*)>(.*?)<\/h2>/g, (_, attributes, heading) => {
         const id = attributes.match(/id="([^"]+)"/)?.[1] || "part-" + (toc.length + 1);
         toc.push({ id, heading: asText(heading) });

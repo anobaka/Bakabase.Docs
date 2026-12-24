@@ -21,6 +21,7 @@ const homeCopy = {
       ["windows", "Windows x64"],
       ["mac", "macOS (Apple / Intel)"],
       ["docker", "Linux / NAS Docker"],
+      ["mobile", "Android / iOS"],
     ],
     howTitle: "同一批文件，按你想要的粒度建库",
     howLead:
@@ -54,6 +55,7 @@ const homeCopy = {
       ["windows", "Windows x64"],
       ["mac", "macOS (Apple / Intel)"],
       ["docker", "Linux / NAS Docker"],
+      ["mobile", "Android / iOS"],
     ],
     howTitle: "One folder on disk, indexed your way",
     howLead:

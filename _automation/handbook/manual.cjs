@@ -47,6 +47,7 @@ module.exports = [
       <tr><td>主要在同一台电脑整理和观看</td><td>电脑上的桌面一体版，自带服务端</td><td>本机磁盘或已经连上的共享目录</td></tr>
       <tr><td>电脑关机后，家里仍要访问</td><td>支持 Docker 的 NAS</td><td>容器中的 <code>/media/Movies</code></td></tr>
       <tr><td>NAS 只存文件，另有常开服务器</td><td>服务器上的 Docker</td><td>服务器先挂载 NAS，再将挂载点交给容器</td></tr>
+      <tr><td>手机管理本机文件，或远程管理电脑与 NAS</td><td>手机上的 Bakabase 移动端</td><td>本机目录与已配对的电脑 / NAS 媒体库</td></tr>
       </tbody></table>
       <h2 id="desktop">在电脑上开始</h2>
       <ol><li>从<a href="${releases}">正式版发布页</a>展开 Assets。Windows x64 选 Setup.exe，免安装 ZIP 需要手动更新。Mac 在「关于本机」查看芯片，Apple 芯片选 <code>osx-arm64</code>，Intel 选 <code>osx-x64</code> 的安装包。</li>
@@ -54,7 +55,8 @@ module.exports = [
       <li>在「媒体库 → 概览」添加本地资源，先用<a href="{{lang}}best-practices/movies/">两部电影试收录</a>。能找到影片并播放后，再添加其他目录。</li></ol>
       ${figure("library-overview-1778-cn", "媒体库概览列出各库的资源数，并可继续添加本地资源。")}
       <h2 id="server">在多台设备使用</h2>
-      <p>按${link("docker", "Docker 安装步骤")}部署常开的服务。浏览器访问运行服务的主机即可。如果需要本机播放器直接打开原文件，再看${link("nas-playback", "共享目录和播放设置")}。</p>
+      <p>按${link("docker", "Docker 安装步骤")}部署常开的服务。浏览器访问运行服务的主机即可。如果需要本机播放器直接打开原文件，再看${link("nas-playback", "共享目录和播放设置")}。手机端可独立建库，也可与电脑或 NAS 双向配对管理。</p>
+      {{mobile_qr}}
       <details><summary>每台电脑都需要重新扫描吗？</summary><p>想看同一个库时，访问同一个服务，或在桌面端管理该服务。每台电脑各自收录同一个共享目录，会得到各自的库。多台实例不要共用一个可写的应用数据目录。</p></details>`,
       `<p>You can keep your movies on a NAS and use only the desktop app. The deciding question is whether anyone needs the library while your computer is off.</p>
       <h2 id="choose">Choose a host</h2>
@@ -62,6 +64,7 @@ module.exports = [
       <tr><td>Organize and watch on one computer</td><td>The all-in-one desktop app includes a server</td><td>A local folder or a connected network share</td></tr>
       <tr><td>Access when the PC is off</td><td>A Docker-capable NAS</td><td>The container folder <code>/media/Movies</code></td></tr>
       <tr><td>A separate server handles the work</td><td>Docker on the always-on server</td><td>Mount the NAS on the server, then bind that mount into Docker</td></tr>
+      <tr><td>Manage phone files or pair with PC and NAS</td><td>Bakabase Mobile on Android or iOS</td><td>Local phone folders and paired desktop or NAS libraries</td></tr>
       </tbody></table>
       <h2 id="desktop">Start on your computer</h2>
       <ol><li>Expand Assets on the <a href="${releases}">stable release page</a>. For Windows x64, choose Setup.exe. The portable ZIP needs manual updates. On Mac, check About This Mac and choose the <code>osx-arm64</code> installer for Apple silicon or <code>osx-x64</code> for Intel.</li>
@@ -69,7 +72,8 @@ module.exports = [
       <li>Open <strong>Media Library → Overview</strong> and add local resources. Try <a href="{{lang}}best-practices/movies/">two movies</a> before adding more folders. Search for each movie and start playback.</li></ol>
       ${figure("library-overview-1778-cn", "The library overview shows resource counts and an option to add local resources. Chinese interface shown.")}
       <h2 id="server">Use more than one device</h2>
-      <p>Follow the ${link("docker", "Docker guide")} and open the server address in a browser. To use your desktop player with original files, set up ${link("nas-playback", "local playback from a share")}.</p>
+      <p>Follow the ${link("docker", "Docker guide")} and open the server address in a browser. To use your desktop player with original files, set up ${link("nas-playback", "local playback from a share")}. The mobile app works standalone on your phone and can also pair with your desktop or NAS.</p>
+      {{mobile_qr}}
       <details><summary>Does every computer need to scan the files?</summary><p>Open the same service or manage it from the desktop app. Scanning the share separately creates independent libraries. Never point two running instances at the same writable application data directory.</p></details>`,
     ],
   },
@@ -196,8 +200,10 @@ module.exports.push(
       <h2 id="install">按安装方式更新</h2>
       <ul><li><strong>2.4 起的桌面安装版</strong>　重新打开应用，在「系统 → 配置 → 关于与更新」点「检查更新」，按提示下载并「重启更新」。2.3 的入口在「系统信息 → 最新版本」。</li>
       <li><strong>免安装版或早于 2.3</strong>　从<a href="${releases}">发布页</a>获取适配平台的新版本。保留旧数据目录。若出现首次设置，按${link("setup", "导入步骤")}选择备份副本。</li>
-      <li><strong>Docker</strong>　改用已发布的新镜像标签，保留原挂载。运行 <code>docker compose pull</code>，然后执行下面的命令。源码部署需重新构建或替换程序。</li></ul>
+      <li><strong>Docker</strong>　改用已发布的新镜像标签，保留原挂载。运行 <code>docker compose pull</code>，然后执行下面的命令。源码部署需重新构建或替换程序。</li>
+      <li><strong>移动端（Android / iOS）</strong>　Android 在应用内打开「设备 → 检查应用更新」即可在线检测并直接覆盖升级，也可直接扫描下方二维码安装最新正式签名版；iOS 通过 SideStore 订阅官方源自动获取更新。</li></ul>
       ${recreate}
+      {{mobile_qr}}
       <p>检查版本号，从每个库打开一个资源。如果突然出现空库，先核对旧服务实际使用的数据路径和挂载，暂停重新扫描。</p>
       <h2 id="feed">使用局域网更新源</h2>
       <p>在「关于与更新 → 桌面更新源 → 更改更新源」填写可信源的根目录。例如更新文件在 <code>https://updates.example.org/releases/win-x64/</code> 下，填写 <code>https://updates.example.org/releases/</code>。使用 HTTPS 或局域网 HTTP，地址中不要带账号、口令、查询串或片段。</p>
@@ -210,8 +216,10 @@ module.exports.push(
       <h2 id="install">Update by installation type</h2>
       <ul><li><strong>Installed desktop app, 2.4 onward.</strong> Reopen the app, go to <strong>System → Configuration → About and updates</strong>, check for updates, download and restart to update. In 2.3 use <strong>System information → Latest version</strong>.</li>
       <li><strong>Portable or older than 2.3.</strong> Get the appropriate package from the <a href="${releases}">release page</a>. Keep the old data directory. If first-time setup appears, ${link("setup", "import the backup copy")}.</li>
-      <li><strong>Docker.</strong> Choose a newer published tag and keep all existing mounts. Run <code>docker compose pull</code> and then the command below. For a source deployment, rebuild or replace the application.</li></ul>
+      <li><strong>Docker.</strong> Choose a newer published tag and keep all existing mounts. Run <code>docker compose pull</code> and then the command below. For a source deployment, rebuild or replace the application.</li>
+      <li><strong>Mobile (Android / iOS).</strong> On Android, open <strong>Devices → Check for updates</strong> in the app to upgrade in place, or scan the QR code below to install the latest signed APK directly. On iOS, subscribe to the SideStore source for updates.</li></ul>
       ${recreate}
+      {{mobile_qr}}
       <p>Check the version and open one resource from each library. If a library suddenly appears empty, verify the old data path and mounts before rescanning.</p>
       <h2 id="feed">Use a LAN update feed</h2>
       <p>Under <strong>About and updates → Desktop update source</strong>, change the source to a trusted feed root. If files live under <code>https://updates.example.org/releases/win-x64/</code>, enter <code>https://updates.example.org/releases/</code>. Use HTTPS or local network HTTP. Omit credentials, query parameters and fragments.</p>

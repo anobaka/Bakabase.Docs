@@ -200,13 +200,18 @@
   }
 
   function viewRelease() {
-    send("release_view", { version: release, channel: release.includes("-beta") ? "beta" : "stable" });
+    const channel = release.startsWith("mobile-") ? "mobile" : release.includes("-beta") ? "beta" : "stable";
+    send("release_view", { version: release, channel });
   }
 
   window.bakabaseStats = {
     start,
     release(version) {
-      if (page !== "changelog" || release === version || !/^\d+\.\d+\.\d+(?:-beta(?:\.\d+)?)?$/.test(version))
+      if (
+        page !== "changelog" ||
+        release === version ||
+        !/^(?:mobile-)?\d+\.\d+\.\d+(?:-beta(?:\.\d+)?)?$/.test(version)
+      )
         return;
       release = version;
       viewRelease();
@@ -235,6 +240,11 @@
     "mac_apple",
     "mac_intel",
     "docker_guide",
+    "mobile_android_apk",
+    "mobile_android_github",
+    "mobile_ios_sidestore",
+    "mobile_ios_ipa",
+    "mobile_release",
     "first_library_guide",
     "best_practices",
     "stable",
