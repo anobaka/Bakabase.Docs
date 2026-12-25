@@ -1191,5 +1191,30 @@
         "Active, paused, waiting, and failed tasks now surface at the top as focused cards with inline descriptions, live progress steps, and actionable callouts, while scheduled persistent jobs and completed history collapse into compact single-line expandable rows with quick search and crisp Lucide icons. Task ETA estimation no longer inflates upward during brief progress plateaus, and a live 1-second clock continuously updates elapsed time, sub-minute remaining countdowns, and next-run countdowns."
       ]
     ]
+  },
+  "1836": {
+    "priority": 82,
+    "title": ["资源偏好推荐、猜你喜欢、相似资源与网页预筛选", "Preference recommendations, Recommended for You, similar resources and web pre-filtering"],
+    "short": ["偏好推荐与预筛选", "Preference picks & triage"],
+    "intro": [
+      "Bakabase 现在可以根据你的点赞、播放历史与「不感兴趣」反馈自动学习喜好，按资源范围划分独立的偏好方案，在本地资源浏览与外部入库预筛中提供恰当的推荐提示。",
+      "Bakabase now learns your tastes from likes, play history and Not Interested feedback across isolated per-scope preference profiles, surfacing recommendation cues both while browsing your library and when triaging new candidates."
+    ],
+    "changes": [
+      [
+        1836,
+        "低焦虑分级浏览：猜你喜欢、推荐筛选与一键纠偏",
+        "Low-anxiety tier browsing: Recommended for You, quick filters and one-click feedback",
+        "首页概览新增「猜你喜欢」标签页并支持「换一批」发现库内高推荐但尚未播放的资源；资源列表与详情页以清爽的「强烈推荐 / 推荐 / 可能喜欢」等级徽章展示推荐程度（普通低推荐项默认不打标以免遮挡封面），支持按推荐程度排序与快捷筛选。悬停卡片可标记「不感兴趣」并随时撤销，点击徽章可查看具体推荐原因或设置「仅喜欢该作者/系列（忽略封面风格）」。",
+        "Overview adds a Recommended for You tab with Shuffle to surface unplayed picks; resource cards and details show clean Top pick, Recommended and Might like badges without percentage clutter (low-interest items stay unbadged by default), paired with recommendation sorting and quick filter pills. Hover a card to mark Not interested with instant undo, or click a badge to inspect recommendation reasons and optionally ignore cover style for favorite creators or series."
+      ],
+      [
+        1836,
+        "相似资源聚合、查重参考与油猴/帖子解析精确预筛选",
+        "Similar resources, duplicate comparison cues and precise userscript / post-parser triage",
+        "资源详情页新增「相似资源」区块，自动聚合画面风格、作者或主题相近的本地资源，支持一键保存为集合或在资源页展开；重复资源对比页同步展示精确推荐得分与「封面与内页内容差异较大」提醒。更新 Tampermonkey 油猴脚本或在帖子解析器批量补抓弹窗中，可按召回等级显示精确得分百分比、分数线阈值与一键「勾选推荐项」，大幅减少逐个查看封面的初筛工作量。",
+        "Resource details add a Similar resources section that groups visually or thematically related local items with one-click Save as collection; duplicate comparison groups show exact reference scores and cover-vs-inner-page divergence warnings. In the Tampermonkey userscript and Post Parser batch catch-up modal, triage panels display exact percentage scores, recall-level cutoffs and one-click Select recommended to cut down manual cover screening."
+      ]
+    ]
   }
 }
