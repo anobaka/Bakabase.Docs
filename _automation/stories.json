@@ -1155,5 +1155,41 @@
         "OpenAI, Gemini and Stable Diffusion WebUI image generators now fall back to provider-level AIGC defaults (such as defaults.model and defaults.size, while remaining compatible with flat keys) instead of retired hardcoded models, and report a clear configuration error when no model is set. OpenAI image requests also stop forcing response_format by default and support both base64 and URL responses for newer OpenAI models and compatible proxies."
       ]
     ]
+  },
+  "1832": {
+    "priority": 65,
+    "title": ["更新前先看新功能：PC、服务端与移动端同步补齐", "Preview what's new before updating on desktop, server, and mobile"],
+    "short": ["更新前预览新功能", "Pre-update changelog preview"],
+    "intro": [
+      "桌面端、Docker/独立服务端与移动端现在都可以在升级前先查看本次更新的新功能，再决定何时重启或升级。",
+      "Desktop, Docker/standalone server, and mobile apps now all let you review what changed before restarting or installing an update."
+    ],
+    "changes": [
+      [
+        1832,
+        "三端更新提醒支持更新前直接预览更新内容",
+        "Preview release notes directly from update prompts across desktop, server, and mobile",
+        "Docker 与独立服务端新增“仅检查提醒”能力：检测到新版本后会在侧边栏与系统信息页提示版本号，点击即可打开同款图文更新说明弹窗，不会触发应用内自动下载；桌面端侧栏待重启下方新增带文案的“查看新功能”入口；移动端发版流程现会同步产出双语更新要点，在更新提醒卡片与更新弹窗中直接展示。",
+        "Docker and standalone servers now check the release archive for newer versions without auto-downloading, showing a dismissible sidebar notice and Settings prompt that open the illustrated changelog modal. The expanded desktop sidebar adds a labeled What's new button below Restart to update, and mobile releases publish bilingual update notes displayed directly in the in-app update card and sheet."
+      ]
+    ]
+  },
+  "1833": {
+    "priority": 64,
+    "title": ["小 Baka 任务列表面板分层改版与实时计时修复", "Layered Lil' Baka task panel and accurate live task timers"],
+    "short": ["小 Baka 任务面板改版", "Redesigned task panel"],
+    "intro": [
+      "小 Baka 浮窗的后台任务列表改用两级分层卡片布局，并修复了任务剩余时间倒涨与计时静止的问题。",
+      "The Lil' Baka background task popover now uses a two-tier layered layout and fixes drifting or frozen task timers."
+    ],
+    "changes": [
+      [
+        1833,
+        "活跃任务卡片置顶、常驻定时任务紧凑折叠，任务时间按秒实时跳动",
+        "Layered active cards, compact collapsible scheduled tasks, and live 1-second task timers",
+        "运行中、暂停、等待确认和失败的任务现以醒目的 Focus 卡片置顶展示，直接呈现任务说明、实时步骤、进度条与高亮操作条；10+ 个常驻定时任务与已完成历史收纳为紧凑单行列表并支持折叠、点击展开详情和名称快速筛选，所有操作统一为 Lucide 矢量图标。后端与前端计时同步改进：进度停顿时剩余时间不再反向倒涨，前端按秒实时刷新已用时长、剩余倒计时（含 1 分钟内秒级倒数与收尾提示）和下次运行倒计时。",
+        "Active, paused, waiting, and failed tasks now surface at the top as focused cards with inline descriptions, live progress steps, and actionable callouts, while scheduled persistent jobs and completed history collapse into compact single-line expandable rows with quick search and crisp Lucide icons. Task ETA estimation no longer inflates upward during brief progress plateaus, and a live 1-second clock continuously updates elapsed time, sub-minute remaining countdowns, and next-run countdowns."
+      ]
+    ]
   }
 }
