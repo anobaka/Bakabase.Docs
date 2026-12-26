@@ -1216,5 +1216,23 @@
         "Resource details add a Similar resources section that groups visually or thematically related local items with one-click Save as collection; duplicate comparison groups show exact reference scores and cover-vs-inner-page divergence warnings. In the Tampermonkey userscript and Post Parser batch catch-up modal, triage panels display exact percentage scores, recall-level cutoffs and one-click Select recommended to cut down manual cover screening."
       ]
     ]
+  },
+  "1838": {
+    "priority": 74,
+    "title": ["修复跨设备「猜你喜欢」报错与推荐等级快捷筛选失效", "Fix cross-device Recommended for You errors and preference tier quick filters"],
+    "short": ["修复猜你喜欢与跨设备推荐筛选", "Fix Recommended for You & tier filters"],
+    "intro": [
+      "修复多设备场景下打开首页「猜你喜欢」提示“此设备的已同步元数据暂不支持该查询”的问题，并修正推荐等级快捷筛选无法命中资源的序列化缺陷。",
+      "Fixes the error shown when opening Recommended for You across paired devices and corrects preference tier filter value serialization so quick recommendation filters return matching resources."
+    ],
+    "changes": [
+      [
+        1838,
+        "修复多设备推荐同步与「猜你喜欢」/ 快捷推荐筛选结果为空",
+        "Fix multi-device preference sync and empty Recommended for You / quick filter results",
+        "升级多设备同步结构版本，已配对设备升级后会自动重建资源库元数据并补齐推荐得分与推荐等级索引，同时实时同步「不感兴趣 / 撤销」反馈状态；修复首页「猜你喜欢」、资源页推荐快捷筛选和详情页相似资源展开三处筛选值编码错误，并对尚未升级的旧版本设备做温和兼容，不再弹出误导性失败提示。",
+        "Bumps the multi-device metadata sync schema so paired devices automatically refresh recommendation score and tier indexes and propagate Not Interested feedback updates; fixes preference tier filter serialization in Dashboard Recommended for You, Resource quick filters, and Similar Resources expansion, and gracefully skips older paired devices that do not support preference queries yet without showing a disruptive error toast."
+      ]
+    ]
   }
 }
