@@ -1234,5 +1234,23 @@
         "Bumps the multi-device metadata sync schema so paired devices automatically refresh recommendation score and tier indexes and propagate Not Interested feedback updates; fixes preference tier filter serialization in Dashboard Recommended for You, Resource quick filters, and Similar Resources expansion, and gracefully skips older paired devices that do not support preference queries yet without showing a disruptive error toast."
       ]
     ]
+  },
+  "1840": {
+    "priority": 72,
+    "title": ["油猴脚本 2.3.0：偏好预筛选补齐封面画风与上传者特征", "Userscript 2.3.0: cover visual & uploader signals for preference triage"],
+    "short": ["油猴脚本 2.3.0 视觉与上传者预筛", "Userscript 2.3.0 visual/uploader triage"],
+    "intro": [
+      "Tampermonkey 集成脚本升级至 2.3.0，支持自动检查更新；偏好预筛选现会结合封面缩略图画风与上传者信息进行打分与反馈学习，并修复了卡片上「不感兴趣」按钮无法点击的问题。",
+      "The Tampermonkey userscript is updated to 2.3.0 for automatic updates, adds cover thumbnail visual signals and uploader attribution to preference triage and feedback, and fixes click-through on the inline Dismiss button."
+    ],
+    "changes": [
+      [
+        1840,
+        "油猴脚本升级 2.3.0，补齐封面缩略图画风与上传者特征并修复纠偏按钮点击",
+        "Userscript 2.3.0 adds cover & uploader signals and fixes inline Dismiss clicks",
+        "将 Bakabase 集成油猴脚本版本号升级至 2.3.0，确保已安装 2.2.0 的浏览器可自动更新；在 ExHentai 等站点的偏好预筛选与「不感兴趣」反馈中，现会同步提取上传者、完整标签与按原比例压缩的封面缩略图供服务端进行画风与作者综合评分，并在切换服务器地址时自动重置缓存；修复了卡片操作条中「不感兴趣 / 撤销」按钮点击穿透的问题。",
+        "Bumps the Bakabase Tampermonkey userscript to 2.3.0 so existing 2.2.0 installs auto-update cleanly; extracts uploader names, full tags, and aspect-preserving thumbnail data URLs for batch preference evaluation and Dismiss feedback, resets cached scores when switching Bakabase servers, and restores pointer events on inline Dismiss/Undo chips."
+      ]
+    ]
   }
 }
