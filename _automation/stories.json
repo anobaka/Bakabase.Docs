@@ -1252,5 +1252,23 @@
         "Bumps the Bakabase Tampermonkey userscript to 2.3.0 so existing 2.2.0 installs auto-update cleanly; extracts uploader names, full tags, and aspect-preserving thumbnail data URLs for batch preference evaluation and Dismiss feedback, resets cached scores when switching Bakabase servers, and restores pointer events on inline Dismiss/Undo chips."
       ]
     ]
+  },
+  "1842": {
+    "priority": 70,
+    "title": ["资源卡片标题下方标签支持独立控制并优化行高", "Independent toggle and tighter line height for resource card caption tags"],
+    "short": ["卡片标题下方标签独立开关与紧凑行距", "Independent card caption tags toggle & spacing"],
+    "intro": [
+      "资源卡片标题下方的标签现与封面显示属性彻底解耦，可在卡片设置中独立开关，并收紧了标签行距，避免封面与标题下方重复展示同一标签属性。",
+      "Resource card tags under the title are now controlled independently from cover display properties with their own toggle and tighter line spacing, preventing duplicate tag displays."
+    ],
+    "changes": [
+      [
+        1842,
+        "标题下方标签与封面显示属性独立控制，并收紧标签行高",
+        "Control tags below title independently from cover properties with tighter line height",
+        "在「资源页设置 → 资源卡片 → 卡片信息」中新增「标题下方标签」独立开关（默认开启）并同步支持实时预览，原「显示属性」明确更名为「封面显示属性」。标题下方标签不再依赖封面属性勾选，避免选择标签类型属性时封面与标题下方重复渲染；同时修复了标签行继承宽卡片标题行高导致行距过大的问题，将行高收紧为紧凑排版。",
+        "Adds an independent Tags below title toggle (enabled by default) with live card preview under Resource page settings → Resource cards → Card information, and clarifies the cover picker as Cover properties. Caption tags no longer depend on cover properties, eliminating duplicate tag rendering; also fixes caption tags inheriting wide-card title line-height for tighter, cleaner vertical spacing."
+      ]
+    ]
   }
 }
