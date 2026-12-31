@@ -1288,5 +1288,30 @@
         "Applies the effective Cover value-source priority chain to external identity (such as Bangumi / TMDb), platform source-link (Steam / DLsite / ExHentai), and local filesystem cover providers so excluded or cut-off sources can no longer leak covers; also drops stale frontend SSE covers when origins are removed and restores local cover discovery once Synchronization is re-enabled."
       ]
     ]
+  },
+  "1865": {
+    "priority": 78,
+    "title": ["新增插件与属性值作用域管理及统一平台作品库界面", "Plugin & value-scope manager and unified platform library UI"],
+    "short": ["插件与作用域管理及统一平台作品库", "Plugins, value scopes & platform library"],
+    "intro": [
+      "现在可以在「互联与系统 → 插件与作用域」中集中管理内置与外部插件、外部 HTTPS 订阅源及当前实例启用的属性值作用域层，并通过「平台作品库」按统一视图浏览与同步各数字平台的持有作品。",
+      "Manage built-in and external plugins, trusted HTTPS plugin feeds, and active property value scopes under Connectivity & System → Plugins & Scopes, and browse or sync digital holdings across platform plugins in the unified Platform Library."
+    ],
+    "changes": [
+      [
+        1865,
+        "新增插件管理、实例级属性值作用域开关与自定义纯数据作用域",
+        "Manage plugins, instance value-scope visibility, and custom pure-data scopes",
+        "在「插件与作用域」页面支持查看插件状态、按声明式 Schema 配置插件凭据与选项、上传离线 .bkp 插件包、添加外部 HTTPS 订阅源以及重绑定历史槽位；同时支持按当前实例开启或隐藏属性值作用域层（不删除已有属性值，手动层始终常驻），并可新建、重命名或删除自定义纯数据作用域。",
+        "Adds the Plugins & Scopes workspace to inspect plugin status, edit declarative plugin options and credentials, upload offline .bkp packages, browse external HTTPS feeds, and rebind historical provider slots; also lets each Bakabase instance enable or hide property value scope layers without deleting stored values (keeping Manual always active) and create, rename, or delete custom pure-data scopes."
+      ],
+      [
+        1865,
+        "新增统一平台作品库页面与油猴动态站点模块注册支持",
+        "Unified Platform Library page and dynamic userscript site module registration",
+        "在「其他平台 → 平台作品库」中按已激活的平台插件动态生成筛选标签、扩展属性列与行级操作按钮，支持一键导入旧版平台持有记录；同时为集成油猴脚本开放动态站点注册接口，便于插件在运行时无缝挂载浏览辅助模块。",
+        "Adds the Platform Library page under Other Platforms with dynamic platform filters, plugin-declared extra columns, row actions, and one-click legacy record import; also adds a reactive site-registration bridge to the Bakabase userscript so active plugin modules mount dynamically."
+      ]
+    ]
   }
 }
