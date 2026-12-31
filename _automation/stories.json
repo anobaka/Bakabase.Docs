@@ -1270,5 +1270,23 @@
         "Adds an independent Tags below title toggle (enabled by default) with live card preview under Resource page settings → Resource cards → Card information, and clarifies the cover picker as Cover properties. Caption tags no longer depend on cover properties, eliminating duplicate tag rendering; also fixes caption tags inheriting wide-card title line-height for tighter, cleaner vertical spacing."
       ]
     ]
+  },
+  "1851": {
+    "priority": 70,
+    "title": ["修复封面在来源优先级排除或截断后仍显示的问题", "Respect cover source priority exclusions and cutoffs across all cover providers"],
+    "short": ["修复封面来源优先级排除/截断失效", "Fix cover source priority exclusions & cutoffs"],
+    "intro": [
+      "当封面、资源或全局属性来源优先级排除了部分来源或设置「为空时停止查找」后，不再回退显示来自被禁用来源的外部标识、平台或本地自动发现封面。",
+      "When cover, resource, or global value-source priority excludes sources or stops fallback on empty, Bakabase no longer falls back to disabled external-identity, platform, or local filesystem covers."
+    ],
+    "changes": [
+      [
+        1851,
+        "所有封面来源统一遵守属性值来源优先级与截断规则",
+        "Enforce value-source priority and cutoffs across every cover provider",
+        "为外部标识（如 Bangumi / TMDb）、平台来源（Steam / DLsite / ExHentai）和本地文件系统封面统一接入封面来源优先级校验，避免保留属性封面为空时继续回退到已被排除或截断的来源；同步清理前端已失效来源的封面缓存状态，并在重新启用「同步」来源后自动恢复本地封面发现。",
+        "Applies the effective Cover value-source priority chain to external identity (such as Bangumi / TMDb), platform source-link (Steam / DLsite / ExHentai), and local filesystem cover providers so excluded or cut-off sources can no longer leak covers; also drops stale frontend SSE covers when origins are removed and restores local cover discovery once Synchronization is re-enabled."
+      ]
+    ]
   }
 }
