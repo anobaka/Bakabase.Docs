@@ -1328,6 +1328,13 @@
       "Steam 和 TMDB 随应用提供。其他站点请在「扩展插件」中安装对应的 .bkp 文件，重启服务后即可使用。",
       "Steam and TMDB come with the app. Install the .bkp file for each additional site in Plugins and restart the server."
     ],
+    "gallery": [
+      [
+        "plugins-built-in.png",
+        "在「扩展插件」中筛选内置插件，或点击右上角的「安装本地插件」添加新站点。",
+        "Filter the Plugins page to see built-in features or use Install local plugin to add a site."
+      ]
+    ],
     "changes": [
       [
         1867,
