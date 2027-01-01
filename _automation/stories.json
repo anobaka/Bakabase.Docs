@@ -1313,5 +1313,43 @@
         "Adds the Platform Library page under Other Platforms with dynamic platform filters, plugin-declared extra columns, row actions, and one-click legacy record import; also adds a reactive site-registration bridge to the Bakabase userscript so active plugin modules mount dynamically."
       ]
     ]
+  },
+  "1867": {
+    "priority": 77,
+    "title": [
+      "按需安装站点插件，统一管理属性值来源",
+      "Choose site plugins and manage property value sources"
+    ],
+    "short": [
+      "按需安装站点插件",
+      "Install site plugins as needed"
+    ],
+    "intro": [
+      "Steam 和 TMDB 随应用提供。其他站点请在「扩展插件」中安装对应的 .bkp 文件，重启服务后即可使用。",
+      "Steam and TMDB come with the app. Install the .bkp file for each additional site in Plugins and restart the server."
+    ],
+    "changes": [
+      [
+        1867,
+        "只启用需要的站点",
+        "Enable the sites you use",
+        "插件卡片列出下载、订阅、元数据增强等功能。停用插件会隐藏对应入口，已保存的任务和属性值会保留。使用过合并版预览包的用户请换装各站点的独立包。",
+        "Plugin cards list features such as downloads, subscriptions and metadata enhancement. Disabling a plugin hides its actions and keeps saved tasks and property values. If you installed the combined preview packages, replace them with the individual site packages."
+      ],
+      [
+        1867,
+        "调整来源优先级和可见性",
+        "Choose which values to display",
+        "在「自定义属性」的更多菜单打开「属性值来源优先级」，可以调整顺序、隐藏来源或添加自定义来源。隐藏来源不会删除已有数据。",
+        "Open Property Value Source Priority from the More menu in Custom Properties to change the order, hide sources or add your own. Hidden sources keep their stored values."
+      ],
+      [
+        1867,
+        "更方便地使用宽屏空间",
+        "Use the full workspace",
+        "资源方案、自定义属性等列表会随窗口变宽。侧边栏的「获取与工具」已更名为「工具」。",
+        "Resource profiles, custom properties and other lists now expand with the window. The Acquire & Tools group in the sidebar is now called Tools."
+      ]
+    ]
   }
 }
