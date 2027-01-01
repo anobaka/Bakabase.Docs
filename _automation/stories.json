@@ -1338,6 +1338,13 @@
     "changes": [
       [
         1867,
+        "升级前请留意站点插件",
+        "Check your site plugins before updating",
+        "公开安装包和 Docker 镜像不附带 12 个站点插件。升级后，这些站点的下载、增强、订阅、作品库同步和油猴脚本会停用，安装对应插件并重启后恢复，已有数据会保留。目前还没有现成的插件包可供下载，依赖这些站点时建议暂缓升级。",
+        "Public installers and the Docker image do not include the 12 site plugins. After the update, downloads, enhancers, subscriptions, library sync and userscript features for those sites stop working until you install the matching plugins and restart. Your data is kept. Ready-made packages are not available to download yet, so hold off on updating if you rely on those sites."
+      ],
+      [
+        1867,
         "只启用需要的站点",
         "Enable the sites you use",
         "插件卡片列出下载、订阅、元数据增强等功能。停用插件会隐藏对应入口，已保存的任务和属性值会保留。使用过合并版预览包的用户请换装各站点的独立包。",
