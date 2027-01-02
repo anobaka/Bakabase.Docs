@@ -1,4 +1,11 @@
 {
+  "2.5.0-beta.200": {
+    "intro": [
+      "安装扩展插件后，桌面端不会再一直停在「正在初始化」画面。如果你的版本还自带 Bilibili、Pixiv 等 12 个站点，升级后需要单独安装插件才能继续使用。目前还没有现成的插件包可供下载，依赖这些站点时建议暂缓升级。",
+      "The desktop app no longer gets stuck on the “Initializing” screen after you install a plugin. If your version still has Bilibili, Pixiv and 10 other sites built in, you will need separate plugins for them after updating. Ready-made packages are not available to download yet, so hold off if you rely on those sites."
+    ],
+    "issues": [1872]
+  },
   "2.5.0-beta.79": {
     "short": ["新标识与截图对比", "New logo and screenshot galleries"],
     "title": ["切换截图，看看不同布局", "Compare layouts with screenshot galleries"],
