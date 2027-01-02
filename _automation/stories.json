@@ -1365,5 +1365,29 @@
         "Resource profiles, custom properties and other lists now expand with the window. The Acquire & Tools group in the sidebar is now called Tools."
       ]
     ]
+  },
+  "1872": {
+    "priority": 80,
+    "title": [
+      "修复装有插件的桌面端无法启动",
+      "Fixed the desktop app not starting with plugins installed"
+    ],
+    "short": [
+      "修复装插件后桌面端无法启动",
+      "Desktop start-up fix"
+    ],
+    "intro": [
+      "安装扩展插件后，桌面端不会再一直停在「正在初始化」画面。",
+      "The desktop app no longer gets stuck on the “Initializing” screen after you install a plugin."
+    ],
+    "changes": [
+      [
+        1872,
+        "装有插件的桌面端可以正常启动",
+        "Start the desktop app with plugins installed",
+        "如果应用已经卡在启动画面，请先结束 Bakabase 进程，再安装新版本。插件、数据和设置都会保留。Docker 和没有安装扩展插件的桌面端不受影响。",
+        "If the app is already stuck, end the Bakabase process and install the new version. Your plugins, data and settings are kept. Docker and desktop installs without external plugins were not affected."
+      ]
+    ]
   }
 }
